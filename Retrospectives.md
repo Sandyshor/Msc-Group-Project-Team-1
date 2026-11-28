@@ -400,3 +400,14 @@ Sowmiya agreed to work on the home page making it more attractive and user speci
 - Catherine did testing with 500 users work load and some manual testing.
 - Sowmiya completed user evaluations.
 - Shreyas worked on home page and did language testing with users.
+
+  **Week 11**
+  **Meeting 1 Friday 9:30 - 10:00 pm**
+  - Attendees: Santhosh, Vignesh, Sheryash, Catherine, Sowmiya
+  - Discussed about the task for the week.
+  - Tasks have been split among the team members
+  - Vignesh agreed to fix the map
+  - Sheryash agreed to work on finding out crime racism attack on international student
+  - Sowmiya agreed to work on front page
+  - Catherine agreed to work on fixing the network loads
+  - Santhosh agreed to work on adding more languages.
