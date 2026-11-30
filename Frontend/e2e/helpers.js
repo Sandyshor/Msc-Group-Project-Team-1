@@ -59,6 +59,11 @@ export async function openDistrict(page, code) {
 /** Click a tab (or, where there isn't one, a button) by its exact text inside an area of the page. */
 export async function clickTab(scope, name) {
   const tab = scope.getByRole('tab', { name, exact: true })
+  // a district opens on its overview: "More" on any card opens the tabs
+  if (!(await tab.count())) {
+    const more = scope.locator('.dp-overview .dp-more').first()
+    if (await more.count()) { await more.click(); await tab.first().waitFor({ timeout: 5_000 }).catch(() => {}) }
+  }
   if (await tab.count()) return tab.first().click()
   return scope.getByRole('button', { name, exact: true }).first().click()
 }

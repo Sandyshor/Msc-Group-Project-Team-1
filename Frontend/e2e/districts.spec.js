@@ -58,7 +58,7 @@ test('Compare districts puts two districts side by side', async ({ page }) => {
   const errors = watchErrors(page)
   await openDistrict(page, 'D3')
   // on phones the button is further down; the page scrolls smoothly to it, so let that finish before clicking
-  const compare = page.getByRole('button', { name: /Compare D3 with another district/ })
+  const compare = page.getByRole('button', { name: /^⇄ Compare D3$/ })
   await compare.scrollIntoViewIfNeeded()
   await page.waitForTimeout(800)
   await compare.click()

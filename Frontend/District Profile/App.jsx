@@ -2,17 +2,18 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import JourneyBaseMap from './JourneyBaseMap';
 import GoogleBaseMap from './GoogleBaseMap';
 import { hasGoogleMaps } from './googleMaps';
-import { ACTIVE_DISTRICTS, COUNTY_AREAS, DUBLIN_DISTRICTS, strongColor } from './mapShared';
+import { ACTIVE_DISTRICTS, DUBLIN_DISTRICTS } from './mapShared';
 import DistrictProfile, { TABS } from './DistrictProfile';
 import JourneyPlannerPanel, { routeTabLabel } from './JourneyPlannerPanel';
 import { fetchRoutes } from './journey';
 import { chainShops as buildChainShops, loadAmenityRecords, loadVerifiedAmenityCounts, loadVerifiedChainShops } from './amenityData';
-import PlaceSearch from './PlaceSearch';
+
 import { addDistrictPlaces } from './placeIndex';
 import { districtProfiles } from './districtProfiles';
 import DistrictTour from './DistrictTour';
 import CompareDistricts from './CompareDistricts';
 import PlacePanel from './PlacePanel';
+import { StartPanel, LayersMenu, DistrictSelect, MapLegend } from './DistrictPanels';
 import './PlacePanel.css';
 import { setChatContext } from '../chatContext';
 import './App.css';
@@ -141,7 +142,7 @@ export default function App() {
   const [placePhotos, setPlacePhotos] = useState(null);
   const [error, setError] = useState('');
   const [selectedId, setSelectedId] = useState(districtFromUrl);
-  const [filter, setFilter] = useState('all');
+  const [filter] = useState('all'); // Northside / Southside filter (the page now always shows every district)
   const [touring, setTouring] = useState(false);
   // Transport layers: all off until switched on with the buttons above the map
   const [showLuas, setShowLuas] = useState(false);
@@ -150,11 +151,9 @@ export default function App() {
   const [showRail, setShowRail] = useState(false);
   const [showHousing, setShowHousing] = useState(true); // student residences, shown from the start
   const [showSafety, setShowSafety] = useState(false);
-  const [countyOpen, setCountyOpen] = useState(false); // County Dublin areas row, opened with its button
-  const [layersOpen, setLayersOpen] = useState(false); // the Layers menu over the map
-  const layersRef = useRef(null);
   // A saved tab that no longer exists (Commute, Universities) falls back to Places
-  const [tab, setTabState] = useState(() => { const t = storage.get('district-tab', 'places'); return TABS.some(([k]) => k === t) ? t : 'places'; });
+  // Each district opens on its overview (Rent, Safety, Getting around, Nearby...); "More" opens the full tab
+  const [tab, setTabState] = useState('overview');
   const [rentMode, setRentMode] = useState('rooms');
   const [chain, setChain] = useState(null); // supermarket chain shown on the map (Tesco, Lidl...)
   const [hoverPlace, setHoverPlace] = useState(null);
@@ -273,11 +272,11 @@ export default function App() {
     setChain(null);
   }, []);
   const toggleDistrict = useCallback((code) => {
-    if (code === selectedId) clearDistrict(); else { setTouring(false); setPlace(null); setDirections(false); setSelectedId(code); setHoverPlace(null); }
+    if (code === selectedId) clearDistrict(); else { setTouring(false); setPlace(null); setDirections(false); setSelectedId(code); setHoverPlace(null); setTabState('overview'); }
   }, [selectedId, clearDistrict]);
 
   const selectDistrict = useCallback((code, fromTour = false) => {
-    if (!fromTour) setTouring(false);
+    if (!fromTour) { setTouring(false); setTabState('overview'); }
     setPlace(null);
     setDirections(false);
     setSelectedId(code);
@@ -322,25 +321,8 @@ export default function App() {
     const end = trip.to && !trip.from ? trip.to : trip.from && !trip.to ? trip.from : null;
     if (end) mapApi.current?.reveal(end.lat, end.lng);
   }, [trip.from?.lat, trip.from?.lng, trip.to?.lat, trip.to?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
-    // Close the Layers menu when clicking outside it or pressing Escape.
-  // Only one list at a time: opening this one closes the map's "Explore" list,
-  // and pointing at the map's list closes this one.
-  useEffect(() => {
-    if (!layersOpen) return undefined;
-    document.querySelectorAll('.leaflet-control-layers-expanded').forEach((el) => el.classList.remove('leaflet-control-layers-expanded'));
-    const close = () => setLayersOpen(false);
-    const onClick = (e) => { if (!layersRef.current?.contains(e.target)) close(); };
-    const onKey = (e) => { if (e.key === 'Escape') close(); };
-    const mapList = document.querySelector('.leaflet-control-layers');
-    document.addEventListener('mousedown', onClick);
-    document.addEventListener('keydown', onKey);
-    mapList?.addEventListener('mouseenter', close);
-    return () => {
-      document.removeEventListener('mousedown', onClick);
-      document.removeEventListener('keydown', onKey);
-      mapList?.removeEventListener('mouseenter', close);
-    };
-  }, [layersOpen]);
+  const layers = { luas: showLuas, rail: showRail, bus: showBus, bikes: showBikes, safety: showSafety, housing: showHousing };
+  const toggleLayer = (k) => ({ luas: setShowLuas, rail: setShowRail, bus: setShowBus, bikes: setShowBikes, safety: setShowSafety, housing: setShowHousing })[k]?.((v) => !v);
   if (error) return <div className="district-page"><p className="empty-note">Could not load district data: {error}</p></div>;
   if (!data) return <div className="district-page"><p className="empty-note">Loading district map…</p></div>;
 
@@ -380,9 +362,6 @@ export default function App() {
       plain: p.kind === 'address' || p.kind === 'eircode' }); // a street or an Eircode: not a business to look up by name
   };
 
-  const hasCounty = COUNTY_AREAS.some((c) => data.profiles[c]);
-  const countyIsSelected = COUNTY_AREAS.includes(selectedId);
-  const showCountyRow = hasCounty && (countyOpen || countyIsSelected);
   const centre = data.labels[selectedId];
   const journeyQuickStarts = [
     ...(centre ? [[`Start from the centre of ${selectedId}`, { lat: centre[0], lng: centre[1], label: `Centre of ${selectedId}` }]] : []),
@@ -391,80 +370,10 @@ export default function App() {
 
   return (
     <div className="district-page">
-      <header className="page-header page-header-compact">
-        <div>
-          <h1>Dublin district profiles</h1>
-          <p className="page-description">Pick a Dublin district (D1–D24) or a County Dublin area to see its rent, amenities, safety and famous places, use <b>Compare districts</b> to put two side by side, or click any place on the map to see what it is and get directions.</p>
-        </div>
-      </header>
-
+      {/* The page's heading for screen readers; the panel on the right shows the visible title */}
+      <h1 className="dp-sr">Dublin district profiles</h1>
       <div className="district-layout">
         <section className="map-card">
-          {/* Everything that controls the map sits on top of it, so the district list and the map are always on screen together */}
-          <div className="map-toolbar">
-            <div className="map-search">
-              <p className="map-search-kicker" aria-hidden="true"><span>🔎</span> Search Dublin</p>
-              <PlaceSearch
-                className="ps-hero"
-                label="Search the map"
-                placeholder={typeof window !== 'undefined' && window.innerWidth < 560 ? 'Place, street, D8 or Eircode…' : 'Search a university, place, street, district or Eircode, e.g. UCD, Temple Bar, D07 ED7R'}
-                onPick={onSearchPick}
-                onClear={closePlace}
-              />
-            </div>
-                       <div className="district-controls">
-              <select className="district-select" aria-label="Choose a district" value={selectedId || ''}
-                onChange={(e) => (e.target.value ? selectDistrict(e.target.value) : clearDistrict())}>
-                <option value="">All districts</option>
-                <optgroup label="Dublin districts">
-                  {DUBLIN_DISTRICTS.filter((c) => data.profiles[c] && isVisible(c)).map((c) => (
-                    <option key={c} value={c}>{c} · {data.profiles[c].name}</option>
-                  ))}
-                </optgroup>
-                {hasCounty && (
-                  <optgroup label="County Dublin">
-                    {COUNTY_AREAS.filter((c) => data.profiles[c]).map((c) => (
-                      <option key={c} value={c}>{c} · {data.profiles[c].name}</option>
-                    ))}
-                  </optgroup>
-                )}
-              </select>
-              <div className="seg-toggle" role="group" aria-label="Filter by side of the Liffey">
-                {[['all', 'All'], ['Northside', 'Northside'], ['Southside', 'Southside']].map(([v, l]) => (
-                  <button type="button" key={v} aria-pressed={filter === v} onClick={() => setFilter(v)}>{l}</button>
-                ))}
-              </div>
-              <span className="toolbar-spacer" aria-hidden="true" />
-              <button type="button" className="tour-button tour-link" aria-pressed={touring} onClick={() => setTouring((t) => !t)}>
-                {touring ? '■ Stop tour' : '▶ Take the tour'}
-              </button>
-              <div className="layers-wrap" ref={layersRef}>
-                <button type="button" className="layers-button" aria-expanded={layersOpen} onClick={() => setLayersOpen((o) => !o)}>
-                  Layers
-                  {[showLuas, showBus, showBikes, showRail, showSafety].filter(Boolean).length > 0 && (
-                    <span className="layers-count">{[showLuas, showBus, showBikes, showRail, showSafety].filter(Boolean).length}</span>
-                  )}
-                  <span aria-hidden="true">▾</span>
-                </button>
-                {layersOpen && (
-                  <div className="layers-menu">
-                    <p className="layers-title">Show on map</p>
-                    <button type="button" className="luas-toggle tr-toggle" aria-pressed={showLuas} onClick={() => setShowLuas((v) => !v)}><i className="tr-luas" /> Luas lines</button>
-                    <button type="button" className="luas-toggle tr-toggle" aria-pressed={showBus} onClick={() => setShowBus((v) => !v)}><i className="tr-bus" /> Bus stops</button>
-                    <button type="button" className="luas-toggle tr-toggle" aria-pressed={showBikes} onClick={() => setShowBikes((v) => !v)}><i className="tr-bikes" /> Dublin Bikes</button>
-                    <button type="button" className="luas-toggle tr-toggle" aria-pressed={showRail} onClick={() => setShowRail((v) => !v)}><i className="tr-rail" /> DART &amp; rail</button>
-                    <button type="button" className="luas-toggle tr-toggle" aria-pressed={showSafety} onClick={() => setShowSafety((v) => !v)}><i className="tr-safety" /> Safety map</button>
-                  </div>
-                )}
-              </div>
-              <button type="button" className="tour-button compare-button" onClick={() => setComparing(true)}>⇄ Compare districts</button>
-            </div>
-            <p className="district-hint">
-              <span aria-hidden="true">💡</span>
-              <span><b>D1 &amp; D2</b> are the city centre. <span className="dh-n">Odd numbers</span> are north of the River Liffey, <span className="dh-s">even numbers</span> are south.</span>
-            </p>
-          </div>
-
           <div className={`map-stage${touring ? ' is-touring' : ''}`}>
           <BaseMap
             key={useGoogle ? `google-${mapStyle.scheme || 'light'}` : 'own'}
@@ -508,21 +417,9 @@ export default function App() {
             />
           )}
           {touring && <DistrictTour data={data} codes={tourCodes} onShow={showTourStop} onFeature={showTourFeature} onEnd={endTour} />}
+          <MapLegend selectedId={selectedId} layers={layers} />
           </div>
 
-          {!useGoogle && <div className="map-legend">
-            {selectedId && <span><i className="legend-line district-outline-line" style={{ borderColor: strongColor(data.profiles[selectedId].hue) }} />{selectedId} boundary</span>}
-            <span className="legend-pin"><i>🎓</i>Universities</span>
-            {showLuas && <span><i className="legend-line" style={{ background: '#e0312b' }} />Luas Red</span>}
-            {showLuas && <span><i className="legend-line" style={{ background: '#00a651' }} />Luas Green</span>}
-            {showRail && <span><i className="legend-line" style={{ background: '#7ac143' }} />DART</span>}
-            {showRail && <span><i className="legend-line" style={{ background: '#6f3f98' }} />Commuter rail</span>}
-            {showHousing && <span className="legend-pin"><i>🏠</i>Student residences</span>}
-            {showBus && <span><i className="legend-dot legend-bus" />Bus stops (zoom in)</span>}
-            {showSafety && <span className="legend-safety">More crime <i /> Less crime</span>}
-            {showBikes && <span><i className="legend-dot" style={{ background: '#1f6fb2' }} />Dublin Bikes (live)</span>}
-            <span className="legend-more">Zoom in to see names and nearby shops. More layers (famous places, supermarkets…) are in the layers button on the map.</span>
-          </div>}
         </section>
 
         {place && (
@@ -555,14 +452,20 @@ export default function App() {
           </aside>
         )}
         {!place && !directions && !selectedId && (
-          <aside className="profile-card welcome-card">
-            <p className="eyebrow">District profiles</p>
-            <h2>Choose a district</h2>
-            <p>Pick a Dublin district (D1–D24) or a County Dublin area (A and K Eircodes) above to see its rent, amenities, safety and famous places.</p>
-            <h3>Explore the map</h3>
-            <p>Click any place on the map, such as a university, shop, bus stop, residence or street, to see what it is, what's nearby and how far the universities are.</p>
-            <button type="button" className="welcome-directions" onClick={() => setDirections(true)}>➜ Get directions</button>
-          </aside>
+          <StartPanel
+            data={data}
+            onSearchPick={onSearchPick}
+            onSearchClear={closePlace}
+            onSelectDistrict={(c) => selectDistrict(c)}
+            layers={layers}
+            onToggleLayer={toggleLayer}
+            trip={trip}
+            setTrip={setTrip}
+            onShowRoute={() => openDirections({})}
+            onCompare={() => setComparing(true)}
+            onTour={() => setTouring((t) => !t)}
+            touring={touring}
+          />
         )}
         {!place && !directions && selectedId && <DistrictProfile
           key={selectedId}
@@ -587,6 +490,10 @@ export default function App() {
           chainShops={chainShops}
           amenityCounts={amenityCounts}
           onCompare={() => setComparing(true)}
+          onClear={clearDistrict}
+          onDirections={centre ? () => openDirections({ to: { lat: centre[0], lng: centre[1], label: `${selectedId} · ${data.profiles[selectedId].name}` } }) : undefined}
+          layersMenu={<LayersMenu layers={layers} onToggle={toggleLayer} />}
+          districtSelect={<DistrictSelect data={data} value={selectedId} placeholder="All districts" className="dp-select-sm" onChange={(c) => (c ? selectDistrict(c) : clearDistrict())} />}
         />}
       </div>
     </div>

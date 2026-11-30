@@ -464,6 +464,104 @@ function SafetySection({ code, data }) {
   );
 }
 
+/* ---------------- overview: everything at a glance, each card opening its full tab ---------------- */
+
+const LUAS_LINES = [['green', 'Luas Green', '#00a651'], ['red', 'Luas Red', '#e0312b']];
+const NEARBY = [['supermarket', '🛒', 'Supermarkets'], ['cafe', '☕', 'Cafés'], ['gym', '🏋️', 'Gyms'], ['park', '🌳', 'Parks']];
+
+function Card({ title, more, onMore, children, className = '' }) {
+  return (
+    <section className={`dp-card ${className}`}>
+      <div className="dp-card-head">
+        <h3>{title}</h3>
+        {onMore && <button type="button" className="dp-more" onClick={onMore}>{more || 'More'} ›</button>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function Overview({ code, data, places, amenityCounts, setTab, onPlaceClick }) {
+  const single = rentFor(data, code, 'single');
+  const one = rentFor(data, code, '1 bed');
+  const two = rentFor(data, code, '2 bed');
+  const lead = single || one;
+  const s = data.safety?.[code];
+  const score = typeof s?.score === 'number' ? s.score : null;
+  const stops = (data.stops || []).filter((st) => st.d === code);
+  const lines = LUAS_LINES.filter(([k]) => stops.some((st) => String(st.line).toLowerCase() === k));
+  const counts = amenityCounts?.[code] || data.amenCounts?.[code];
+  const areas = data.profiles[code]?.areas || [];
+  return (
+    <div className="dp-overview">
+      <div className="dp-cards">
+        <Card title="Rent" onMore={() => setTab('rent')}>
+          {lead ? (
+            <>
+              <strong className="dp-big">{eur(lead.value)}</strong>
+              <p className="dp-small">{single ? 'Single room from, per month' : '1-bed flat, per month'}</p>
+              <dl className="dp-rows">
+                {single && one && <div><dt>1-bed flat</dt><dd>{eur(one.value)}</dd></div>}
+                {two && <div><dt>2-bed flat</dt><dd>{eur(two.value)}</dd></div>}
+              </dl>
+            </>
+          ) : <p className="dp-small">No rent figures for this area yet.</p>}
+        </Card>
+
+        <Card title="Safety" onMore={() => setTab('safety')}>
+          {score != null ? (
+            <>
+              <strong className="dp-big" style={{ color: score < 45 ? '#b8412f' : score < 55 ? '#8a6a1c' : '#2d6748' }}>{score.toFixed(0)}</strong>
+              <p className="dp-small">{safetyLabel(score)}</p>
+              <div className="dp-meter" style={{ background: `linear-gradient(90deg, ${HEAT_STOPS.map(([v, c]) => `${c} ${v}%`).join(', ')})` }}>
+                <i style={{ left: `${Math.max(2, Math.min(98, score))}%` }} />
+              </div>
+              <p className="dp-small dp-ends"><span>More crime</span><span>Less crime</span></p>
+            </>
+          ) : <p className="dp-small">No crime figures for this area yet.</p>}
+        </Card>
+
+        <Card title="Transport" onMore={() => setTab('journey')} more="Routes">
+          <dl className="dp-rows">
+            {lines.map(([k, name, colour]) => (
+              <div key={k}><dt><i className="dp-dot" style={{ background: colour }} />{name}</dt>
+                <dd>{data.lines?.[k]?.interval ? `every ${data.lines[k].interval} min` : `${stops.filter((st) => String(st.line).toLowerCase() === k).length} stops`}</dd></div>
+            ))}
+            {lines.length > 0 && <div><dt>🚋 Luas stops in {code}</dt><dd>{stops.length}</dd></div>}
+            {!lines.length && <div><dt>No Luas in {code}</dt><dd /></div>}
+          </dl>
+          {!lines.length && <p className="dp-small">Tick <b>Bus stops</b> or <b>DART &amp; rail</b> under Show on map to see other transport.</p>}
+        </Card>
+
+        <Card title="Nearby" onMore={() => setTab('amen')}>
+          {counts ? (
+            <dl className="dp-rows">
+              {NEARBY.map(([k, icon, label]) => <div key={k}><dt>{icon} {label}</dt><dd>{counts[k] ?? 0}</dd></div>)}
+            </dl>
+          ) : <p className="dp-small">Not collected yet.</p>}
+        </Card>
+      </div>
+
+      {places.length > 0 && (
+        <Card title="Famous places" onMore={() => setTab('places')} more={`See all ${places.length}`} className="dp-famous">
+          <div className="dp-thumbs">
+            {places.slice(0, 3).map((p, i) => (
+              <button type="button" key={p.name} onClick={() => onPlaceClick(code, i)}>
+                <PlaceImage place={p} />
+                <span>{p.name}</span>
+              </button>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      {areas.length > 0 && (
+        <Card title={`Areas in ${code}`} className="dp-areas"><Hoods areas={areas} /></Card>
+      )}
+    </div>
+  );
+}
+
 // District of a campus from its address, e.g. "Aungier Street, Dublin 2" → "D2"
 const campusDistrict = (u) => {
   const m = String(u.location || '').match(/Dublin\s*(\d{1,2})(\s*W)?\b/i);
@@ -474,18 +572,12 @@ export default function DistrictProfile({
   selectedId, data, team, places, tab, setTab, rentMode, setRentMode, chain = null, setChain = () => {},
   hoverPlace, setHoverPlace, onPlaceClick, onSelect,
   trip, setTrip, onTripReset = () => {}, journeyQuickStarts = [], chainShops = [], amenityCounts = null, onCompare,
+  onClear, onDirections, districtSelect = null, layersMenu = null,
 }) {
   const profile = data.profiles[selectedId];
   const index = ACTIVE_DISTRICTS.indexOf(selectedId);
   const step = (dir) => onSelect(ACTIVE_DISTRICTS[(index + dir + ACTIVE_DISTRICTS.length) % ACTIVE_DISTRICTS.length]);
-  const sc = data.safety?.[selectedId]?.score;
   const accent = strongColor(profile.hue);
-  // At-a-glance figures for the banner
-  // the private room figure from the Rent tab (the one a 'Private room' search uses), else a 1-bed's
-  const roomRent = rentFor(data, selectedId, 'single');
-  const homeRent = !roomRent && rentFor(data, selectedId, '1 bed');
-  const rentStat = roomRent ? [eur(roomRent.value), 'single room, per month']
-    : homeRent ? [eur(homeRent.value), '1 bed, per month'] : ['—', 'not collected yet'];
   // Switching tab while scrolled down: bring the new tab's start up to just under the tab bar, instead of
   // leaving it half-way down (the card scrolls on laptops, the page on phones)
   const tabsRef = useRef(null);
@@ -504,64 +596,52 @@ export default function DistrictProfile({
   }, [tab]);
   const prev = ACTIVE_DISTRICTS[(index - 1 + ACTIVE_DISTRICTS.length) % ACTIVE_DISTRICTS.length];
   const next = ACTIVE_DISTRICTS[(index + 1) % ACTIVE_DISTRICTS.length];
+  const areaNames = (profile.areas || []).map((a) => a[0]);
+  const where = [profile.county ? 'County Dublin' : profile.side, areaNames.slice(0, 3).join(', ') + (areaNames.length > 3 ? ` +${areaNames.length - 3} more` : '')]
+    .filter(Boolean).join(' · ');
 
   return (
-    <aside className="profile-card pc" style={{ '--accent': accent, '--banner': bannerColor(profile.hue) }}>
-      <div className="profile-banner">
-        <div className="profile-banner-top">
-          <span className="profile-kicker">{profile.county ? 'County Dublin · approximate area' : profile.side} · Eircode {profile.eircode}</span>
-          <span className="district-pill">{selectedId}</span>
+    <aside className="profile-card pc dp-panel dp-district" style={{ '--accent': accent, '--banner': bannerColor(profile.hue) }}>
+      <div className="dp-top">
+        <button type="button" className="dp-back" onClick={onClear}>← All districts</button>
+        <span className="dp-top-right">{layersMenu}{districtSelect}</span>
+      </div>
+      <div className="dp-head">
+        <span className="dp-badge">{selectedId}</span>
+        <div>
+          <h2>{team?.name || profile.name}</h2>
+          <p>{where}</p>
         </div>
-        <h2>{team?.name || profile.name}</h2>
-        {team?.description
-          ? <p>{team.description}</p>
-          : <Hoods areas={profile.areas} />}
-
-        <div className="pc-stats">
-          {typeof sc === 'number' && (
-            <button type="button" onClick={() => setTab('safety')} title="See the Safety tab">
-              <small>Safety</small>
-              <b><i style={{ background: heatColor(sc), color: textOnHeat(sc) }}>{sc.toFixed(0)}</i></b>
-              <span>{safetyLabel(sc)}</span>
-            </button>
-          )}
-          <button type="button" onClick={() => setTab('rent')} title="See the Rent tab">
-            <small>Rent from</small>
-            <b>{rentStat[0]}</b>
-            <span>{rentStat[1]}</span>
-          </button>
-          <button type="button" onClick={() => setTab('places')} title="See the Places tab">
-            <small>Famous places</small>
-            <b>{places.length}</b>
-            <span>to explore</span>
-          </button>
-        </div>
-        {onCompare && (
-          <button type="button" className="pc-compare" onClick={onCompare}>
-            <span aria-hidden="true">⇄</span> Compare {selectedId} with another district
-          </button>
-        )}
-        <span className="banner-decoration">{selectedId.replace('D', '')}</span>
       </div>
 
-      <div className="profile-body">
-        <div className="profile-tabs" role="tablist" ref={tabsRef}>
-          {TABS.map(([k, l]) => (
-            <button type="button" role="tab" key={k} data-tab={k} aria-selected={tab === k} onClick={() => setTab(k)}>{l}</button>
-          ))}
+      {tab === 'overview' ? (
+        <Overview code={selectedId} data={data} places={places} amenityCounts={amenityCounts} setTab={setTab} onPlaceClick={onPlaceClick} />
+      ) : (
+        <div className="profile-body dp-body">
+          <button type="button" className="dp-back dp-back-overview" onClick={() => setTab('overview')}>← {selectedId} overview</button>
+          <div className="profile-tabs" role="tablist" ref={tabsRef}>
+            {TABS.map(([k, l]) => (
+              <button type="button" role="tab" key={k} data-tab={k} aria-selected={tab === k} onClick={() => setTab(k)}>{l}</button>
+            ))}
+          </div>
+
+          {tab === 'places' && <PlacesSection code={selectedId} places={places} hoverPlace={hoverPlace} onHoverPlace={setHoverPlace} onPlaceClick={onPlaceClick} />}
+          {tab === 'rent' && <RentSection code={selectedId} data={data} rentMode={rentMode} setRentMode={setRentMode} />}
+          {tab === 'amen' && <AmenitiesSection code={selectedId} data={data} chain={chain} setChain={setChain} shops={chainShops} verifiedCounts={amenityCounts} />}
+          {tab === 'safety' && <SafetySection code={selectedId} data={data} />}
+          {tab === 'journey' && trip && <JourneyPlannerPanel trip={trip} setTrip={setTrip} onReset={onTripReset} quickStarts={journeyQuickStarts} />}
+          {tab === 'area' && <AreaSection code={selectedId} data={data} />}
+
+          <nav className="district-navigation" aria-label="Other districts">
+            <button type="button" onClick={() => step(-1)}><span>←</span> {prev} · {data.profiles[prev]?.name}</button>
+            <button type="button" onClick={() => step(1)}>{next} · {data.profiles[next]?.name} <span>→</span></button>
+          </nav>
         </div>
+      )}
 
-        {tab === 'places' && <PlacesSection code={selectedId} places={places} hoverPlace={hoverPlace} onHoverPlace={setHoverPlace} onPlaceClick={onPlaceClick} />}
-        {tab === 'rent' && <RentSection code={selectedId} data={data} rentMode={rentMode} setRentMode={setRentMode} />}
-        {tab === 'amen' && <AmenitiesSection code={selectedId} data={data} chain={chain} setChain={setChain} shops={chainShops} verifiedCounts={amenityCounts} />}
-        {tab === 'safety' && <SafetySection code={selectedId} data={data} />}
-        {tab === 'journey' && trip && <JourneyPlannerPanel trip={trip} setTrip={setTrip} onReset={onTripReset} quickStarts={journeyQuickStarts} />}
-        {tab === 'area' && <AreaSection code={selectedId} data={data} />}
-
-        <nav className="district-navigation" aria-label="Other districts">
-          <button type="button" onClick={() => step(-1)}><span>←</span> {prev} · {data.profiles[prev]?.name}</button>
-          <button type="button" onClick={() => step(1)}>{next} · {data.profiles[next]?.name} <span>→</span></button>
-        </nav>
+      <div className="dp-acts dp-acts-district">
+        {onDirections && <button type="button" className="dp-btn dp-btn-dark" onClick={onDirections}>➜ Directions to {selectedId}</button>}
+        {onCompare && <button type="button" className="dp-btn dp-btn-ghost compare-button" onClick={onCompare}>⇄ Compare {selectedId}</button>}
       </div>
     </aside>
   );
