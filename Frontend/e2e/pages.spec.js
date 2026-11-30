@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 import { watchErrors } from './helpers.js'
 
 const PAGES = [
-  ['/', 'Find My Dublin · Student housing guide', /new\s*to Dublin/i],
+  ['/', 'Find My Dublin · Student housing guide', /Find the Dublin area/i],
   ['/districts', 'Explore districts · Find My Dublin', /Dublin district profiles/i],
   ['/campuses', 'Universities · Find My Dublin', /Find your campus/i],
   ['/attractions', 'Famous attractions · Find My Dublin', /Famous attractions/i],
