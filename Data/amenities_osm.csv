@@ -697,7 +697,6 @@ D1,Grindstone,Cafes,coffee_shop,53.3483729,-6.2322065
 D1,Griolladh,Cafes,,53.3481353,-6.2630187
 D1,Guud Day,Cafes,,53.3521515,-6.2608965
 D1,Hello Charlie,Cafes,coffee_shop,53.3480052,-6.2292312
-D1,High⁬ Speed internet Access - Internet Café,Cafes,,53.3538664,-6.2662129
 D1,Hugh Lane Café,Cafes,,53.3544292,-6.2644526
 D1,Insomnia,Cafes,coffee_shop,53.3509444,-6.252515
 D1,Insomnia,Cafes,coffee_shop,53.3475681,-6.2656699
@@ -718,7 +717,7 @@ D1,Like A Coffee,Cafes,,53.3464153,-6.2637518
 D1,Love is Art,Cafes,,53.3464866,-6.267326
 D1,Lovinspoon,Cafes,,53.3556416,-6.2645931
 D1,Marka Cadey,Cafes,,53.3553607,-6.2642611
-D1,Matcha Matsukawa,Cafes,tea;matcha,53.3495279,-6.2492662
+D1,Matcha Matsukawa,Cafes,tea;matcha,53.3495286,-6.249266
 D1,Mes Amis,Cafes,,53.3477793,-6.2640122
 D1,Mind The Step,Cafes,,53.346893,-6.264917
 D1,Mish Mash,Cafes,,53.3500404,-6.269282
@@ -1225,7 +1224,6 @@ D11,,Groceries,,53.3839445,-6.2960976
 D11,CrossFit,Gyms,,53.4039579,-6.3497973
 D11,Finglas Sports and Fitness Centre,Gyms,,53.3907283,-6.3056147
 D11,FlyeFit Finglas,Gyms,,53.3831703,-6.2939068
-D11,,Gyms,,53.4199526,-6.3843857
 D11,Cappagh National Orthopaedic Hospital,Hospitals,,53.3939004,-6.3271098
 D11,Hollywoodrath Monuments,Parks,,53.4242423,-6.3747109
 D11,Liam Mellowes Park,Parks,,53.393926,-6.3052293
@@ -2397,7 +2395,7 @@ D2,Keogh's Cafe,Cafes,coffee_shop,53.3441102,-6.2622185
 D2,Keogh's Cafe,Cafes,,53.3440435,-6.2621534
 D2,Kilkenny Cafe and Restaurant,Cafes,cafe;irish;european;coffee_shop;seafood;sandwich,53.3422203,-6.2554274
 D2,Klaw Seafood Cafe,Cafes,,53.3449396,-6.2634525
-D2,La Pausa Caffe,Cafes,italian,53.3452482,-6.2481452
+D2,La Pausa Caffe,Cafes,italian,53.3452762,-6.2482042
 D2,Le Centre-Ville,Cafes,,53.339931,-6.2620284
 D2,Le Pain Quotidien,Cafes,coffee_shop,53.3413411,-6.2576936
 D2,Le Petit Parisien,Cafes,,53.3423066,-6.2622452
@@ -2445,6 +2443,7 @@ D2,Starbucks,Cafes,coffee_shop,53.343084,-6.2593044
 D2,Starbucks,Cafes,coffee_shop,53.3473518,-6.2557982
 D2,Steam Cafe,Cafes,,53.3418464,-6.2492664
 D2,Sumo Coffee Roasters and Showroom,Cafes,coffee_shop,53.3452237,-6.2619579
+D2,Sushi & Go,Cafes,japanese,53.3457948,-6.2549991
 D2,Sweet Churro,Cafes,churros;pancakes,53.344148,-6.2676786
 D2,Sweet Nosh,Cafes,italian,53.3407584,-6.2615656
 D2,Tang,Cafes,mediterranean,53.3396223,-6.2585786
@@ -2470,7 +2469,6 @@ D2,Voilà,Cafes,,53.3379145,-6.2520063
 D2,Wall & Keogh,Cafes,tea_shop,53.3312016,-6.2647297
 D2,White Rabbit Café,Cafes,sandwich;coffee_shop,53.3419533,-6.2539548
 D2,World Gate Cafe,Cafes,,53.3335796,-6.2653294
-D2,sushi&co,Cafes,japanese,53.3457948,-6.2549991
 D2,Áras an Phiarsaigh Coffee Area,Cafes,coffee,53.3448157,-6.2551581
 D2,,Cafes,,53.344813,-6.2664581
 D2,,Cafes,,53.3414382,-6.2528001
@@ -3261,6 +3259,7 @@ D22,Salon Anu Boutique,Salons,,53.3563936,-6.4489196
 D22,Salon Aurora,Salons,,53.3140169,-6.3917927
 D22,Shell's Styles,Salons,,53.3210774,-6.3947726
 D22,Short Cuts,Salons,,53.3242142,-6.3962158
+D22,Tease Beauty & Aesthetics,Salons,,53.3583858,-6.4492493
 D22,The Grafton Barber (Adamstown),Salons,,53.3372228,-6.4701956
 D22,The Hair Crew,Salons,,53.3518272,-6.4622429
 D22,Venus,Salons,,53.3209138,-6.3948847
@@ -3713,6 +3712,7 @@ D3,DK Hair Design,Salons,,53.3706456,-6.206524
 D3,Gigi's,Salons,,53.3718452,-6.2526652
 D3,Grafton Barber,Salons,,53.3629313,-6.2369708
 D3,Hair Nails Beauty,Salons,,53.370744,-6.2388809
+D3,Hair Performance,Salons,,53.3715612,-6.2529516
 D3,Hession Hairdressing,Salons,,53.3597298,-6.1960891
 D3,Hession's Hairdressing,Salons,,53.3721844,-6.2524311
 D3,Jabert,Salons,,53.3672765,-6.255086
@@ -3730,7 +3730,6 @@ D3,Wonderful Barber,Salons,,53.3638541,-6.2342708
 D3,lemons.ie,Salons,,53.362954,-6.2192615
 D3,,Salons,,53.3646812,-6.2299269
 D3,,Salons,,53.3598451,-6.1960819
-D3,,Salons,,53.3715612,-6.2529516
 D3,,Salons,,53.3660409,-6.2481015
 D3,,Salons,,53.3708958,-6.2388278
 D3,,Salons,,53.3675802,-6.2272973
@@ -4102,10 +4101,10 @@ D5,Evelyn Bradley Pharmacy,Pharmacies,,53.3819223,-6.2053768
 D5,Health Express,Pharmacies,,53.3834219,-6.2155397
 D5,Lloyds Pharmacy,Pharmacies,,53.3897396,-6.2009498
 D5,Lloyds's Pharmacy,Pharmacies,,53.3798383,-6.1769928
+D5,MacNamara's Pharmacy Rahemy,Pharmacies,,53.3802051,-6.1780931
 D5,McCabes Pharmacy,Pharmacies,,53.3888436,-6.1951459
 D5,Pharmacy O'Reilly,Pharmacies,,53.382261,-6.2076462
 D5,Pure Pharmacy,Pharmacies,,53.3726375,-6.2093758
-D5,Raheny's Pharmacy,Pharmacies,,53.3802051,-6.1780931
 D5,Tullys Pharmacy,Pharmacies,,53.38013,-6.172096
 D5,Village Pharmacy,Pharmacies,,53.3879023,-6.2006457
 D5,Box 55 Restaurant,Restaurants,brazilian;pizza;sushi,53.3874557,-6.2009027
@@ -4604,7 +4603,7 @@ D7,Oxmantown,Cafes,,53.3491405,-6.2776658
 D7,Proper Order Coffee,Cafes,coffee_shop,53.3475482,-6.278069
 D7,Proper Order Coffee Co,Cafes,,53.3475317,-6.2794942
 D7,Provender & Family,Cafes,sandwich,53.3481917,-6.2933369
-D7,Quinneens,Cafes,,53.3636903,-6.2579373
+D7,Quinneens,Cafes,,53.3636187,-6.2579932
 D7,Red Bean Roastery,Cafes,coffee_shop;sandwich;coffee;tea;pastry,53.3496182,-6.2784956
 D7,Stay with us,Cafes,,53.3606003,-6.2749952
 D7,Synge & Byrne Café,Cafes,,53.3485147,-6.2853005
