@@ -352,7 +352,7 @@ Sowmiya agreed to work on the home page making it more attractive and user speci
 - Viknesh fine-tuned the chatbot.
 
 
-**Week 7 Lead: Vikneshwaran**
+**Week 10 Lead: Vikneshwaran**
 **Meeting 1 Friday (1 - 2 pm)**
 - attendees: Sowmiya, Catherine, Shreyas, Santhosh, Vignesh
 - discussed on the feedback we received
@@ -362,3 +362,52 @@ Sowmiya agreed to work on the home page making it more attractive and user speci
 - catherine agreed to work on manual and automated testing
 - sowmiya agreed to work on video gen and how it works tab
 - santhosh agreed to work on properties integration.
+
+
+**Week 10**
+  **Meeting 2 Sunday 9.30pm -10pm**
+- Attendees: Shreyash, Santosh, Catherine, Viknesh, Sowmiya.
+- Viknesh started working on the district profile maps to fix the drag and drop location.
+- Santhosh started working on delete account button.
+- Catherine started to do testing.
+- Sowmiya started working on the video generation.
+- Shreyas started working on changing to a light color theme for the whole website.
+
+
+**Week 10**
+  **Meeting 3 Monday 9.30pm -10pm**
+- Attendees: Shreyash, Santosh, Catherine, Viknesh, Sowmiya.
+- Viknesh completed the fixes on Universities page, changed AI chatbot name and fixes on the maps
+- Santhosh completed the delete account button
+- Catherine completed manual testing 
+- Sowmiya worked on the how it works page fix and video generation.
+- Shreyas changed to a lighter color theme for the whole website.
+
+**Week 10**
+  **Meeting 4 Tuesday 9.45pm -10:20pm**
+- Attendees: Santosh, Catherine, Viknesh, Sowmiya.
+- Viknesh is working on porting the map from openstreetmaps to google map
+- Santhosh added forget password feature
+- Catherine did automated testing using playwright and did testing with 5 users
+- Sowmiya completed video generation and started user evaluations.
+
+
+**Week 10**
+  **Meeting 5 Wednesday 9.30pm - 9:50pm**
+- Attendees: Santosh, Catherine, Viknesh, Sowmiya, Shreyash.
+- Viknesh completed the map porting on both district profile and recommendation page. 
+- Santhosh compared other websites with findmydublin website.
+- Catherine did testing with 500 users work load and some manual testing.
+- Sowmiya completed user evaluations.
+- Shreyas worked on home page and did language testing with users.
+
+  **Week 11**
+  **Meeting 1 Friday 9:30 - 10:00 pm**
+  - Attendees: Santhosh, Vignesh, Sheryash, Catherine, Sowmiya
+  - Discussed about the task for the week.
+  - Tasks have been split among the team members
+  - Vignesh agreed to fix the map
+  - Sheryash agreed to work on finding out crime racism attack on international student
+  - Sowmiya agreed to work on front page
+  - Catherine agreed to work on fixing the network loads
+  - Santhosh agreed to work on adding more languages.

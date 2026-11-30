@@ -31,6 +31,21 @@ async function openFirstMatch(page) {
   return main
 }
 
+test('a match can be saved for later once logged in, and the airport journey opens on the district map', async ({ page }) => {
+  const errors = watchErrors(page)
+  await page.goto(resultsUrl())
+  const main = await openFirstMatch(page)
+  // these tests run without log in, so "Save area" asks the student to log in first
+  await expect(main.getByRole('link', { name: /Log in to save this area/ })).toHaveAttribute('href', '/login')
+  await clickTab(main, 'From the airport')
+  await main.getByRole('button', { name: /See this journey on the .* map/ }).click()
+  // the district profile opens on its Journey tab, from Dublin Airport to the matched area
+  await expect(page).toHaveURL(/\/districts/)
+  await expect(page.locator('input[aria-label="Start point"]').first()).toHaveValue('Dublin Airport')
+  await expect(page.locator('input[aria-label="Destination"]').first()).toHaveValue(/, (D\d+W?|[AK]\d{2})$/)
+  errors.check()
+})
+
 test('every results tab shows its content', async ({ page }) => {
   const errors = watchErrors(page)
   await page.goto(resultsUrl())
@@ -41,6 +56,7 @@ test('every results tab shows its content', async ({ page }) => {
     ['Safety', /Safety score|safety/i],
     ['Places to live', /Daft\.ie|Rent\.ie|residence/i],
     ['Letting agents', /PSRA/],
+    ['From the airport', /From the airport to/],
   ]
   for (const [name, expected] of tabs) {
     await clickTab(main, name)

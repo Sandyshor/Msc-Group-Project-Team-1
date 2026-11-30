@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 import { watchErrors } from './helpers.js'
 
 const PAGES = [
-  ['/', 'Find My Dublin · Student housing guide', /new\s*to Dublin/i],
+  ['/', 'Find My Dublin · Student housing guide', /Find the Dublin area/i],
   ['/districts', 'Explore districts · Find My Dublin', /Dublin district profiles/i],
   ['/campuses', 'Universities · Find My Dublin', /Find your campus/i],
   ['/attractions', 'Famous attractions · Find My Dublin', /Famous attractions/i],
@@ -13,6 +13,7 @@ const PAGES = [
   ['/login', 'Log in · Find My Dublin', /Your Dublin story continues here/i],
   ['/signup', 'Sign up · Find My Dublin', /Make Dublin feel like home/i],
   ['/my-searches', 'My recent searches · Find My Dublin', /Your searches/i],
+  ['/saved-areas', 'Saved areas · Find My Dublin', /Saved areas/i],
   ['/terms', 'Terms of use · Find My Dublin', /Terms of use/i],
   ['/privacy', 'Privacy policy · Find My Dublin', /Privacy policy/i],
   ['/contact', 'Contact · Find My Dublin', /Get in touch/i],
