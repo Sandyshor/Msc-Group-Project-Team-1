@@ -30,7 +30,7 @@ export default function HomeHero() {
         </div>
       </div>
 
-      <Link className="hm-visual" to="/districts" aria-label="Open the Explore districts map">
+      <Link className="hm-visual" to="/districts" title="Open the Explore districts map">
         <figure className="hm-map-frame">
           <img
             className="hm-map"
