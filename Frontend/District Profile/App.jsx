@@ -288,7 +288,8 @@ export default function App() {
   }, [selectedId, clearDistrict]);
 
   const selectDistrict = useCallback((code, fromTour = false) => {
-    if (!fromTour) { setTouring(false); setTabState('overview'); }
+    if (!fromTour) setTouring(false);
+    setTabState('overview'); // every district opens on its overview (a tour step then opens its own tab)
     setPlace(null);
     setDirections(false);
     setSelectedId(code);
@@ -324,6 +325,8 @@ export default function App() {
   const endTour = useCallback(() => setTouring(false), []);
   // "How to use this page" steps: open the tab on the district shown (D7 as the example if none is)
   const showTourFeature = (f) => {
+    // the search box is on the start panel: show it (the tour carries on with D1 next)
+    if (f.start) { setPlace(null); setDirections(false); setSelectedId(null); return; }
     if (!selectedId) selectDistrict('D7', true);
     if (f.tab) setTab(f.tab);
   };

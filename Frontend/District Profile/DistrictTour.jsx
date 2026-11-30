@@ -19,10 +19,10 @@ const FEATURES = [
   { key: 'amen', icon: '🛒', title: 'Amenities', tab: 'amen', spot: '.profile-tabs [data-tab="amen"]',
     text: <><b>Supermarkets, cafés, gyms, parks, pharmacies</b> and more in the district. Pick a supermarket chain to see its shops on the map.</> },
   { key: 'safety', icon: '🛡️', title: 'Safety', tab: 'safety', spot: '.profile-tabs [data-tab="safety"]',
-    text: <>The district’s <b>safety score</b> and recorded crime by type. Switch on <b>Safety map</b> above the map to see it street by street.</> },
+    text: <>The district’s <b>safety score</b> and recorded crime by type. Tick <b>Safety</b> under <b>Show on map</b> to see it street by street.</> },
   { key: 'rent', icon: '€', title: 'Rent', tab: 'rent', spot: '.profile-tabs [data-tab="rent"]',
     text: <>Typical <b>monthly rents</b> for single and double rooms, studios and 1–3 bed homes.</> },
-  { key: 'search', icon: '🔎', title: 'Search the map', spot: '.map-search .ps',
+  { key: 'search', icon: '🔎', title: 'Search the map', start: true, spot: '.map-search .ps',
     text: <>Find a <b>university, place, street or district</b> (try “UCD” or “Temple Bar”) and get directions from or to it.</> },
 ];
 const F = FEATURES.length;
