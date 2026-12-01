@@ -754,6 +754,10 @@ function AirportRoute({ result, hasProfile }) {
   return (
     <div className="airport">
       <h3>Arriving in Dublin? From the airport to {name}</h3>
+      <p className="airport-note" role="note">
+        <b>Good to know:</b> there is no train from Dublin Airport to the city centre. You get into the city by
+        bus or coach (such as Dublin Express, Aircoach or Dublin Bus routes 16 and 41), or by taxi.
+      </p>
       {!place?.lat && <p className="result-muted">We don’t have a location for this area yet.</p>}
       {place?.lat && !journey && !failed && (
         <p className="result-muted" role="status">Finding the journey from Dublin Airport…</p>

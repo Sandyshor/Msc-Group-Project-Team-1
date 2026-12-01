@@ -38,6 +38,7 @@ test('a match can be saved for later once logged in, and the airport journey ope
   // these tests run without log in, so "Save area" asks the student to log in first
   await expect(main.getByRole('link', { name: /Log in to save this area/ })).toHaveAttribute('href', '/login')
   await clickTab(main, 'From the airport')
+  await expect(main.getByRole('note')).toContainText('no train from Dublin Airport')
   await main.getByRole('button', { name: /See this journey on the .* map/ }).click()
   // the district profile opens on its Journey tab, from Dublin Airport to the matched area
   await expect(page).toHaveURL(/\/districts/)
