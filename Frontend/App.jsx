@@ -19,7 +19,6 @@ import BrandLogo from './BrandLogo'
 import InfoPage, { NotFound } from './pages/InfoPages'
 import ThingsToKnow from './pages/ThingsToKnow'
 import MySearches from './pages/MySearches'
-import SavedAreas from './pages/SavedAreas'
 import { watchUser, logOut, firstNameOf, WELCOME_KEY } from './firebase'
 
 // Fits the header to whatever room it has - window size, browser zoom, Windows display scaling, scrollbars,
@@ -72,7 +71,7 @@ function useHeaderFit(headerRef, deps) {
 const PAGE_TITLES = {
   '/districts': 'Explore districts', '/campuses': 'Universities', '/attractions': 'Famous attractions',
   '/results': 'Your matches', '/how-it-works': 'How it works', '/questionnaire': 'Find my match',
-  '/login': 'Log in', '/signup': 'Sign up', '/my-searches': 'My recent searches', '/saved-areas': 'Saved areas', '/things-to-know': 'Things to know', '/terms': 'Terms of use',
+  '/login': 'Log in', '/signup': 'Sign up', '/things-to-know': 'Things to know', '/terms': 'Terms of use',
   '/privacy': 'Privacy policy', '/contact': 'Contact',
 }
 
@@ -82,17 +81,7 @@ function App() {
     const page = location.pathname === '/' ? null : (PAGE_TITLES[location.pathname] || 'Page not found')
     document.title = page ? `${page} · Find My Dublin` : 'Find My Dublin · Student housing guide'
   }, [location.pathname])
-  // (the tour moves between pages itself, and closes by itself when the visitor goes to another page: SiteTour.jsx)
   const [tourOpen, setTourOpen] = useState(false)
-  // The tour opens by itself every time someone opens (or reloads) the website on the home page.
-  // Pages opened from a link (a district, the results...) are left alone so the tour doesn't pull people away.
-  // (once per page load; if they leave the home page before it opens, it doesn't open)
-  const tourShown = useRef(false)
-  useEffect(() => {
-    if (tourShown.current || location.pathname !== '/') return undefined
-    const timer = setTimeout(() => { tourShown.current = true; setTourOpen(true) }, 1200)
-    return () => clearTimeout(timer)
-  }, [location.pathname])
   // The menu button appears when the header runs out of room (narrow windows or a zoomed-in browser)
   const [menuOpen, setMenuOpen] = useState(false)
   // Who is logged in (Firebase), so the header can say so and offer Log out
@@ -110,7 +99,7 @@ function App() {
     const t = setTimeout(() => setWelcome(null), 7000)
     return () => clearTimeout(t)
   }, [user?.uid]) // eslint-disable-line react-hooks/exhaustive-deps
-  // "Hi, name" opens a small menu: My recent searches, Saved areas, Delete my account, Log out
+  // "Hi, name" opens a small menu: My recent searches, Log out
   const [accountOpen, setAccountOpen] = useState(false)
   const accountRef = useRef(null)
   useEffect(() => { setAccountOpen(false) }, [location.pathname, user])
@@ -140,38 +129,23 @@ function App() {
     <div className="site-shell">
       <header ref={headerRef} className={`navbar ${location.pathname === '/' ? 'navbar-home' : ''}${headerLevel ? ` ${headerLevel}` : ''}${menuOpen ? ' menu-open' : ''}`}>
         
-<BrandLogo />
+<BrandLogo light={location.pathname !== '/'} />
 
 
         
 <nav className="nav-links">
   {/* NavLink marks the current page */}
   <NavLink to="/" end>Home</NavLink>
-  <NavLink to="/districts">Explore districts</NavLink>
+  <NavLink to="/districts">Explore areas</NavLink>
   <NavLink to="/campuses">Universities</NavLink>
   <NavLink to="/attractions">Famous attractions</NavLink>
-  <NavLink to="/how-it-works">How it works</NavLink>
+  <NavLink to="/things-to-know">Things to know</NavLink>
 </nav>
 
 
         
 <div className="nav-actions">
   <LanguageSwitcher />
-  <Link className="nav-cta" to="/questionnaire">
-    Find my match <span>↗</span>
-  </Link>
-
-  <button
-    type="button"
-    className="tour-trigger"
-    onClick={() => setTourOpen(true)}
-    aria-haspopup="dialog"
-    aria-expanded={tourOpen}
-    aria-controls={tourOpen ? 'site-tour-panel' : undefined}
-  >
-    <svg className="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></svg>
-    Take a tour
-  </button>
 
   {user ? (
     <div className="account-menu" ref={accountRef}>
@@ -185,8 +159,6 @@ function App() {
         <div className="account-dropdown" role="menu">
           <p className="account-who">{user.email}</p>
           <Link role="menuitem" to="/my-searches">My recent searches</Link>
-          <Link role="menuitem" to="/saved-areas">Saved areas</Link>
-          <Link role="menuitem" to="/my-searches#delete-account">Delete my account</Link>
           <button role="menuitem" type="button" onClick={() => { setAccountOpen(false); logOut() }}>Log out</button>
         </div>
       )}
@@ -207,17 +179,14 @@ function App() {
 {menuOpen && (
   <nav id="site-menu" className="site-menu" aria-label="Menu">
     <NavLink to="/" end>Home</NavLink>
-    <NavLink to="/districts">Explore districts</NavLink>
+    <NavLink to="/districts">Explore areas</NavLink>
     <NavLink to="/campuses">Universities</NavLink>
     <NavLink to="/attractions">Famous attractions</NavLink>
     <NavLink to="/things-to-know">Things to know</NavLink>
-    <NavLink to="/how-it-works">How it works</NavLink>
     <div className="site-menu-row">
-      <button type="button" onClick={() => { setMenuOpen(false); setTourOpen(true) }}>Take a tour</button>
       {user ? (
         <>
           <Link to="/my-searches">My searches</Link>
-          <Link to="/saved-areas">Saved areas</Link>
           <button type="button" onClick={() => { setMenuOpen(false); logOut() }}>Log out ({firstName})</button>
         </>
       ) : <Link to="/login">Log in</Link>}
@@ -242,7 +211,7 @@ function App() {
 
       <main>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Home onStartTour={() => setTourOpen(true)} />} />
           <Route path="/districts" element={<Districts />} />
           {/* Not /universities: the backend already uses that address for its list of universities */}
           <Route path="/campuses" element={<UniversitiesPage />} />
@@ -253,7 +222,6 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/my-searches" element={<MySearches />} />
-          <Route path="/saved-areas" element={<SavedAreas />} />
           <Route path="/things-to-know" element={<ThingsToKnow />} />
           <Route path="/terms" element={<InfoPage page="terms" />} />
           <Route path="/privacy" element={<InfoPage page="privacy" />} />

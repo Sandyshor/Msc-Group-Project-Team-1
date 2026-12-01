@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import './SiteFooter.css'
 
 const COLUMNS = [
-  ['Explore', [['/districts', 'District profiles'], ['/campuses', 'Universities'], ['/attractions', 'Famous attractions'], ['/how-it-works', 'How it works']]],
+  ['Explore', [['/districts', 'Explore areas'], ['/campuses', 'Universities'], ['/things-to-know', 'Student guide'], ['/how-it-works', 'How it works']]],
   ['Get started', [['/questionnaire', 'Find my match'], ['/things-to-know', 'Things to know'], ['/login', 'Log in']]],
   ['Help', [['/contact', 'Contact us'], ['/privacy', 'Privacy policy'], ['/terms', 'Terms of use']]],
 ]
@@ -18,7 +18,7 @@ export default function SiteFooter() {
         <div className="sf-brand">
           <Link to="/" className="sf-logo" aria-label="Find My Dublin home">
             <img src="/images/find-your-dublin-logo.png" alt="" />
-            <img src="/images/find-my-dublin-wordmark-4k.png" alt="Find My Dublin" className="sf-wordmark" />
+            <img src="/images/find-my-dublin-wordmark-light.png" alt="Find My Dublin" className="sf-wordmark" />
           </Link>
           <p>Helping international students find the right neighbourhood, settle in, and feel at home in Dublin.</p>
           <div className="sf-cta">
