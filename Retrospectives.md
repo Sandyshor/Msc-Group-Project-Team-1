@@ -407,6 +407,15 @@ Sowmiya agreed to work on the home page making it more attractive and user speci
   - Discussed about the task for the week.
   - Tasks have been split among the team members
   - Vignesh agreed to fix the map
+ 
+  **Week 11**
+  **Meeting 2 Monday 10:00 - 10:30 pm**
+  - Attendees: Santhosh, Vignesh, Sowmiya, Catherine, Sheryash
+  - Sowmiya started working on fixing the home page
+  - sheryash started finding out the recent racism attack happened on international students and adding them in map
+  - Vignesh accomplished the making district profile interactive
+  - Santhosh started doing the API test
+  - Catherine started doing the Usability test and load test on recommendation API
   - Sheryash agreed to work on finding out crime racism attack on international student
   - Sowmiya agreed to work on front page
   - Catherine agreed to work on fixing the network loads
