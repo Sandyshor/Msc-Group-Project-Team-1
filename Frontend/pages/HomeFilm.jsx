@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './HomeFilm.css'
 
-const FILM = '/video/dublin-intro.mp4'
+const FILM = '/videos/dublin-intro.mp4'
 const POSTER = '/images/film/poster-liffey.jpg'
 
 const HIGHLIGHTS = [
-  { icon: 'plane', title: 'Land and settle in', text: 'From the airport into the heart of the city.' },
-  { icon: 'tram', title: 'Get around easily', text: 'Luas, buses and walkable Georgian streets.' },
-  { icon: 'people', title: 'Find your people', text: 'Cafés, culture and a big student community.' },
+  { icon: 'plane', title: 'Plan your arrival', text: 'Understand the first steps of moving to Dublin.' },
+  { icon: 'tram', title: 'Map your daily journey', text: 'Compare campus travel, buses and walking routes.' },
+  { icon: 'people', title: 'Find your community', text: 'Choose a neighbourhood that fits the life you want.' },
 ]
 
 const ICONS = {
@@ -62,13 +62,13 @@ export default function HomeFilm() {
       <div className="hf-inner">
         <div className="hf-copy">
           <h2 id="hf-title">
-            <span>Explore Dublin.</span>
-            <em>Feel the place.</em>
+            <span>Plan your Dublin.</span>
+            <em>Feel at home.</em>
             <svg className="hf-brush" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
               <path d="M4 17C80 6 190 4 296 10" />
             </svg>
           </h2>
-          <p className="hf-lead">A short film about the streets, the river and the everyday energy of the city you&rsquo;re moving to.</p>
+          <p className="hf-lead">A one-minute introduction to campus life, neighbourhoods and building an everyday routine in Dublin.</p>
 
           <ul className="hf-points">
             {HIGHLIGHTS.map((h) => (
@@ -83,7 +83,7 @@ export default function HomeFilm() {
             <button type="button" className="hf-btn hf-btn-primary" aria-pressed={playing}
               onClick={() => (playing ? video.current?.pause() : play(started && !ended ? undefined : 0))}>
               <Icon name={playing ? 'pause' : 'play'} filled />
-              {playing ? 'Pause' : ended ? 'Play again' : started ? 'Resume' : 'Play the film'} <small>1:28</small>
+              {playing ? 'Pause' : ended ? 'Play again' : started ? 'Resume' : 'Play the film'} <small>1:16</small>
             </button>
             <Link className="hf-btn hf-btn-ghost" to="/questionnaire">Find my match <Icon name="arrow" /></Link>
           </div>
@@ -106,13 +106,13 @@ export default function HomeFilm() {
               Your browser does not support embedded video.
             </video>
             {!started && (
-              <button type="button" className="hf-overlay" onClick={() => play(0)}>
+              <button type="button" className="hf-overlay" onClick={() => play(0)} aria-label="Play the film about Dublin">
                 <span className="hf-play"><Icon name="play" filled /></span>
                 <span className="hf-overlay-text">
-                  <strong>Watch the intro</strong>
-                  <span>A short film about your new city</span>
+                  <strong>Watch the introduction</strong>
+                  <span>A short look at student life in Dublin</span>
                 </span>
-                <span className="hf-duration">1:28</span>
+                <span className="hf-duration">1:16</span>
               </button>
             )}
           </div>
