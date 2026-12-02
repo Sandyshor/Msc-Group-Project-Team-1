@@ -50,7 +50,7 @@
 .dp-loc:hover { background: #dfe9fb; }
 .dp-loc-error { margin: 0; color: #b3261e; font-size: .78rem; }
 .dp-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.dp-suggest > span { color: #6a7a70; font-size: .78rem; }
+.dp-suggest > span { color: #52685b; font-size: .78rem; }
 .dp-suggest button { padding: 4px 10px; border: 1.5px solid #dfe5df; border-radius: 999px; background: #fff; color: #1d2b24; font: 700 .76rem 'DM Sans', sans-serif; cursor: pointer; }
 .dp-suggest button:hover { border-color: #2f6a52; background: #f4f9f2; }
 
