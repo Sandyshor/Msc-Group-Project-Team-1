@@ -429,3 +429,12 @@ Sowmiya agreed to work on the home page making it more attractive and user speci
     - Vignesh completed working on district profile
     - Santhosh is working on API test to validate the valid and invalid request
     - Shreyash found few places where racist attack happened on international student and starting marking those place on map
+   
+    **Week 11**
+    **Meeting 3 Wednesday 10 - 10:30pm**
+    Attendees Sowmiya, Catherine, Shreyash, Santhosh, Vignesh
+    Catherine worked on improving performance score and did real user testing with 5 users
+    Shreyash wrote the code for the badges
+    Sowmiya evaluated the layout template for home page and updating the website visualization
+    Vignesh evaluated district profile
+    Santhosh documented the response time, error rate of the website, from Azure logs
