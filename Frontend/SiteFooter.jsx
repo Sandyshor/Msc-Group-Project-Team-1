@@ -1,5 +1,6 @@
 // Site-wide footer: brand and call to action, three columns of links, and a bottom bar
 import { Link } from 'react-router-dom'
+import BrandLogo from './BrandLogo'
 import './SiteFooter.css'
 
 const COLUMNS = [
@@ -16,10 +17,7 @@ export default function SiteFooter() {
       </svg>
       <div className="sf-top">
         <div className="sf-brand">
-          <Link to="/" className="sf-logo" aria-label="Find My Dublin home">
-            <img src="/images/find-your-dublin-logo.png" alt="" />
-            <img src="/images/find-my-dublin-wordmark-light.png" alt="Find My Dublin" className="sf-wordmark" />
-          </Link>
+          <BrandLogo className="sf-logo" ariaLabel="Find My Dublin home" />
           <p>Helping international students find the right neighbourhood, settle in, and feel at home in Dublin.</p>
           <div className="sf-cta">
             <Link className="sf-btn sf-btn-lime" to="/questionnaire">Find my match <span aria-hidden="true">↗</span></Link>

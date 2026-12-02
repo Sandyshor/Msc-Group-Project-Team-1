@@ -19,7 +19,6 @@ import BrandLogo from './BrandLogo'
 import InfoPage, { NotFound } from './pages/InfoPages'
 import ThingsToKnow from './pages/ThingsToKnow'
 import MySearches from './pages/MySearches'
-import SavedAreas from './pages/SavedAreas'
 import { watchUser, logOut, firstNameOf, WELCOME_KEY } from './firebase'
 
 // Fits the header to whatever room it has - window size, browser zoom, Windows display scaling, scrollbars,
@@ -72,7 +71,7 @@ function useHeaderFit(headerRef, deps) {
 const PAGE_TITLES = {
   '/districts': 'Explore districts', '/campuses': 'Universities', '/attractions': 'Famous attractions',
   '/results': 'Your matches', '/how-it-works': 'How it works', '/questionnaire': 'Find my match',
-  '/login': 'Log in', '/signup': 'Sign up', '/my-searches': 'My recent searches', '/saved-areas': 'Saved areas', '/things-to-know': 'Things to know', '/terms': 'Terms of use',
+  '/login': 'Log in', '/signup': 'Sign up', '/things-to-know': 'Things to know', '/terms': 'Terms of use',
   '/privacy': 'Privacy policy', '/contact': 'Contact',
 }
 
@@ -130,18 +129,17 @@ function App() {
     <div className="site-shell">
       <header ref={headerRef} className={`navbar ${location.pathname === '/' ? 'navbar-home' : ''}${headerLevel ? ` ${headerLevel}` : ''}${menuOpen ? ' menu-open' : ''}`}>
         
-<BrandLogo light={location.pathname !== '/'} />
+<BrandLogo />
 
 
         
 <nav className="nav-links">
   {/* NavLink marks the current page */}
   <NavLink to="/" end>Home</NavLink>
-  <NavLink to="/districts">Explore districts</NavLink>
+  <NavLink to="/districts">Explore areas</NavLink>
   <NavLink to="/campuses">Universities</NavLink>
   <NavLink to="/attractions">Famous attractions</NavLink>
   <NavLink to="/things-to-know">Things to know</NavLink>
-  <NavLink to="/how-it-works">How it works</NavLink>
 </nav>
 
 
@@ -161,8 +159,6 @@ function App() {
         <div className="account-dropdown" role="menu">
           <p className="account-who">{user.email}</p>
           <Link role="menuitem" to="/my-searches">My recent searches</Link>
-          <Link role="menuitem" to="/saved-areas">Saved areas</Link>
-          <Link role="menuitem" to="/my-searches#delete-account">Delete my account</Link>
           <button role="menuitem" type="button" onClick={() => { setAccountOpen(false); logOut() }}>Log out</button>
         </div>
       )}
@@ -183,16 +179,14 @@ function App() {
 {menuOpen && (
   <nav id="site-menu" className="site-menu" aria-label="Menu">
     <NavLink to="/" end>Home</NavLink>
-    <NavLink to="/districts">Explore districts</NavLink>
+    <NavLink to="/districts">Explore areas</NavLink>
     <NavLink to="/campuses">Universities</NavLink>
     <NavLink to="/attractions">Famous attractions</NavLink>
     <NavLink to="/things-to-know">Things to know</NavLink>
-    <NavLink to="/how-it-works">How it works</NavLink>
     <div className="site-menu-row">
       {user ? (
         <>
           <Link to="/my-searches">My searches</Link>
-          <Link to="/saved-areas">Saved areas</Link>
           <button type="button" onClick={() => { setMenuOpen(false); logOut() }}>Log out ({firstName})</button>
         </>
       ) : <Link to="/login">Log in</Link>}
@@ -228,7 +222,6 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/my-searches" element={<MySearches />} />
-          <Route path="/saved-areas" element={<SavedAreas />} />
           <Route path="/things-to-know" element={<ThingsToKnow />} />
           <Route path="/terms" element={<InfoPage page="terms" />} />
           <Route path="/privacy" element={<InfoPage page="privacy" />} />

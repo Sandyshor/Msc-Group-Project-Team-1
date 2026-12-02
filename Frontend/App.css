@@ -30,14 +30,22 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-shell { overflow: hidden; }
 
 .navbar {
-  min-height: 76px;
+  position: relative;
+  z-index: 1000;
+  min-height: 66px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 16px 6.5%;
-  background: var(--green);
-  color: #fffdf7;
+  margin: 12px 4% 0;
+  padding: 10px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  background: rgba(244, 247, 242, 0.9);
+  color: #1f3b2d;
+  box-shadow: 0 10px 35px rgba(8, 35, 26, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .brand {
@@ -54,14 +62,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .nav-links { display: flex; align-items: center; gap: 30px; }
 
-.nav-links a { font-size: 13px; color: #e6e9df; transition: color .2s; }
-.nav-links a:hover { color: #e6cda0; }
+.nav-links a { font-size: 13px; color: #29483a; transition: color .2s, background-color .2s; }
+.nav-links a:hover { color: #1f3b2d; background: rgba(31, 59, 45, 0.06); }
 
 .nav-cta {
-  background: var(--cream);
-  color: var(--green);
+  background: #2f5d50;
+  color: #fff;
   padding: 12px 18px;
-  border-radius: 6px;
+  border-radius: 999px;
   font-size: 13px;
   font-weight: 700;
 }
@@ -69,10 +77,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .tour-trigger {
   padding: 10px 12px;
-  border: 1px solid #d8c59e;
-  border-radius: 6px;
+  border: 1px solid #1f3b2d;
+  border-radius: 999px;
   background: transparent;
-  color: #fffdf7;
+  color: #1f3b2d;
   font: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -81,7 +89,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 .tour-trigger:hover {
-  background: #ffffff14;
+  background: rgba(31, 59, 45, 0.06);
 }
 
 .navbar .nav-icon {
@@ -293,7 +301,7 @@ h1 em { color: #8a9d79; font-weight: 500; }
 .footer p, .footer > a:last-child { color: #d4dfd5; font-size: 10px; }
 
 @media (max-width: 1050px) {
-  .navbar { padding-inline: 4%; }
+.navbar { padding-inline: 18px; }
   .nav-links { gap: 16px; }
   .hero-content { padding-left: 8%; }
   .district-section, .how-section { padding-left: 5%; padding-right: 5%; }
@@ -305,7 +313,7 @@ h1 em { color: #8a9d79; font-weight: 500; }
 }
 
 @media (max-width: 700px) {
-  .navbar { min-height: auto; flex-wrap: wrap; padding: 16px 5%; gap: 14px; }
+  .navbar { min-height: 66px; flex-wrap: wrap; margin: 8px 3% 0; padding: 8px 12px; gap: 14px; }
   .brand { font-size: 18px; }
   .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 10px; }
   .nav-links a { font-size: 11px; }
@@ -343,7 +351,7 @@ h1 em { color: #8a9d79; font-weight: 500; }
 }
 
 .login-link {
-  color: #fffaf1;
+  color: #1f3b2d;
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
@@ -352,9 +360,7 @@ h1 em { color: #8a9d79; font-weight: 500; }
   transition: opacity 0.2s ease;
 }
 
-.login-link:hover {
-  opacity: 0.75;
-}
+.login-link:hover { background: rgba(31, 59, 45, 0.06); }
 
 @media (max-width: 700px) {
   .nav-actions {
@@ -2179,66 +2185,23 @@ html {
 }
 
 
-/* Translucent navigation over the homepage photograph */
+/* The homepage keeps its overlay position while sharing the same navigation styling. */
 .navbar-home {
   position: fixed;
   z-index: 1500;
   top: 16px;
   left: 4%;
   width: 92%;
-  min-height: 66px;
-  padding: 10px 22px;
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  border-radius: 999px;
-  background: rgba(250, 247, 238, 0.82);
-  color: #123d31;
-  box-shadow: 0 10px 35px rgba(8, 35, 26, 0.12);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
-.navbar-home .brand {
-  color: #123d31;
-}
-
-.navbar-home .nav-links a {
-  color: #29483a;
-}
-
-.navbar-home .nav-links a:hover {
-  color: #a14d30;
+  margin: 0;
 }
 
 /* the current page, as a pill */
 .nav-links a.active {
   padding: 7px 16px;
   border-radius: 999px;
-  background: rgba(255, 253, 247, 0.16);
-  font-weight: 700;
-}
-
-.navbar-home .nav-links a.active {
   background: #dff3d4;
-  color: #123d31;
-}
-
-.navbar-home .nav-cta {
-  border-radius: 999px;
-  background: #123d31;
-  color: #fffaf0;
-}
-
-.navbar-home .login-link {
-  color: #123d31;
-}
-
-.navbar-home .tour-trigger {
-  border-color: #123d31;
-  color: #123d31;
-}
-
-.navbar-home .nav-actions {
-  gap: 16px;
+  color: #1f3b2d;
+  font-weight: 700;
 }
 
 @media (max-width: 700px) {
@@ -2246,17 +2209,6 @@ html {
     top: 9px;
     left: 3%;
     width: 94%;
-    padding: 10px 14px;
-    border-radius: 20px;
-    background: rgba(250, 247, 238, 0.91);
-  }
-
-  .navbar-home .brand {
-    font-size: 16px;
-  }
-
-  .navbar-home .nav-links {
-    gap: 10px;
   }
 }
 
