@@ -9,22 +9,28 @@ export default function HomeHero({ onStartTour }) {
   function startTour() {
     setTourPromptVisible(false)
     setBuddyVisible(false)
-    onStartTour()
+    onStartTour?.()
   }
 
   return (
     <section className="hm-hero" aria-labelledby="hm-title" data-site-tour="home">
+      <div className="hm-door-background" aria-hidden="true" />
       <div className="hm-copy">
-        <p className="hm-kicker">Your student guide to Dublin</p>
-        <h1 id="hm-title">New city. New chapter. The right place to call home.</h1>
+        <p className="hm-kicker">YOUR STUDENT GUIDE TO DUBLIN</p>
+        <h1 id="hm-title">
+          <span>Every new beginning opens a door.</span>
+          <span>Let's find the one that leads you home in Dublin.</span>
+        </h1>
         <p className="hm-lead">
-          Moving to Dublin to study? Discover the neighbourhood that fits your campus and everyday lifestyle.
+          Moving to Dublin for university? Discover the neighbourhood that suits your campus, budget and everyday lifestyle — even if you've never been to Dublin before.
         </p>
         <div className="hm-cta">
-          <Link className="hm-btn hm-btn-primary" to="/questionnaire">Find my neighbourhood <span aria-hidden="true">→</span></Link>
-          <Link className="hm-btn hm-btn-ghost" to="/how-it-works">How it works</Link>
+          <Link className="hm-btn hm-btn-primary" to="/questionnaire">
+            Find my neighbourhood <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
+
       {buddyVisible && (
         <div className="hm-buddy">
           {tourPromptVisible && (
@@ -48,8 +54,7 @@ export default function HomeHero({ onStartTour }) {
             <path d="M22 61 20 68M74 59 78 66" fill="none" stroke="#efbd91" strokeWidth="6" strokeLinecap="round" />
             <circle cx="49" cy="25" r="16" fill="#efbd91" />
             <path d="M33 25Q32 8 48 7 65 7 66 24 60 18 54 17 45 24 33 25Z" fill="#3c3028" />
-            <circle cx="44" cy="27" r="1.4" fill="#3c3028" />
-            <circle cx="55" cy="27" r="1.4" fill="#3c3028" />
+            <circle cx="44" cy="27" r="1.4" fill="#3c3028" /><circle cx="55" cy="27" r="1.4" fill="#3c3028" />
             <path d="M45 34Q50 38 55 34" fill="none" stroke="#9e5948" strokeWidth="1.8" strokeLinecap="round" />
             <path d="M35 116 25 116M70 116 79 116" fill="none" stroke="#173f32" strokeWidth="5" strokeLinecap="round" />
           </svg>
