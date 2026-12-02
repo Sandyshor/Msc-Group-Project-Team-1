@@ -98,18 +98,16 @@
     gap: 8px;
     min-height: 42px;
     padding: 0 14px;
-    border: 1.5px solid rgba(255, 253, 247, 0.5);
+    border: 1.5px solid rgba(31, 59, 45, 0.35);
     border-radius: 999px;
     background: transparent;
-    color: #fff;
+    color: #1f3b2d;
     font: inherit;
     font-size: 14.5px;
     font-weight: 700;
     cursor: pointer;
   }
-  .navbar-home.nav-compact .menu-toggle { border-color: rgba(18, 61, 49, 0.35); color: #123d31; }
-  .nav-compact .menu-toggle:hover { background: rgba(255, 255, 255, 0.1); }
-  .navbar-home.nav-compact .menu-toggle:hover { background: rgba(18, 61, 49, 0.06); }
+  .nav-compact .menu-toggle:hover { background: rgba(31, 59, 45, 0.06); }
   .nav-compact .menu-toggle:focus-visible { outline: 2px solid #e6cda0; outline-offset: 2px; }
   .nav-compact .menu-bars { position: relative; display: inline-grid; gap: 3.5px; width: 16px; }
   .nav-compact .menu-bars i { display: block; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s ease, opacity .2s ease; }
@@ -206,9 +204,6 @@
 .navbar.nav-tight-2 .tour-trigger, .navbar.nav-tight-2 .login-link { padding: 9px 10px; font-size: 14px; }
 .navbar.nav-tight-2 .tour-trigger .nav-icon, .navbar.nav-tight-2 .login-link .nav-icon { display: none; }
 .navbar.nav-tight-2 .lang-switch-button { padding-inline: 10px; }
-
-/* Side padding grows smoothly with the window (no jump at 1600px), so zooming out never squeezes the header */
-.navbar:not(.navbar-home) { padding-inline: clamp(16px, 2.5vw, 56px); }
 
 /* "Welcome back, Vignesh!" right after logging in or signing up (App.jsx) */
 .welcome-toast {
