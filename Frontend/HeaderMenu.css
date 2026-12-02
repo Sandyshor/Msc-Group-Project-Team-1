@@ -1,5 +1,93 @@
 /* Menu button + dropdown for when the header runs out of room */
 .menu-toggle { display: none; }
+
+/* Compact language control and its anchored menu. */
+.lang-switch {
+  position: relative;
+  flex: 0 0 auto;
+}
+.lang-switch-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(31, 59, 45, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #1f3b2d;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lang-switch-button:hover { background: rgba(255, 255, 255, 0.85); }
+.lang-switch-button:focus-visible { outline: 2px solid #52664f; outline-offset: 2px; }
+.lang-globe {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lang-chevron {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.18s ease;
+}
+.lang-switch.is-open .lang-chevron { transform: rotate(180deg); }
+.lang-menu {
+  position: absolute;
+  z-index: 1300;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 190px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border: 1px solid #e3ddcf;
+  border-radius: 14px;
+  background: #fffdf8;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  color: #1f3b2d;
+}
+.lang-menu li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.lang-menu li:hover,
+.lang-menu li:focus-visible { outline: none; background: #f1f5ec; }
+.lang-menu li.is-current { background: #e8efdf; }
+.lang-own { font-size: 14px; font-weight: 600; }
+.lang-english { margin-left: auto; color: #68756b; font-size: 12px; }
+.lang-check {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* Shown when the header has set .nav-compact on itself because the full row of links doesn't fit
    (narrow or zoomed windows, Windows display scaling, longer translations). See useCompactHeader in App.jsx. */
   .navbar.nav-compact .nav-links, .navbar.nav-compact .tour-trigger, .navbar.nav-compact .login-link { display: none; }
@@ -73,6 +161,7 @@
   .navbar .nav-cta { display: none; }
   .navbar .lang-switch-button > span:not(.lang-globe) { display: none; } /* just the globe on phones */
   .navbar .lang-switch-button { padding: 0 9px; gap: 2px; }
+  .navbar .lang-chevron { display: none; }
   .site-menu { right: 8px; }
 }
 @media (max-width: 700px) {
