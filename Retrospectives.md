@@ -413,10 +413,19 @@ Sowmiya agreed to work on the home page making it more attractive and user speci
   - Attendees: Santhosh, Vignesh, Sowmiya, Catherine, Sheryash
   - Sowmiya started working on fixing the home page
   - sheryash started finding out the recent racism attack happened on international students and adding them in map
-  - Vignesh accomplished the making district profile interactive
+  - Vignesh is working on making district profile interactive
   - Santhosh started doing the API test
   - Catherine started doing the Usability test and load test on recommendation API
   - Sheryash agreed to work on finding out crime racism attack on international student
   - Sowmiya agreed to work on front page
   - Catherine agreed to work on fixing the network loads
   - Santhosh agreed to work on adding more languages.
+ 
+    **Week 11**
+    **Meeting 3 Tuesday 10 - 10:30pm**
+    - Attendees: Santhosh, Vignesh, Shreyash, Sowmiya, Catherine
+    - Sowmiya is fixing the home page and working on fixing bugs.
+    - Catherine is working on load test on recommendation API
+    - Vignesh completed working on district profile
+    - Santhosh is working on API test to validate the valid and invalid request
+    - Shreyash found few places where racist attack happened on international student and starting marking those place on map
