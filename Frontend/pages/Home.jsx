@@ -2,11 +2,13 @@ import './HomePage.css'
 import HomeHero from './HomeHero'
 import HomeFilm from './HomeFilm'
 import HomeFaq from './HomeFaq'
+import HomeStudent from './HomeStudent'
 
-function Home() {
+function Home({ onStartTour }) {
   return (
     <div className="fd-home">
-      <HomeHero />
+      <HomeHero onStartTour={onStartTour} />
+      <HomeStudent />
       <HomeFilm />
       <HomeFaq />
     </div>
