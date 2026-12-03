@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { earn } from './badgeStore'
 
 // '' = same address as the website (Azure serves both); unset = the Render API.
 const API_URL = import.meta.env.VITE_API_URL ?? 'https://crib-crew-recommender-api.onrender.com'
@@ -68,6 +69,7 @@ function LanguageSwitcher() {
 
   useEffect(() => {
     try { localStorage.setItem('language', lang) } catch { /* ignore */ }
+    if (lang !== 'en') earn('multilingual')
     document.documentElement.lang = lang
     translatePage(lang)
 
