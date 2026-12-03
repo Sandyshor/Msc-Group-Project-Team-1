@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import JourneyBaseMap from './JourneyBaseMap';
 import GoogleBaseMap from './GoogleBaseMap';
 import { hasGoogleMaps } from './googleMaps';
-import { ACTIVE_DISTRICTS, DUBLIN_DISTRICTS } from './mapShared';
+import { ACTIVE_DISTRICTS } from './mapShared';
 import DistrictProfile, { TABS } from './DistrictProfile';
 import JourneyPlannerPanel, { routeTabLabel } from './JourneyPlannerPanel';
 import { fetchRoutes } from './journey';
@@ -319,17 +319,16 @@ export default function App() {
     if (data && selectedId && !isVisible(selectedId)) selectDistrict(ACTIVE_DISTRICTS.find(isVisible));
   }, [filter]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // The guided tour visits D1 to D24 in order (only one side of the Liffey when a side filter is on)
-  const tourCodes = useMemo(() => (data ? DUBLIN_DISTRICTS.filter((c) => data.profiles[c] && isVisible(c)) : []), [data, isVisible]);
-  const showTourStop = useCallback((code) => selectDistrict(code, true), [selectDistrict]);
-  const endTour = useCallback(() => setTouring(false), []);
-  // "How to use this page" steps: open the tab on the district shown (D7 as the example if none is)
-  const showTourFeature = (f) => {
-    // the search box is on the start panel: show it (the tour carries on with D1 next)
-    if (f.start) { setPlace(null); setDirections(false); setSelectedId(null); return; }
-    if (!selectedId) selectDistrict('D7', true);
-    if (f.tab) setTab(f.tab);
+  // "Take the tour": a short walk through the page's buttons. Each step asks for the view it explains:
+  // the start panel, a district's overview (D7 as the example) or its tabs. Finishing goes back to the start.
+  const showTourPage = (page) => {
+    setPlace(null);
+    setDirections(false);
+    if (page === 'start') { setSelectedId(null); return; }
+    if (selectedId !== 'D7') selectDistrict('D7', true);
+    setTabState(page === 'tabs' ? 'rent' : 'overview');
   };
+  const endTour = useCallback(() => { setTouring(false); setSelectedId(null); setPlace(null); setDirections(false); }, []);
 
   // A start typed into the planner: bring it into view (with both ends set, the route is fitted instead)
   useEffect(() => {
@@ -431,7 +430,7 @@ export default function App() {
               onClose={() => setComparing(false)}
             />
           )}
-          {touring && <DistrictTour data={data} codes={tourCodes} onShow={showTourStop} onFeature={showTourFeature} onEnd={endTour} />}
+          {touring && <DistrictTour onStep={showTourPage} onEnd={endTour} />}
           <MapLegend selectedId={selectedId} layers={layers} />
           </div>
 
