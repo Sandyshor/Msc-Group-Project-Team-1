@@ -36,8 +36,9 @@ html body .closing-cta {
 }
 
 html body .navbar {
-  position: relative;
-  z-index: 1000;
+  position: sticky;
+  top: 12px;
+  z-index: 2000;
   margin: 12px 4% 0;
   min-height: 66px;
   padding: 10px 22px;
@@ -50,7 +51,8 @@ html body .navbar {
   -webkit-backdrop-filter: blur(16px);
 }
 html body .navbar-home {
-  position: absolute;
+  position: fixed;
+  z-index: 2000;
   top: 16px;
   left: 4%;
   width: 92%;
