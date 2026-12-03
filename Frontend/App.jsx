@@ -3,7 +3,6 @@ import './HeaderMenu.css'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
-import HowItWorks from './pages/Howitworks'
 import Questionnaire from './pages/Questionnaire'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
@@ -72,7 +71,7 @@ function useHeaderFit(headerRef, deps) {
 // The browser tab's title for each page (the home page keeps the site's full title from index.html)
 const PAGE_TITLES = {
   '/districts': 'Explore districts', '/campuses': 'Universities', '/attractions': 'Famous attractions',
-  '/results': 'Your matches', '/how-it-works': 'How it works', '/questionnaire': 'Find my match',
+  '/results': 'Your matches', '/questionnaire': 'Find my match',
   '/login': 'Log in', '/signup': 'Sign up', '/things-to-know': 'Things to know', '/terms': 'Terms of use',
   '/privacy': 'Privacy policy', '/contact': 'Contact',
 }
@@ -112,8 +111,8 @@ function App() {
     const onKey = (e) => { if (e.key === 'Escape') setAccountOpen(false) }
     const onClick = (e) => { if (!accountRef.current?.contains(e.target)) setAccountOpen(false) }
     window.addEventListener('keydown', onKey)
-    window.addEventListener('mousedown', onClick)
-    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('mousedown', onClick) }
+    window.addEventListener('pointerdown', onClick)
+    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('pointerdown', onClick) }
   }, [accountOpen])
   const headerRef = useRef(null)
   const headerLevel = useHeaderFit(headerRef, [location.pathname, firstName])
@@ -154,16 +153,17 @@ function App() {
   {user ? (
     <div className="account-menu" ref={accountRef}>
       <button type="button" className="login-link login-user" aria-haspopup="menu" aria-expanded={accountOpen}
-        title={`Logged in as ${user.email}`} onClick={() => setAccountOpen((v) => !v)}>
+        aria-label={`Profile menu for ${firstName}`} title={`Logged in as ${user.email}`}
+        onClick={() => setAccountOpen((v) => !v)}>
         <svg className="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" /></svg>
-        Hi, {firstName}
+        <span className="login-user-label">Hi, {firstName}</span>
         <span className="account-caret" aria-hidden="true">▾</span>
       </button>
       {accountOpen && (
         <div className="account-dropdown" role="menu">
           <p className="account-who">{user.email}</p>
           <MenuBadgeCard onOpen={() => { setAccountOpen(false); setBadgesOpen(true) }} />
-          <Link role="menuitem" to="/my-searches">My recent searches</Link>
+          <Link role="menuitem" to="/my-searches" onClick={() => setAccountOpen(false)}>My recent searches</Link>
           <button role="menuitem" type="button" onClick={() => { setAccountOpen(false); logOut() }}>Log out</button>
         </div>
       )}
@@ -222,7 +222,6 @@ function App() {
           <Route path="/campuses" element={<UniversitiesPage />} />
           <Route path="/attractions" element={<AttractionsPage />} />
           <Route path="/results" element={<Results />} />
-          <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/questionnaire" element={<Questionnaire />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
