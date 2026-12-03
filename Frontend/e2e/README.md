@@ -6,6 +6,7 @@ Three kinds of automated tests check the website. All of them also run on GitHub
 | | What it checks | Tool | Where |
 |---|---|---|---|
 | Backend tests | The recommender, rents, safety scores, commute times, Eircode lookup, accounts and saved chats, and that the AI assistant gets the same figures as the website | pytest | `Backend/tests/` |
+| API tests | Every API endpoint with valid requests (the right answer in the right shape) and invalid ones (a clear 4xx error, never a crash): searches, journeys, the assistant, translation, Eircodes, places and accounts | pytest | `Backend/tests/test_api.py` |
 | End-to-end tests | Real browsers clicking through the website like a student: every page, the questionnaire and results, the district map, Compare districts, Things to know, the AI assistant, log in, on desktop and phone sizes, in Chrome, Firefox and Safari (WebKit) | Playwright | `Frontend/e2e/*.spec.js` |
 | Accessibility | Every main page scanned for WCAG 2.1 A/AA problems (labels, contrast, keyboard use...) | axe-core, inside Playwright | `Frontend/e2e/accessibility.spec.js` |
 | Lighthouse | Performance, accessibility, best practices and SEO scores for every page, on mobile and desktop | Google Lighthouse | `Frontend/e2e/lighthouse.mjs` |
