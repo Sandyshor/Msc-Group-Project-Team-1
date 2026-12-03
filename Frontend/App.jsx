@@ -20,6 +20,8 @@ import InfoPage, { NotFound } from './pages/InfoPages'
 import ThingsToKnow from './pages/ThingsToKnow'
 import MySearches from './pages/MySearches'
 import { watchUser, logOut, firstNameOf, WELCOME_KEY } from './firebase'
+import { MenuBadgeCard, BadgesWindow, BadgeToast } from './Badges'
+import { earn } from './badgeStore'
 
 // Fits the header to whatever room it has - window size, browser zoom, Windows display scaling, scrollbars,
 // fonts loading late or longer translations. It tries the full header, then two tighter versions, and only
@@ -96,11 +98,13 @@ function App() {
     try { kind = sessionStorage.getItem(WELCOME_KEY); sessionStorage.removeItem(WELCOME_KEY) } catch { /* private mode */ }
     if (kind !== 'back' && kind !== 'new') return undefined
     setWelcome(kind)
+    if (kind === 'new') earn('welcome')
     const t = setTimeout(() => setWelcome(null), 7000)
     return () => clearTimeout(t)
   }, [user?.uid]) // eslint-disable-line react-hooks/exhaustive-deps
   // "Hi, name" opens a small menu: My recent searches, Log out
   const [accountOpen, setAccountOpen] = useState(false)
+  const [badgesOpen, setBadgesOpen] = useState(false)
   const accountRef = useRef(null)
   useEffect(() => { setAccountOpen(false) }, [location.pathname, user])
   useEffect(() => {
@@ -158,6 +162,7 @@ function App() {
       {accountOpen && (
         <div className="account-dropdown" role="menu">
           <p className="account-who">{user.email}</p>
+          <MenuBadgeCard onOpen={() => { setAccountOpen(false); setBadgesOpen(true) }} />
           <Link role="menuitem" to="/my-searches">My recent searches</Link>
           <button role="menuitem" type="button" onClick={() => { setAccountOpen(false); logOut() }}>Log out</button>
         </div>
@@ -236,6 +241,8 @@ function App() {
       {tourOpen && <SiteTour onClose={() => setTourOpen(false)} />}
       <FloatingMatch hidden={tourOpen} />
       <ChatWidget />
+      <BadgeToast />
+      {badgesOpen && <BadgesWindow onClose={() => setBadgesOpen(false)} />}
     </div>
   )
 }
