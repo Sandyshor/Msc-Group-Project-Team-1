@@ -5,8 +5,7 @@
   display: grid;
   min-height: min(100svh, 960px);
   place-items: center;
-  padding: clamp(142px, 18vh, 184px) 5% clamp(142px, 17vh, 176px);
-  overflow: hidden;
+  padding: clamp(120px, 15vh, 160px) 5% clamp(96px, 12vh, 128px);
   background: #f8f5ec;
   color: var(--hm-ink);
   text-align: center;
@@ -27,19 +26,21 @@
 
 .hm-copy {
   position: relative;
-  width: min(100%, 1260px);
+  width: min(100%, 1080px);
   margin: 0 auto;
-  padding: clamp(30px, 3.8vw, 50px) clamp(28px, 5vw, 70px);
+  padding: clamp(26px, 3.2vw, 42px) clamp(24px, 4vw, 60px);
   border: 1px solid rgba(255, 253, 248, .78);
   border-radius: 34px;
-  background: rgba(248, 245, 236, .82);
+  background: rgba(248, 245, 236, .88);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   box-shadow: 0 18px 48px rgba(23, 45, 35, .2), 0 2px 8px rgba(23, 45, 35, .08);
   animation: hm-copy-enter .7s ease-out both;
 }
 .hm-kicker { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0; color: #52664f; font-size: .78rem; font-weight: 800; letter-spacing: .2em; }
 .hm-kicker::before, .hm-kicker::after { width: clamp(28px, 4vw, 54px); border-top: 1px solid rgba(23, 63, 50, .48); content: ''; }
 .hm-hero h1 {
-  max-width: 1160px;
+  max-width: 1000px;
   margin: 20px auto 20px;
   color: #173f32;
   font-family: 'Fraunces', Georgia, serif;
@@ -110,14 +111,14 @@
 @keyframes hm-doll-step-front { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
 
 @media (max-width: 760px) {
-  .hm-hero { min-height: max(740px, 100svh); padding: 128px 5% 146px; }
-  .hm-copy { width: min(100%, 900px); padding: 34px clamp(24px, 5vw, 48px); }
+  .hm-hero { min-height: max(740px, 100svh); padding: 124px 5% 112px; }
+  .hm-copy { width: min(100%, 900px); padding: 30px clamp(24px, 5vw, 48px); }
   .hm-hero h1 { max-width: 760px; font-size: clamp(2.45rem, 6.6vw, 3.4rem); }
   .hm-buddy { right: 5%; bottom: 8px; }
 }
 @media (max-width: 520px) {
-  .hm-hero { min-height: max(720px, 100svh); padding: 108px 5% 132px; }
-  .hm-copy { padding: 25px 20px; border-radius: 24px; background: rgba(248, 245, 236, .86); }
+  .hm-hero { min-height: max(720px, 100svh); padding: 104px 5% 104px; }
+  .hm-copy { padding: 24px 20px; border-radius: 24px; background: rgba(248, 245, 236, .88); }
   .hm-kicker { gap: 8px; letter-spacing: .14em; white-space: nowrap; }
   .hm-kicker::before, .hm-kicker::after { width: 22px; }
   .hm-hero h1 { font-size: clamp(1.8rem, 8vw, 2.4rem); }
