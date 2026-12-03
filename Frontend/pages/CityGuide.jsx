@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './CityGuide.css'
+import { earn } from '../badgeStore'
 
 // Photographs are from the institutions' sites or published campus-photo pages.
 // Each campus has its own official information link instead of sharing one generic URL.
@@ -570,9 +571,9 @@ function UniversityCard({ school, index }) {
         <h3>{title}</h3>
         <p className="cg-where"><Pin /> {school.location}{district && <b className="cg-district">{district}</b>}</p>
         <div className="cg-actions">
-          <a className="cg-btn cg-btn-solid" href={school.url} target="_blank" rel="noreferrer">Website <span aria-hidden="true">↗</span></a>
+          <a className="cg-btn cg-btn-solid" href={school.url} target="_blank" rel="noreferrer" onClick={() => earn('campus')}>Website <span aria-hidden="true">↗</span></a>
           {district && (
-            <button type="button" className="cg-btn" onClick={() => navigate('/districts', { state: { district } })}>
+            <button type="button" className="cg-btn" onClick={() => { earn('campus'); navigate('/districts', { state: { district } }) }}>
               See the area <span aria-hidden="true">→</span>
             </button>
           )}
