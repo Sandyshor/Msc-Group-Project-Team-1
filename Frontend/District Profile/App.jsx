@@ -16,6 +16,7 @@ import PlacePanel from './PlacePanel';
 import { StartPanel, LayersMenu, DistrictSelect, MapLegend } from './DistrictPanels';
 import './PlacePanel.css';
 import { setChatContext } from '../chatContext';
+import { earn, seeDistrict } from '../badgeStore';
 import './App.css';
 import './Safety.css';
 import './Chains.css';
@@ -154,6 +155,9 @@ export default function App() {
   const [error, setError] = useState('');
   const [selectedId, setSelectedId] = useState(districtFromUrl);
   const [filter] = useState('all'); // Northside / Southside filter (the page now always shows every district)
+  // Badges: opening districts counts towards District explorer / Crossed the Liffey; the compare window gives Smart comparer
+  useEffect(() => { if (selectedId && data) seeDistrict(selectedId, data.profiles[selectedId]?.side); }, [selectedId, data]);
+  useEffect(() => { if (comparing) earn('comparer'); }, [comparing]);
   const [touring, setTouring] = useState(false);
   // Transport layers: all off until switched on with the buttons above the map
   const [showLuas, setShowLuas] = useState(false);
