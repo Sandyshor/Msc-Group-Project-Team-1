@@ -25,8 +25,6 @@ html body {
 }
 
 html body .district-section,
-html body .how-section,
-html body .how-page,
 html body .login-page,
 html body .cg-page,
 html body .flow-page,
@@ -79,9 +77,7 @@ html body .nav-compact .site-menu button:hover { background: #e9efe6; }
 html body .nav-compact .site-menu a.active { background: var(--mist-pill); }
 
 html body .district-card,
-html body .how-page .step-card,
-html body .map-preview,
-html body .account-dropdown {
+html body .map-preview {
   border: 1px solid var(--mist-line);
   border-radius: 22px;
   background: var(--mist-card);
@@ -164,12 +160,6 @@ html body .login-heading h1 em { color: #3f7a5f; }
 html body .login-heading > p:last-child { color: #3d5246; }
 html body .login-submit { border-radius: 999px; background: var(--mist-accent); }
 
-html body .how-page .how-cta { background: var(--mist-card); border: 1px solid rgba(255, 255, 255, 0.7); color: var(--mist-ink); box-shadow: var(--mist-shadow); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-html body .how-page .how-cta h2 { color: var(--mist-ink); }
-html body .how-page .how-cta p:not(.how-section-kicker),
-html body .how-page .how-cta > div:first-child > p:last-child { color: #3d5246; }
-html body .how-page .how-cta .how-section-kicker { color: var(--mist-accent); }
-html body .how-page .how-cta-secondary { color: var(--mist-ink); }
 
 html body .map-card,
 html body .profile-card,

@@ -88,9 +88,94 @@
   stroke-linejoin: round;
 }
 
+/* Logged-in account control and its anchored menu. */
+.account-menu {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.login-user {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid rgba(31, 59, 45, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  color: #1f3b2d;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+.login-user:hover,
+.login-user[aria-expanded="true"] { border-color: rgba(31, 59, 45, 0.45); background: #fff; }
+.login-user:focus-visible { outline: 2px solid #52664f; outline-offset: 2px; }
+.login-user .nav-icon { flex: 0 0 18px; }
+.account-caret { font-size: 12px; line-height: 1; }
+.login-user-label { display: inline-block; }
+.account-dropdown {
+  position: absolute;
+  z-index: 2000;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-end: 0;
+  display: grid;
+  box-sizing: border-box;
+  gap: 4px;
+  width: min(300px, calc(100vw - 32px));
+  max-height: min(65dvh, 360px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  border: 1px solid #e3ddcf;
+  border-radius: 16px;
+  background: #fffdf8;
+  box-shadow: 0 14px 36px rgba(16, 47, 42, 0.18);
+  color: #1f3b2d;
+}
+.account-who {
+  min-width: 0;
+  margin: 0 0 4px;
+  padding: 4px 8px 10px;
+  border-bottom: 1px solid #eee9dd;
+  color: #596a5f;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.account-dropdown a,
+.account-dropdown button {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #1f3b2d;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.account-dropdown a:hover,
+.account-dropdown button:hover { background: #f1f5ec; }
+.account-dropdown a:focus-visible,
+.account-dropdown button:focus-visible { outline: 2px solid #52664f; outline-offset: -2px; }
+
 /* Shown when the header has set .nav-compact on itself because the full row of links doesn't fit
    (narrow or zoomed windows, Windows display scaling, longer translations). See useCompactHeader in App.jsx. */
-  .navbar.nav-compact .nav-links, .navbar.nav-compact .tour-trigger, .navbar.nav-compact .login-link { display: none; }
+  .navbar.nav-compact .nav-links,
+  .navbar.nav-compact .tour-trigger,
+  .navbar.nav-compact .nav-actions > .login-link { display: none; }
   .navbar.nav-compact { flex-wrap: nowrap; }
   .nav-compact .menu-toggle {
     display: inline-flex;
@@ -161,6 +246,12 @@
   .navbar .lang-switch-button { padding: 0 9px; gap: 2px; }
   .navbar .lang-chevron { display: none; }
   .site-menu { right: 8px; }
+  .navbar .login-user { width: 42px; min-width: 42px; min-height: 42px; padding: 0; }
+  .navbar .login-user-label,
+  .navbar .login-user .account-caret { display: none; }
+}
+@media (max-width: 380px) {
+  .account-dropdown { width: min(280px, calc(100vw - 20px)); }
 }
 @media (max-width: 700px) {
   .menu-label { display: none; }
