@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import './Results.css'
 import { districts } from '../District Profile/districtData.js'
 import { TRAVEL_MODES } from './CommuteFields'
+import { earn, countSave } from '../badgeStore'
 import { FlowIcon, FlowSidebar } from './FlowLayout'
 import RouteMap from './RouteMap'
 import RouteMapLeaflet from './RouteMapLeaflet'
@@ -656,6 +657,7 @@ function SaveAreaButton({ result, answers, university, modeWords }) {
         answers,
       })
       setState('saved')
+      countSave()
     } catch {
       setState('error')
     }
@@ -960,6 +962,7 @@ const COMPARE_ROWS = [
 ]
 
 function CompareAreas({ results, budget }) {
+  useEffect(() => { if (results?.length > 1) earn('comparer') }, [results])
   if (!results || results.length < 2) return <p className="result-muted">Only one area matched, so there is nothing to compare.</p>
 
   // only rows where at least two areas have a value; each row knows its best area
@@ -1250,6 +1253,7 @@ function Results() {
           throw new Error(typeof body.detail === 'string' ? body.detail : 'Something went wrong.')
         }
         setData(body)
+        earn('first_match')
       })
       .catch((err) => {
         if (err.name !== 'AbortError') {
