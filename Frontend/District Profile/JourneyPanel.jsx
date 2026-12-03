@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { universities } from './cityPlaces';
 import { TRAVEL_MODES, MODE_STYLE, legColor, lineLabel, formatMinutes, formatDistance, formatTime, fetchRoutes, dublinNowInputValue } from './journey';
 import './Journey.css';
+import { earn } from '../badgeStore';
 
 const uniPoint = (u) => ({ lng: u.coordinates[1], lat: u.coordinates[0], label: u.name, id: u.id });
 export const DEFAULT_DESTINATION = uniPoint(universities.find((u) => u.id === 'tu-grangegorman') || universities[0]);
@@ -54,6 +55,7 @@ export default function JourneyPanel({ code, data, journey, setJourney, from, to
     try {
       const itineraries = await fetchRoutes({ from, to, mode: journey.mode, timeType: journey.timeType, time: journey.time }, abort.current.signal);
       set({ status: 'done', itineraries, selected: 0 });
+      earn('journey');
     } catch (e) {
       if (e.name === 'AbortError') return;
       set({ status: 'error', error: e.message });
