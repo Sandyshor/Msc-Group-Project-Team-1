@@ -30,8 +30,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-shell { overflow-x: clip; }
 
 .navbar {
-  position: relative;
-  z-index: 1000;
+  position: sticky;
+  top: 12px;
+  z-index: 2000;
   min-height: 66px;
   display: flex;
   align-items: center;
@@ -1310,7 +1311,7 @@ html {
 /* The homepage keeps its overlay position while sharing the same navigation styling. */
 .navbar-home {
   position: fixed;
-  z-index: 1500;
+  z-index: 2000;
   top: 16px;
   left: 4%;
   width: 92%;
