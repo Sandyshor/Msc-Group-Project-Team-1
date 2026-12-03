@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router-dom'
 import './SiteTour.css'
-
+import { earn } from './badgeStore'
 const steps = [
   {
     path: '/',
@@ -166,7 +166,7 @@ function SiteTour({ onClose }) {
             <button
               type="button"
               className="site-tour-next"
-              onClick={onClose}
+              onClick={() => { earn('failte'); onClose() }}
             >
               Finish tour
             </button>
