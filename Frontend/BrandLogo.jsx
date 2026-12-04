@@ -5,11 +5,12 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import './BrandLogo.css'
 
-export default function BrandLogo({ light }) {
+// className and ariaLabel let a page style its own copy, e.g. the footer's light wordmark (.sf-logo in SiteFooter.css)
+export default function BrandLogo({ light, className = '', ariaLabel }) {
   const [toss, setToss] = useState(0) // each hover restarts the toss
 
   return (
-    <Link className={`brand${light ? ' is-light' : ''}`} to="/" onMouseEnter={() => setToss((n) => n + 1)} onFocus={() => setToss((n) => n + 1)}>
+    <Link className={`brand${light ? ' is-light' : ''}${className ? ` ${className}` : ''}`} aria-label={ariaLabel} to="/" onMouseEnter={() => setToss((n) => n + 1)} onFocus={() => setToss((n) => n + 1)}>
       <img className="brand-logo" src="/images/find-your-dublin-logo.png" alt="" />
       <span className="brand-word">
         <img
