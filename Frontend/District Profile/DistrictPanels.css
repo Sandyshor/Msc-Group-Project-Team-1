@@ -176,3 +176,11 @@
 .dt-pop.is-right::before { left: -8px; top: var(--arrow); border-right: 0; border-top: 0; }
 .dt-pop.is-inside::before, .dt-pop.is-none::before { display: none; }
 @media (prefers-reduced-motion: reduce) { .dt-pop.is-shown { animation: none; } }
+
+/* Laptops: the map and the panel stay pinned just below the site header (--dp-top is set by App.jsx) */
+@media (min-width: 1101px) {
+  .district-page .district-layout .map-card { top: var(--dp-top, 100px); height: calc(100vh - var(--dp-top, 100px) - 12px); }
+  .district-page .district-layout .profile-card,
+  .district-page .district-layout .side-panel { top: var(--dp-top, 100px); max-height: calc(100vh - var(--dp-top, 100px) - 12px); }
+}
+.dp-acts-district { z-index: 6; }

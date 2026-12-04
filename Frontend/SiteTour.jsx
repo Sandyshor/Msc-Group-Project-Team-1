@@ -40,13 +40,6 @@ const steps = [
       'Browse Dublin landmarks and places to visit, with map locations and links for more information.',
   },
   {
-    path: '/how-it-works',
-    target: 'how-it-works',
-    title: 'See how it works',
-    description:
-      'Learn how to use your budget, campus, and neighbourhood priorities to find a suitable area and plan everyday travel.',
-  },
-  {
     path: '/questionnaire',
     target: 'questionnaire',
     title: 'Tell us what matters to you',

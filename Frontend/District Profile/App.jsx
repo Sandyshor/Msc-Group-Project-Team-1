@@ -210,9 +210,17 @@ export default function App() {
 
   // Scrolling near the map settles with the map and the side panel lined up at the top of the screen (CSS scroll
   // snapping, computers only: JourneyBaseMap.css), like a full-screen map app
+  // The site header stays stuck at the top of the screen: pin the map and the panel just below it (--dp-top), and
+  // never snap the page (snapping kept pulling the page back while scrolling)
   useEffect(() => {
-    document.documentElement.classList.add('snap-district');
-    return () => document.documentElement.classList.remove('snap-district');
+    const setTop = () => {
+      const nav = document.querySelector('.navbar');
+      const bottom = nav && /sticky|fixed/.test(getComputedStyle(nav).position) ? nav.getBoundingClientRect().bottom : 0;
+      document.documentElement.style.setProperty('--dp-top', `${Math.max(12, Math.round(bottom) + 12)}px`);
+    };
+    setTop();
+    window.addEventListener('resize', setTop);
+    return () => { window.removeEventListener('resize', setTop); document.documentElement.style.removeProperty('--dp-top'); };
   }, []);
 
   // Computers: when a place or district opens, line the map and the side panel up with the top of the screen, so
@@ -221,8 +229,9 @@ export default function App() {
     if (typeof window === 'undefined' || window.innerWidth <= 1100 || (!place && !selectedId)) return;
     const layout = document.querySelector('.district-layout');
     const top = layout?.getBoundingClientRect().top;
-    // a little scrolled (or not yet scrolled down to the map): line it up exactly, so the whole map and panel are on screen
-    if (top != null && Math.abs(top - 12) > 4 && top < 400) window.scrollBy({ top: top - 12, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const want = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dp-top')) || 12; // just below the header
+    // a little scrolled (or not yet scrolled down to the map): line it up, so the whole map and panel are on screen
+    if (top != null && Math.abs(top - want) > 4 && top < 400) window.scrollBy({ top: top - want, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }, [place, selectedId]);
 
   // The saved "Explore" choice is used once

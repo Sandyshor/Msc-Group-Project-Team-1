@@ -1111,7 +1111,9 @@ const GoogleBaseMap = forwardRef(function GoogleBaseMap(props, ref) {
       <div className="gm-explore">
         <button type="button" className="gm-explore-button" aria-expanded={explore.open} onClick={() => setExplore((x) => ({ ...x, open: !x.open }))}
           title="Show student housing, universities, famous places and supermarkets on the map">
-          Explore{amenCount > 0 && <span className="gm-explore-count">{amenCount}</span>} <span aria-hidden="true">▾</span>
+          <span className="gm-explore-icon" aria-hidden="true">🧭</span>
+          <span className="gm-explore-text"><b>Explore</b><small>shops, cafés &amp; unis</small></span>
+          {amenCount > 0 && <span className="gm-explore-count">{amenCount}</span>} <span aria-hidden="true">▾</span>
         </button>
         {explore.open && (
           <div className="gm-explore-menu" role="group" aria-label="Find a university, or show places on the map">

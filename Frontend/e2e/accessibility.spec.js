@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { closeTour } from './helpers.js'
 
-const PAGES = ['/', '/districts', '/campuses', '/attractions', '/how-it-works', '/questionnaire', '/things-to-know', '/login', '/signup', '/contact', '/privacy']
+const PAGES = ['/', '/districts', '/campuses', '/attractions', '/questionnaire', '/things-to-know', '/login', '/signup', '/contact', '/privacy']
 
 test.describe('accessibility', () => {
   for (const path of PAGES) {
