@@ -34,6 +34,7 @@ export default function HomeFaq() {
   const [open, setOpen] = useState(0)
   return (
     <section className="faq" aria-labelledby="faq-title" data-site-tour="faq">
+      <img className="faq-botanical" src="/images/botanical/botanical-branch-3.png" alt="" aria-hidden="true" loading="lazy" />
       <div className="faq-inner">
         <div className="faq-intro">
           <p className="faq-kicker">GOOD TO KNOW</p>
@@ -41,7 +42,7 @@ export default function HomeFaq() {
           <p className="faq-lead">Quick answers to help you plan your move to Dublin.</p>
           <div className="faq-actions">
             <button type="button" className="faq-btn faq-btn-solid" onClick={() => window.dispatchEvent(new Event('chatw-open'))}>
-              <span aria-hidden="true">💬</span> Ask Dublin Buddy
+              <span aria-hidden="true">💬</span> Ask the Crib Crew Assistant
             </button>
             <Link className="faq-btn" to="/things-to-know">Things to know <span aria-hidden="true">→</span></Link>
           </div>
