@@ -184,3 +184,21 @@
 .gm-scope.is-dark .gm-mode button[aria-pressed="true"] { background: #d9f17e; color: #173f32; }
 .gm-scope.is-dark .gm-explore-menu label, .gm-scope.is-dark .gm-uni-pick button { color: #e6efe9; }
 .gm-scope.is-dark .gm-explore-menu label:hover, .gm-scope.is-dark .gm-uni-pick button:hover, .gm-scope.is-dark .gm-mode button:hover:not([aria-pressed="true"]), .gm-scope.is-dark .gm-explore-button:hover { background: #2c3a35; }
+
+/* Explore stands out: filled, with what's inside it, and a soft glow for a few seconds so people notice it */
+.gm-explore .gm-explore-button {
+  display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px 0 10px; border: 0; border-radius: 14px;
+  background: #1f4e3d; color: #fff; box-shadow: 0 6px 18px rgba(16, 47, 42, .35); cursor: pointer;
+  animation: gm-explore-glow 1.6s ease-in-out 1s 4;
+}
+.gm-explore .gm-explore-button:hover { background: #17402f; }
+.gm-explore .gm-explore-button[aria-expanded="true"] { background: #e3f3a6; color: #173f32; }
+.gm-explore-icon { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 9px; background: rgba(255, 255, 255, .16); font-size: 16px; }
+.gm-explore-text { display: grid; line-height: 1.1; text-align: left; }
+.gm-explore-text b { font: 800 14px Manrope, sans-serif; }
+.gm-explore-text small { font: 600 11px 'DM Sans', sans-serif; opacity: .85; }
+.gm-explore .gm-explore-count { background: #e3f3a6; color: #173f32; }
+@keyframes gm-explore-glow { 50% { box-shadow: 0 6px 18px rgba(16, 47, 42, .35), 0 0 0 6px rgba(227, 243, 166, .85); } }
+.gm-scope.is-dark .gm-explore .gm-explore-button { background: #e3f3a6; color: #173f32; }
+@media (max-width: 560px) { .gm-explore-text small { display: none; } .gm-explore .gm-explore-button { height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .gm-explore .gm-explore-button { animation: none; } }

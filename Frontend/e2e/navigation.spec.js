@@ -3,10 +3,10 @@ import { test, expect } from '@playwright/test'
 import { closeTour, isMobile, watchErrors } from './helpers.js'
 
 const HEADER_LINKS = [
-  ['Explore districts', /\/districts$/],
+  ['Explore areas', /\/districts$/],
   ['Universities', /\/campuses$/],
   ['Famous attractions', /\/attractions$/],
-  ['How it works', /\/how-it-works$/],
+  ['Things to know', /\/things-to-know$/],
 ]
 
 test('the header links open each page', async ({ page }, testInfo) => {
@@ -32,7 +32,7 @@ test('"Find my match" opens the questionnaire', async ({ page }) => {
 })
 
 test('the footer links work', async ({ page }) => {
-  await page.goto('/how-it-works')
+  await page.goto('/things-to-know')
   const footer = page.locator('footer')
   await footer.scrollIntoViewIfNeeded()
   const links = await footer.locator('a[href^="/"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')))])

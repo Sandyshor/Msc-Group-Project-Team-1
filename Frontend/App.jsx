@@ -11,13 +11,13 @@ import Results from './pages/Results'
 import { AttractionsPage, UniversitiesPage } from './pages/CityGuide'
 import LanguageSwitcher from './LanguageSwitcher'
 import SiteTour from './SiteTour'
-import FloatingMatch from './FloatingMatch'
 import SiteFooter from './SiteFooter'
 import ChatWidget from './ChatWidget'
 import BrandLogo from './BrandLogo'
 import InfoPage, { NotFound } from './pages/InfoPages'
 import ThingsToKnow from './pages/ThingsToKnow'
 import MySearches from './pages/MySearches'
+import SavedAreas from './pages/SavedAreas'
 import { watchUser, logOut, firstNameOf, WELCOME_KEY } from './firebase'
 import { MenuBadgeCard, BadgesWindow, BadgeToast } from './Badges'
 import { earn } from './badgeStore'
@@ -72,7 +72,7 @@ function useHeaderFit(headerRef, deps) {
 const PAGE_TITLES = {
   '/districts': 'Explore districts', '/campuses': 'Universities', '/attractions': 'Famous attractions',
   '/results': 'Your matches', '/questionnaire': 'Find my match',
-  '/login': 'Log in', '/signup': 'Sign up', '/things-to-know': 'Things to know', '/terms': 'Terms of use',
+  '/login': 'Log in', '/signup': 'Sign up', '/my-searches': 'My recent searches', '/saved-areas': 'Saved areas', '/things-to-know': 'Things to know', '/terms': 'Terms of use',
   '/privacy': 'Privacy policy', '/contact': 'Contact',
 }
 
@@ -164,6 +164,8 @@ function App() {
           <p className="account-who">{user.email}</p>
           <MenuBadgeCard onOpen={() => { setAccountOpen(false); setBadgesOpen(true) }} />
           <Link role="menuitem" to="/my-searches" onClick={() => setAccountOpen(false)}>My recent searches</Link>
+          <Link role="menuitem" to="/saved-areas" onClick={() => setAccountOpen(false)}>Saved areas</Link>
+          <Link role="menuitem" to="/my-searches#delete-account" onClick={() => setAccountOpen(false)}>Delete my account</Link>
           <button role="menuitem" type="button" onClick={() => { setAccountOpen(false); logOut() }}>Log out</button>
         </div>
       )}
@@ -192,6 +194,7 @@ function App() {
       {user ? (
         <>
           <Link to="/my-searches">My searches</Link>
+          <Link to="/saved-areas">Saved areas</Link>
           <button type="button" onClick={() => { setMenuOpen(false); logOut() }}>Log out ({firstName})</button>
         </>
       ) : <Link to="/login">Log in</Link>}
@@ -226,6 +229,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/my-searches" element={<MySearches />} />
+          <Route path="/saved-areas" element={<SavedAreas />} />
           <Route path="/things-to-know" element={<ThingsToKnow />} />
           <Route path="/terms" element={<InfoPage page="terms" />} />
           <Route path="/privacy" element={<InfoPage page="privacy" />} />
@@ -238,7 +242,6 @@ function App() {
       {!['/questionnaire', '/results'].includes(location.pathname) && <SiteFooter />}
 
       {tourOpen && <SiteTour onClose={() => setTourOpen(false)} />}
-      <FloatingMatch hidden={tourOpen} />
       <ChatWidget />
       <BadgeToast />
       {badgesOpen && <BadgesWindow onClose={() => setBadgesOpen(false)} />}

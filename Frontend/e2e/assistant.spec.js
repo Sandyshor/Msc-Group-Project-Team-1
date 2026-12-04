@@ -21,7 +21,7 @@ test('the chat opens with a welcome and suggested questions, and answers', async
 
 test('typing a question and pressing Enter sends it; New chat starts again', async ({ page }) => {
   await mockAssistant(page, 'Rathmines is a popular student area.')
-  await page.goto('/how-it-works')
+  await page.goto('/things-to-know')
   await openChat(page)
   const box = page.locator('.chatw-form textarea')
   await box.fill('Is Rathmines good for students?')
