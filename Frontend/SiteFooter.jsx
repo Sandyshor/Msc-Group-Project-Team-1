@@ -4,7 +4,7 @@ import BrandLogo from './BrandLogo'
 import './SiteFooter.css'
 
 const COLUMNS = [
-  ['Explore', [['/districts', 'Explore areas'], ['/campuses', 'Universities'], ['/things-to-know', 'Student guide'], ['/how-it-works', 'How it works']]],
+  ['Explore', [['/districts', 'Explore districts'], ['/campuses', 'Universities'], ['/things-to-know', 'Student guide']]],
   ['Get started', [['/questionnaire', 'Find my match'], ['/things-to-know', 'Things to know'], ['/login', 'Log in']]],
   ['Help', [['/contact', 'Contact us'], ['/privacy', 'Privacy policy'], ['/terms', 'Terms of use']]],
 ]
@@ -19,12 +19,6 @@ export default function SiteFooter() {
         <div className="sf-brand">
           <BrandLogo className="sf-logo" ariaLabel="Find My Dublin home" />
           <p>Helping international students find the right neighbourhood, settle in, and feel at home in Dublin.</p>
-          <div className="sf-cta">
-            <Link className="sf-btn sf-btn-lime" to="/questionnaire">Find my match <span aria-hidden="true">↗</span></Link>
-            <button type="button" className="sf-btn" onClick={() => window.dispatchEvent(new Event('chatw-open'))}>
-              <span aria-hidden="true">💬</span> Ask the assistant
-            </button>
-          </div>
         </div>
         {COLUMNS.map(([title, links]) => (
           <nav key={title} className="sf-col" aria-label={title}>
