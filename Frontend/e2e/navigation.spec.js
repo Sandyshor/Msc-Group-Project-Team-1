@@ -27,7 +27,8 @@ test('the header links open each page', async ({ page }, testInfo) => {
 test('"Find my match" opens the questionnaire', async ({ page }) => {
   await page.goto('/')
   await closeTour(page)
-  await page.getByRole('link', { name: /Find my match/ }).first().click()
+  // the footer's link, which is on every screen size (on phones the FAQ answers, which also link to it, start closed)
+  await page.locator('footer').getByRole('link', { name: 'Find my match' }).click()
   await expect(page).toHaveURL(/\/questionnaire$/)
 })
 

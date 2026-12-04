@@ -31,7 +31,8 @@ const FAQS = [
 ]
 
 export default function HomeFaq() {
-  const [open, setOpen] = useState(0)
+  // the first answer starts open on computers; on phones all start closed, so the page is shorter (mobile.css)
+  const [open, setOpen] = useState(() => (typeof window !== 'undefined' && window.matchMedia?.('(max-width: 640px)').matches ? -1 : 0))
   return (
     <section className="faq" aria-labelledby="faq-title" data-site-tour="faq">
       <img className="faq-botanical" src="/images/botanical/botanical-branch-3.png" alt="" aria-hidden="true" loading="lazy" />

@@ -20,6 +20,9 @@ function loadDone() {
 
 export default function ThingsToKnow() {
   const [done, setDone] = useState(loadDone)
+  // Phones show each step's title and why it matters; "Show details" opens the steps, prices and links (mobile.css)
+  const [openDetails, setOpenDetails] = useState(() => new Set())
+  const toggleDetails = (id) => setOpenDetails((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })
   useEffect(() => { try { localStorage.setItem(STORE_KEY, JSON.stringify([...done])) } catch { /* private mode */ } }, [done])
   const toggle = (id) => setDone((prev) => { const next = new Set(prev); if (next.has(id)) next.delete(id); else next.add(id); return next })
 
@@ -62,8 +65,9 @@ export default function ThingsToKnow() {
             <div className="ttk-grid">
               {phase.items.map((item) => {
                 const isDone = done.has(item.id)
+                const detailsOpen = openDetails.has(item.id)
                 return (
-                  <article key={item.id} className={`ttk-card${isDone ? ' is-done' : ''}`}>
+                  <article key={item.id} className={`ttk-card${isDone ? ' is-done' : ''}${detailsOpen ? ' details-open' : ''}`}>
                     <div className="ttk-card-head">
                       <span className="ttk-icon" aria-hidden="true">{item.icon}</span>
                       <h3>{item.title}</h3>
@@ -73,6 +77,11 @@ export default function ThingsToKnow() {
                       </button>
                     </div>
                     <p className="ttk-why">{item.why}</p>
+                    <button type="button" className="ttk-more" aria-expanded={detailsOpen} aria-controls={`ttk-details-${item.id}`}
+                      onClick={() => toggleDetails(item.id)}>
+                      {detailsOpen ? 'Hide details' : 'Show details'} <span aria-hidden="true">{detailsOpen ? '▴' : '▾'}</span>
+                    </button>
+                    <div className="ttk-details" id={`ttk-details-${item.id}`}>
                     <ul className="ttk-how">{item.how.map((h) => <li key={h}>{h}</li>)}</ul>
                     {item.options && (
                       <div className="ttk-options">
@@ -89,6 +98,7 @@ export default function ThingsToKnow() {
                     {item.link && (
                       <a className="ttk-link" href={item.link[1]} target="_blank" rel="noreferrer">{item.link[0]} <span aria-hidden="true">↗</span></a>
                     )}
+                    </div>
                   </article>
                 )
               })}

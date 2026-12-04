@@ -21,9 +21,11 @@ export default function HomeHero({ onStartTour }) {
           <span>Every new beginning opens a door.</span>
           <span>Let's find the one that leads you home in Dublin.</span>
         </h1>
-        <p className="hm-lead">
+        <p className="hm-lead hm-lead-long">
           Moving to Dublin for university? Discover the neighbourhood that suits your campus, budget and everyday lifestyle — even if you've never been to Dublin before.
         </p>
+        {/* phones show this one-line version instead (mobile.css) */}
+        <p className="hm-lead hm-lead-short">Find the Dublin neighbourhood that fits your campus and budget.</p>
         <div className="hm-cta">
           <Link className="hm-btn hm-btn-primary" to="/questionnaire">
             Find my neighbourhood <span aria-hidden="true">→</span>
