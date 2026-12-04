@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './HomeFilm.css'
 
-const FILM = '/videos/dublin-intro.mp4'
+const FILM = '/video/dublin-intro.mp4' // Frontend/public/video/
 const POSTER = '/images/film/poster-liffey.jpg'
 
 const ICONS = {
