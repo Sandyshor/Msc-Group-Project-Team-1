@@ -1,5 +1,6 @@
 import './App.css'
 import './HeaderMenu.css'
+import './mobile.css'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom'
 import Home from './pages/Home'

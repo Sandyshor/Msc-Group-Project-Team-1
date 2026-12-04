@@ -1,0 +1,38 @@
+/* Phones: less text, the same content.
+   Mentor feedback: on a phone the site read like a long article. On screens 640px wide or less, the extra
+   explanation under headings, cards and steps is hidden (the titles and icons already say it), the home page
+   gets a one-line intro, the FAQ starts closed, and each "Things to know" step shows its title and why it
+   matters, with "Show details" for the steps, prices and links. Computers see everything as before. */
+
+/* Show details: a button only phones need */
+html body .ttk-more { display: none; }
+html body .hm-lead-short { display: none; }
+/* on computers the details box takes no space of its own, so each card's spacing is unchanged */
+html body .ttk-details { display: contents; }
+
+@media (max-width: 640px) {
+  /* Home: hero */
+  html body .hm-lead-long { display: none; }
+  html body .hm-lead-short { display: block; }
+
+  /* Home: why Find My Dublin exists (the cards' titles say where they go) */
+  html body .hw-description,
+  html body .hw-card-description { display: none; }
+
+  /* Home: how it works (the three step titles and icons) */
+  html body .hs-step-copy p { display: none; }
+
+  /* Home: video and FAQ intros */
+  html body .hf-lead,
+  html body .faq-lead { display: none; }
+
+  /* Things to know: details behind "Show details" */
+  html body .ttk-card .ttk-details { display: none; }
+  html body .ttk-card.details-open .ttk-details { display: grid; gap: 10px; }
+  html body .ttk-more {
+    display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+    padding: 7px 14px; border: 1px solid #c9d6cc; border-radius: 999px; background: #fffdf7;
+    color: #173f32; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  html body .ttk-more:focus-visible { outline: 2px solid #173f32; outline-offset: 2px; }
+}
