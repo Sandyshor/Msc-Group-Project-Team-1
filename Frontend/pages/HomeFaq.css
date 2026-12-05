@@ -40,7 +40,8 @@
 .faq-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .faq-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border: 1.5px solid #cfd9c9; border-radius: 999px; background: #fffdf8; color: #173f32; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
 .faq-btn:hover { transform: translateY(-2px); border-color: #245b48; }
-.faq-btn-solid { border-color: #173f32; background: #173f32; color: #fff; box-shadow: 0 10px 24px rgba(23, 63, 50, 0.22); }
+.faq-btn-solid { border-color: var(--home-cta-lime); background: var(--home-cta-lime); color: #173f32; box-shadow: 0 8px 20px rgba(23, 63, 50, 0.12); transition: transform .2s ease, border-color .2s ease, background-color .2s ease, box-shadow .2s ease; }
+.faq-btn-solid:hover { border-color: var(--home-cta-lime-hover); background: var(--home-cta-lime-hover); color: #173f32; box-shadow: 0 10px 22px rgba(23, 63, 50, 0.16); }
 .faq-btn:focus-visible { outline: 3px solid #dff27f; outline-offset: 2px; }
 
 .faq-list { display: grid; gap: 12px; }

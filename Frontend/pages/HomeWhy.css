@@ -42,14 +42,14 @@
 .hw-skyline { display: block; width: min(100%, 600px); height: auto; overflow: visible; }
 .hw-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
 .hw-card { position: relative; display: flex; min-width: 0; min-height: 142px; flex-direction: column; align-items: flex-start; padding: 18px 20px 20px; border: 1px solid #e6dece; border-radius: 18px; background: rgba(255, 252, 245, .76); color: #173f32; text-decoration: none; box-shadow: 0 7px 20px rgba(83, 65, 38, .035); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-.hw-card:hover { transform: translateY(-3px); border-color: #c9d2b6; box-shadow: 0 12px 24px rgba(43, 62, 45, .09); }
+.hw-card:hover { transform: translateY(-3px); border-color: #e6dece; box-shadow: 0 12px 24px rgba(43, 62, 45, .09); }
 .hw-card:focus-visible { outline: 3px solid #52664f; outline-offset: 3px; }
 .hw-card-icon { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; margin-bottom: 9px; border-radius: 50%; background: #e6edc9; color: #173f32; }
 .hw-card-icon svg { width: 19px; height: 19px; }
 .hw-card-title { max-width: calc(100% - 20px); font-family: 'Fraunces', Georgia, serif; font-size: clamp(17px, 1.55vw, 20px); font-weight: 600; line-height: 1.2; }
 .hw-card-description { max-width: calc(100% - 10px); margin-top: 5px; color: #405246; font-size: 11px; line-height: 1.5; }
-.hw-card-arrow { position: absolute; right: 17px; bottom: 12px; color: #173f32; font-size: 18px; line-height: 1; transition: transform .18s ease; }
-.hw-card:hover .hw-card-arrow { transform: translateX(3px); }
+.hw-card-arrow { position: absolute; right: 17px; bottom: 12px; display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; background: var(--home-cta-lime); color: #173f32; font-size: 18px; line-height: 1; transition: transform .2s ease, background-color .2s ease; }
+.hw-card:hover .hw-card-arrow { background: var(--home-cta-lime-hover); transform: translateX(2px); }
 
 @media (max-width: 900px) {
   .hw-section { padding-inline: 5%; }
