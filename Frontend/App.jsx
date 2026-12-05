@@ -140,7 +140,7 @@ function App() {
 <nav className="nav-links">
   {/* NavLink marks the current page */}
   <NavLink to="/" end>Home</NavLink>
-  <NavLink to="/districts">Explore areas</NavLink>
+  <NavLink to="/districts">Explore districts</NavLink>
   <NavLink to="/campuses">Universities</NavLink>
   <NavLink to="/attractions">Famous attractions</NavLink>
   <NavLink to="/things-to-know">Things to know</NavLink>
@@ -187,7 +187,7 @@ function App() {
 {menuOpen && (
   <nav id="site-menu" className="site-menu" aria-label="Menu">
     <NavLink to="/" end>Home</NavLink>
-    <NavLink to="/districts">Explore areas</NavLink>
+    <NavLink to="/districts">Explore districts</NavLink>
     <NavLink to="/campuses">Universities</NavLink>
     <NavLink to="/attractions">Famous attractions</NavLink>
     <NavLink to="/things-to-know">Things to know</NavLink>
