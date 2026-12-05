@@ -5,8 +5,8 @@
   isolation: isolate;
   padding: 84px 7% 90px;
   background:
-    radial-gradient(60% 50% at 0% 0%, rgba(228, 213, 187, .26), transparent 60%),
-    linear-gradient(135deg, #fbf6ec, var(--home-ivory, #f7f1e7));
+    radial-gradient(ellipse at 78% 20%, rgba(232, 220, 196, .2), transparent 43%),
+    linear-gradient(135deg, #f8f3e9 0%, var(--home-ivory, #f7f2e8) 100%);
   background-position: center, center;
   color: #1f2a24;
   font-family: 'Manrope', 'DM Sans', sans-serif;
