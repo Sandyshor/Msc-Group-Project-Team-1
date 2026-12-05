@@ -13,7 +13,6 @@ import { saveArea, saveSearch } from '../account'
 import { watchUser } from '../firebase'
 import { googleRoutes, legColor, lineLabel } from '../District Profile/journey'
 
-// '' = same address as the website (Azure serves both); unset = the Render API.
 const API_URL = import.meta.env.VITE_API_URL ?? 'https://crib-crew-recommender-api.onrender.com'
 const ANSWERS_KEY = 'questionnaireAnswers'
 
@@ -48,13 +47,10 @@ function euro(value) {
   return `€${Math.round(value).toLocaleString('en-IE')}`
 }
 
-// One safety score per postal district, straight from safety_indicators.csv (via the API).
-// Relative crime scores: 0-100 against the recorded-crime rate of Irish towns and cities (50 = that rate), in four bands.
-// Plain-language bands so anyone (e.g. a new international student) can read them. "Average" = Irish towns and cities.
+
 const SAFETY_TIERS = [[57, 'Much safer than average'], [50, 'A little safer than average'], [40, 'A little less safe than average'], [0, 'Much less safe than average']]
 const TIER_TONE = { 'Much safer than average': 'good', 'A little safer than average': 'good', 'A little less safe than average': 'mid', 'Much less safe than average': 'low' }
 
-// Bands from the unrounded score (the card shows one decimal, so the number and its band always agree).
 function safetyTier(score) {
   return SAFETY_TIERS.find(([cut]) => score >= cut)[1]
 }
@@ -64,7 +60,6 @@ function safetyLevel(raw) {
   return [TIER_TONE[tier], tier]
 }
 
-// Plain verdict for one area: at or above the Irish town/city rate (50) counts as safe.
 function safeOrUnsafe(score) {
   return score >= 50 ? ['good', 'Safe'] : ['low', 'Unsafe']
 }
@@ -124,8 +119,7 @@ function SafetyScores({ area, safety }) {
 const RESIDENCES_SHOWN = 4
 const STUDENT_ROOM_NAMES = { shared: 'Twin room', private: 'Private room', any: 'Any room', studio: 'Studio' }
 
-// Student residences in the district (OpenStreetMap) and rental searches for it (Daft.ie, Rent.ie).
-// A residence's published price: monthly range, the weekly price it's quoted in, and whether it fits the budget
+
 function ResidencePrice({ price, budget, missing }) {
   if (!price) return <span className="res-price res-price-none">{missing || 'Contact the residence for prices'}</span>
   const month = price.monthly_to && price.monthly_to !== price.monthly_from
@@ -147,7 +141,6 @@ function PlacesToLive({ area, places, budget, student, room }) {
   const [showAll, setShowAll] = useState(false)
   if (!places) return null
   const { search_links: links = [] } = places
-  // with a chosen student room type, show that room's price and list residences that have it first, cheapest first
   const priceOf = (r) => (room ? r.rooms?.[room] : r.price)
   const residences = [...(places.residences || [])].sort((a, b) => {
     const pa = priceOf(a), pb = priceOf(b)
@@ -302,7 +295,6 @@ function PlacesToLive({ area, places, budget, student, room }) {
   )
 }
 
-// compared: 1 = better than most areas, 0 = about average, -1 = worse (icon + words, never colour alone)
 const TONES = { 1: 'better', 0: 'average', [-1]: 'worse' }
 const FACTOR_ICONS = {
   Rent: 'euro', Safety: 'shield', Commute: 'clock',
@@ -310,7 +302,6 @@ const FACTOR_ICONS = {
   Restaurants: 'fork', Healthcare: 'heart', Hospitals: 'heart', Pharmacies: 'heart',
   'Recreation & Wellness': 'tree', Gyms: 'tree', Parks: 'tree',
 }
-// what "better" and "worse" mean for each kind of factor, in plain words
 function comparedWords(factor, compared) {
   if (compared === 0 || compared == null) return 'About average'
   const better = compared > 0
@@ -324,7 +315,6 @@ function joinWords(items) {
   return items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`
 }
 
-// How much the student cares: five dots (importance is 0-10)
 function ImportanceDots({ value, label }) {
   const filled = Math.round((value ?? 0) / 2)
   return (
@@ -337,7 +327,6 @@ function ImportanceDots({ value, label }) {
   )
 }
 
-// Why the place ranked here: a card per factor the student rated, most important first
 function WhyThisPlace({ result, place }) {
   const items = result.breakdown
   const title = `Why ${place} is #${result.rank}`
@@ -421,7 +410,6 @@ function WhyThisPlace({ result, place }) {
   )
 }
 
-// "about 2 in 5 people" - the closest simple fraction, an easier way to picture a percentage
 function oneIn(pct) {
   if (pct < 1) return 'very few'
   let best = null
@@ -435,13 +423,11 @@ function oneIn(pct) {
   return best.n === 1 && best.d === 2 ? 'about half' : `about ${best.n} in ${best.d}`
 }
 
-// small person / home icons for the picture rows (each one is 5%)
 const PICTO = {
   person: 'M12 4.2a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2ZM7.4 20c.2-4.4 2-6.9 4.6-6.9s4.4 2.5 4.6 6.9Z',
   home: 'M4 11.2 12 4.5l8 6.7V20h-5.6v-5h-4.8v5H4Z',
 }
 
-// One census figure for the area: the share, "1 in N", a picture row, the Dublin comparison and what it means
 function ShareTile({ label, icon, value, dublin, meaning, note, of = 'people', picto = 'person' }) {
   const filled = Math.round(value / 5)
   const tone = versus(value, dublin) ?? 'same'
@@ -468,10 +454,8 @@ function ShareTile({ label, icon, value, dublin, meaning, note, of = 'people', p
   )
 }
 
-// above / below the Dublin average: one rule for both the pill and the sentence (2 points either way)
 const versus = (v, d) => (d == null ? null : v - d >= 2 ? 'up' : v - d <= -2 ? 'down' : 'same')
 
-// what each figure means for a student, in plain words
 const meaningStudents = (v, d) => ({ up: 'More students than most of Dublin, so plenty of people studying nearby.',
   down: 'Fewer students than most areas, with a more local feel.', same: 'A typical number of students for Dublin.' })[versus(v, d)] ?? null
 const meaningYoung = (v, d) => ({ up: 'A young, lively crowd in their twenties.',
@@ -537,7 +521,7 @@ function RentNote({ result, student }) {
     const where = result.neighbourhood?.name || result.area
     return <span className="rent-note">Cheapest starting price at {n} student residence{n === 1 ? '' : 's'} around {where}</span>
   }
-  // Rooms and apartments: the district profile's figure for the whole district, and where it comes from
+
   return (
     <span className="rent-note">
       For all of {result.area}{result.rent_source ? ` · ${result.rent_source}` : ''}
@@ -560,9 +544,6 @@ function commuteText(result, modeWords) {
   if (result.commute_minutes == null) return 'Commute not available'
   return `${result.commute_minutes} min ${result.walk_faster ? 'on foot' : modeWords}`
 }
-
-// The selected match's commute by the way of travelling the student picks, with the route on a map.
-// The matches themselves stay as searched (to change them, go back to "About you").
 function GettingThere({ result, university, universityLocation, mode, onModeChange }) {
   // Google Maps when the site has a key; our own map only if Google can't load
   const [useGoogle, setUseGoogle] = useState(hasGoogleMaps)
@@ -620,11 +601,29 @@ function GettingThere({ result, university, universityLocation, mode, onModeChan
   )
 }
 
-// "Save area": keeps this match in the student's account with the figures shown here, so they can compare it
-// later with areas from other searches (Saved areas page). Logged-out students are asked to log in.
+function areaToSave(result, answers, university) {
+  return {
+    area: result.area,
+    neighbourhood: result.neighbourhood?.name ?? null,
+    lat: result.neighbourhood?.lat ?? null,
+    lon: result.neighbourhood?.lon ?? null,
+    university: university || answers.university,
+    accommodation: answers.accommodationLabel || String(answers.accommodation || '').replace(/_/g, ' '),
+    budget: answers.budget ?? null,
+    rent: result.rent ?? null,
+    travel_mode: answers.travelMode ?? 'public_transport',
+    commute_minutes: result.commute_minutes ?? null,
+    walk_faster: Boolean(result.walk_faster),
+    safety: result.safety?.index ?? null,
+    match_score: result.match_score ?? null,
+    answers,
+  }
+}
+
+
 function SaveAreaButton({ result, answers, university, modeWords }) {
   const [user, setUser] = useState(undefined)
-  const [state, setState] = useState('idle') // idle | saving | saved | error
+  const [state, setState] = useState('idle') 
   useEffect(() => watchUser(setUser), [])
   useEffect(() => { setState('idle') }, [result])
 
@@ -640,22 +639,7 @@ function SaveAreaButton({ result, answers, university, modeWords }) {
   async function save() {
     setState('saving')
     try {
-      await saveArea({
-        area: result.area,
-        neighbourhood: result.neighbourhood?.name ?? null,
-        lat: result.neighbourhood?.lat ?? null,
-        lon: result.neighbourhood?.lon ?? null,
-        university: university || answers.university,
-        accommodation: answers.accommodationLabel || String(answers.accommodation || '').replace(/_/g, ' '),
-        budget: answers.budget ?? null,
-        rent: result.rent ?? null,
-        travel_mode: answers.travelMode ?? 'public_transport',
-        commute_minutes: result.commute_minutes ?? null,
-        walk_faster: Boolean(result.walk_faster),
-        safety: result.safety?.index ?? null,
-        match_score: result.match_score ?? null,
-        answers,
-      })
+      await saveArea(areaToSave(result, answers, university))
       setState('saved')
       countSave()
     } catch {
@@ -681,12 +665,10 @@ function SaveAreaButton({ result, answers, university, modeWords }) {
   )
 }
 
-// "From the airport": the public transport journey from Dublin Airport to this area, as on a weekday morning, for
-// students arriving in Dublin for the first time. Google's directions when the Google map is in use, otherwise our
-// own journey planner on the server.
+
+
 const AIRPORT = { lat: 53.4264, lng: -6.2499, name: 'Dublin Airport' }
 
-// Next Monday-Friday at 10:00, Dublin time, as "YYYY-MM-DDTHH:MM"
 function nextWeekdayMorning() {
   const dayParts = (d) => Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Europe/Dublin', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short',
@@ -701,7 +683,7 @@ function nextWeekdayMorning() {
 async function airportJourney(to, signal) {
   const time = nextWeekdayMorning()
   const request = { from: AIRPORT, to, mode: 'transit', timeType: 'depart', time }
-  if (hasGoogleMaps()) await loadGoogleMaps().catch(() => {}) // Google's directions need its script on the page
+  if (hasGoogleMaps()) await loadGoogleMaps().catch(() => {}) 
   try {
     const fromGoogle = await googleRoutes(request, signal)
     if (fromGoogle?.length) return fromGoogle[0]
@@ -734,10 +716,8 @@ function AirportRoute({ result, hasProfile }) {
       .then(setJourney)
       .catch((e) => { if (e.name !== 'AbortError') setFailed(true) })
     return () => controller.abort()
-  }, [place?.lat, place?.lon]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [place?.lat, place?.lon]) 
 
-  // The same journey on the district profile's map (its Journey tab), so the student stays on the site.
-  // Areas without a profile page link to Google Maps instead.
   const showOnMap = () => navigate('/districts', {
     state: {
       district: result.area,
@@ -806,7 +786,6 @@ function AirportRoute({ result, hasProfile }) {
   )
 }
 
-// One of the top matches, opened on its own detail view when selected.
 function MatchCard({ result, modeWords, selected, onSelect }) {
   return (
     <button
@@ -839,7 +818,7 @@ const DETAIL_TABS = ['Why it fits', 'About the area', 'Safety', 'Places to live'
 
 function MatchDetail({ result, budget, tab, onTab, student, room, answers, university, modeWords }) {
   const navigate = useNavigate()
-  const isCounty = /^[AK]\d{2}$/.test(result.area) // County Dublin areas have profiles on the same page
+  const isCounty = /^[AK]\d{2}$/.test(result.area) 
   const hasProfile = isCounty || districts.some((d) => d.id === result.area)
   const place = result.neighbourhood ? `${result.neighbourhood.name}, ${result.area}` : result.area
 
@@ -965,14 +944,12 @@ function CompareAreas({ results, budget }) {
   useEffect(() => { if (results?.length > 1) earn('comparer') }, [results])
   if (!results || results.length < 2) return <p className="result-muted">Only one area matched, so there is nothing to compare.</p>
 
-  // only rows where at least two areas have a value; each row knows its best area
   const rows = COMPARE_ROWS.filter((row) => results.filter((r) => row.get(r) != null).length >= 2).map((row) => {
     const values = results.map((r) => row.get(r))
     const known = values.filter((v) => v != null)
     const best = row.better === 'low' ? Math.min(...known) : Math.max(...known)
     const lo = Math.min(...known)
     const hi = Math.max(...known)
-    // bar: in proportion to the best area on this row (the best one is full)
     const fill = (v) => {
       if (row.label === 'Match score') return v
       const ratio = row.better === 'low' ? (v > 0 ? lo / v : 1) : (hi > 0 ? v / hi : 1)
@@ -1068,9 +1045,13 @@ function shareApps(url, text) {
   ]
 }
 
-function ShareResults({ onCompare }) {
+function ShareResults({ onCompare, results, answers, university }) {
   const [open, setOpen] = useState(false)
   const [message, setMessage] = useState('')
+  const [user, setUser] = useState(undefined)
+  const [saving, setSaving] = useState('idle')
+  useEffect(() => watchUser(setUser), [])
+  useEffect(() => { setSaving('idle') }, [results])
   const menuRef = useRef(null)
 
   const url = window.location.href
@@ -1094,11 +1075,26 @@ function ShareResults({ onCompare }) {
     }
   }, [open])
 
-  function save() {
+  async function save() {
     setOpen(false)
-    setMessage(isPhone
-      ? 'Open your browser menu and tap "Add bookmark" to save these results.'
-      : `Press ${isMac ? '⌘' : 'Ctrl'} + D to bookmark this page and come back to these results.`)
+    const bookmark = isPhone ? 'open your browser menu and tap "Add bookmark"' : `press ${isMac ? '⌘' : 'Ctrl'} + D to bookmark this page`
+    if (!user) {
+      setMessage(<><Link to="/login">Log in</Link> to save these areas to your account, or {bookmark}.</>)
+      return
+    }
+    if (!results?.length || saving === 'saving') return
+    setSaving('saving')
+    setMessage('Saving your matches…')
+    const done = await Promise.allSettled(results.map((r) => saveArea(areaToSave(r, answers, university))))
+    const ok = done.filter((d) => d.status === 'fulfilled').length
+    for (let i = 0; i < ok; i += 1) countSave()
+    if (ok === 0) {
+      setSaving('idle')
+      setMessage(`Couldn’t save your areas. Please try again, or ${bookmark}.`)
+      return
+    }
+    setSaving('saved')
+    setMessage(<>Saved {ok === results.length ? `all ${ok} matches` : `${ok} of ${results.length} matches`}. <Link to="/saved-areas">See your saved areas</Link></>)
   }
 
   async function copyLink() {
@@ -1127,8 +1123,9 @@ function ShareResults({ onCompare }) {
   return (
     <div className="share-results">
       <div className="share-buttons">
-        <button type="button" className="share-button" onClick={save}>
-          <ShareIcon name="bookmark" /> Save
+        <button type="button" className="share-button" onClick={save} disabled={saving === 'saving'}
+          title="Save these areas to your account">
+          <ShareIcon name="bookmark" /> {saving === 'saving' ? 'Saving…' : saving === 'saved' ? 'Saved ✓' : 'Save'}
         </button>
 
         <div className="share-menu-wrap" ref={menuRef}>
@@ -1187,7 +1184,7 @@ function ShareResults({ onCompare }) {
       </div>
 
       <p className="result-muted" role="status">
-        {message || 'Save this page or send the link. It opens these same results.'}
+        {message || 'Save keeps these areas in your account. Share sends a link that opens these same results.'}
       </p>
     </div>
   )
@@ -1231,7 +1228,6 @@ function Results() {
     setError(null)
     setLoading(true)
 
-    // Wait until the slider stops moving before searching.
     const timer = setTimeout(() => fetch(`${API_URL}/recommend`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1240,7 +1236,7 @@ function Results() {
         budget: answers.budget,
         accommodation: answers.accommodation,
         importance: answers.importance,
-        ratings: answers.importance ? undefined : answers.ratings, // answers saved before the sliders
+        ratings: answers.importance ? undefined : answers.ratings, 
         language: answers.language ?? 'en',
         travel_mode: travelMode,
         max_commute: maxCommute,
@@ -1273,7 +1269,6 @@ function Results() {
     }
   }, [answers, attempt])
 
-  // Logged-in students: save the search (answers + top 3 areas) to their history, once per set of answers
   const savedSearch = useRef('')
   useEffect(() => {
     const list = data?.recommendations ?? []
@@ -1282,10 +1277,9 @@ function Results() {
     if (savedSearch.current === key) return
     savedSearch.current = key
     const top = list.slice(0, 3).map((r) => (r.neighbourhood ? `${r.area} · ${r.neighbourhood.name}` : r.area))
-    saveSearch(answers, top).catch(() => {}) // the history must never get in the way of the results
+    saveSearch(answers, top).catch(() => {}) 
   }, [data, answers])
 
-  // Share the student's matches with the AI assistant so it can answer about them
   useEffect(() => {
     const list = data?.recommendations ?? []
     if (!answers || !list.length) { setChatContext(null); return undefined }
@@ -1334,7 +1328,6 @@ function Results() {
     <section className="flow-page flow-page-results" data-site-tour="results">
       <FlowSidebar
         step={compareView ? 4 : 3}
-        // back to the questionnaire with these answers filled in
         onStep={goToResultStep}
       />
       <div className={[
@@ -1429,7 +1422,7 @@ function Results() {
                   ))}
                 </div>
               )}
-              {data && <ShareResults onCompare={() => goToResultStep(4)} />}
+              {data && <ShareResults onCompare={() => goToResultStep(4)} results={results} answers={answers} university={data?.university} />}
               {!data && !error && (
                 <div className="results-status" role="status">
                   <span className="results-spinner" aria-hidden="true" />
