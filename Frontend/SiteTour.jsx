@@ -3,55 +3,51 @@ import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router-dom'
 import './SiteTour.css'
 import { earn } from './badgeStore'
+
 const steps = [
   {
-    path: '/',
-    target: 'home',
-    title: 'Welcome to Find My Dublin',
-    description:
-      'Start here for a guide to choosing where to live as a student in Dublin.',
+    path: '/', target: 'find-neighbourhood', title: 'Find your neighbourhood',
+    description: 'Tell us your university, budget and what matters to you. Find neighbourhoods that fit your student life.',
   },
   {
-    path: '/',
-    target: 'home-film',
-    title: 'Watch the Dublin introduction',
-    description:
-      'Play the short film for a visual introduction to Dublin and its everyday atmosphere.',
+    path: '/districts', target: 'districts', title: 'Explore Dublin districts',
+    description: 'Browse Dublin districts and compare the places, costs and everyday details that matter when choosing where to live.',
   },
   {
-    path: '/districts',
-    target: 'districts',
-    title: 'Explore neighbourhoods',
-    description:
-      'Search by district name or code, such as D1 or Dublin 1. District profiles show the details currently available.',
+    path: '/campuses', target: 'universities', title: 'Explore universities',
+    description: 'Find Dublin universities and colleges, explore their campuses, and see where they are around the city.',
   },
   {
-    path: '/universities',
-    target: 'universities',
-    title: 'Find your campus',
-    description:
-      'Browse Dublin colleges and campuses, explore their locations on the map, and open official university information.',
+    path: '/attractions', target: 'attractions', title: 'Explore places to visit',
+    description: 'Discover Dublin landmarks, parks and cultural places to explore outside the classroom.',
   },
   {
-    path: '/attractions',
-    target: 'attractions',
-    title: 'Discover the city',
-    description:
-      'Browse Dublin landmarks and places to visit, with map locations and links for more information.',
+    path: '/', target: 'how-it-works', title: 'How Find My Dublin works',
+    description: 'See how your preferences are compared with neighbourhood information to help you find a match.',
   },
   {
-    path: '/questionnaire',
-    target: 'questionnaire',
-    title: 'Tell us what matters to you',
-    description:
-      'Set your monthly budget, university, accommodation type, travel mode, and commute preferences to get matched.',
+    path: '/', target: 'home-film', title: 'Dublin introduction video',
+    description: 'Watch a short introduction to Dublin and get a feel for the city before you explore its districts.',
   },
   {
-    path: '/results',
-    target: 'results',
-    title: 'Review your matches',
-    description:
-      'After completing the questionnaire, compare your recommended neighbourhoods, including rent, commute, safety, and why each place matched.',
+    path: '/', target: 'faq', title: 'Questions new students always ask',
+    description: 'Find clear answers to common questions about living, studying and settling into Dublin.',
+  },
+  {
+    path: '/', target: 'ask-dublin-buddy', title: 'Ask Dublin Buddy',
+    description: 'Open the assistant whenever you need a quick answer or help finding information on the site.',
+  },
+  {
+    path: '/things-to-know', target: 'things-to-know', title: 'Things to know',
+    description: 'Use the arrival checklist to keep track of the practical steps to take before and after you move.',
+  },
+  {
+    path: '/', target: 'language-selection', title: 'Language selection',
+    description: 'Use the language menu in the navigation to read the website in a language that works for you.',
+  },
+  {
+    path: '/', target: 'badges-progress', title: 'Your badges and progress',
+    description: 'Your progress is celebrated with badges. Sign in, then open your profile menu to see the badges you have earned.',
   },
 ]
 
@@ -62,10 +58,6 @@ function SiteTour({ onClose }) {
   const step = steps[stepIndex]
 
   useEffect(() => {
-    if (location.pathname !== step.path) onClose()
-  }, [location.pathname, onClose, step.path])
-
-  useEffect(() => {
     if (location.pathname !== step.path) return undefined
 
     const target = document.querySelector(`[data-site-tour="${step.target}"]`)
@@ -73,9 +65,7 @@ function SiteTour({ onClose }) {
 
     target.classList.add('site-tour-highlight')
     target.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? 'instant'
-        : 'smooth',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
       block: 'center',
     })
 
@@ -86,16 +76,19 @@ function SiteTour({ onClose }) {
     function handleKeyDown(event) {
       if (event.key === 'Escape') onClose()
     }
-
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [onClose])
 
   function goToStep(index) {
+    const nextStep = steps[index]
     setStepIndex(index)
-    if (location.pathname !== steps[index].path) {
-      navigate(steps[index].path)
-    }
+    if (location.pathname !== nextStep.path) navigate(nextStep.path)
+  }
+
+  function finishTour() {
+    earn('failte')
+    onClose()
   }
 
   return createPortal(
@@ -106,63 +99,38 @@ function SiteTour({ onClose }) {
       aria-modal="false"
       aria-label="Website tour"
       aria-live="polite"
+      key={stepIndex}
     >
       <div className="site-tour-topline">
         <span>GETTING AROUND THE WEBSITE</span>
-        <button
-          type="button"
-          className="site-tour-close"
-          onClick={onClose}
-          aria-label="Close tour"
-        >
-          ×
-        </button>
+        <button type="button" className="site-tour-close" onClick={onClose} aria-label="Close tour">×</button>
       </div>
-      <p className="site-tour-progress">
-        Step {stepIndex + 1} of {steps.length}
-      </p>
+
+      <div className="site-tour-progress-wrap">
+        <p className="site-tour-progress">Step {stepIndex + 1} of {steps.length}</p>
+        <div className="site-tour-dots" role="img" aria-label={`Step ${stepIndex + 1} of ${steps.length}`}>
+          {steps.map((item, index) => (
+            <span key={item.target} className={index === stepIndex ? 'is-on' : index < stepIndex ? 'is-past' : ''} />
+          ))}
+        </div>
+      </div>
+
       <h2>{step.title}</h2>
       <p className="site-tour-description">{step.description}</p>
-      {step.link && (
-        <a
-          className="site-tour-link"
-          href={step.link}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open journey planner <span aria-hidden="true">↗</span>
-        </a>
+      {stepIndex === steps.length - 1 && (
+        <p className="site-tour-finish-message">You're ready to explore Dublin with confidence!</p>
       )}
+
       <div className="site-tour-controls">
-        <button type="button" className="site-tour-skip" onClick={onClose}>
-          Skip tour
-        </button>
+        <button type="button" className="site-tour-skip" onClick={onClose}>Skip tour</button>
         <div className="site-tour-navigation">
-          {stepIndex > 0 && (
-            <button
-              type="button"
-              className="site-tour-back"
-              onClick={() => goToStep(stepIndex - 1)}
-            >
-              Back
-            </button>
-          )}
+          <button type="button" className="site-tour-back" onClick={() => goToStep(stepIndex - 1)} disabled={stepIndex === 0}>Back</button>
           {stepIndex < steps.length - 1 ? (
-            <button
-              type="button"
-              className="site-tour-next"
-              onClick={() => goToStep(stepIndex + 1)}
-            >
+            <button type="button" className="site-tour-next" onClick={() => goToStep(stepIndex + 1)}>
               Next <span aria-hidden="true">→</span>
             </button>
           ) : (
-            <button
-              type="button"
-              className="site-tour-next"
-              onClick={() => { earn('failte'); onClose() }}
-            >
-              Finish tour
-            </button>
+            <button type="button" className="site-tour-next" onClick={finishTour}>Finish tour</button>
           )}
         </div>
       </div>
