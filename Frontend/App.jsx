@@ -148,7 +148,7 @@ function App() {
 
 
         
-<div className="nav-actions">
+<div className="nav-actions" data-site-tour="badges-progress">
   <LanguageSwitcher />
 
   {user ? (
@@ -220,7 +220,7 @@ function App() {
 
       <main>
         <Routes>
-          <Route path="/" element={<Home onStartTour={() => setTourOpen(true)} />} />
+          <Route path="/" element={<Home tourOpen={tourOpen} onStartTour={() => setTourOpen(true)} />} />
           <Route path="/districts" element={<Districts />} />
           {/* Not /universities: the backend already uses that address for its list of universities */}
           <Route path="/campuses" element={<UniversitiesPage />} />
