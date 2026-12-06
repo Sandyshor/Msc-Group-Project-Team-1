@@ -5,10 +5,10 @@ import HomeFaq from './HomeFaq'
 import HomeStudent from './HomeStudent'
 import HomeWhy from './HomeWhy'
 
-function Home({ onStartTour }) {
+function Home({ onStartTour, tourOpen }) {
   return (
     <div className="fd-home">
-      <HomeHero onStartTour={onStartTour} />
+      <HomeHero onStartTour={onStartTour} tourOpen={tourOpen} />
       <HomeWhy />
       <HomeStudent />
       <HomeFilm />
