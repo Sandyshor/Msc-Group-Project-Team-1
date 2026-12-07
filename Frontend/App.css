@@ -911,6 +911,66 @@ h1 em { color: #8a9d79; font-weight: 500; }
   cursor: pointer;
 }
 
+/* "Forgot password?" beside the Password label, and "Back to log in" under the reset form: text links, not boxes */
+.forgot-link,
+.reset-back {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #52685b;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.forgot-link {
+  margin-bottom: 9px; /* same baseline as the Password label */
+}
+
+.forgot-link:hover,
+.reset-back:hover {
+  color: #173f32;
+  text-decoration-color: currentColor;
+}
+
+.forgot-link:focus-visible,
+.reset-back:focus-visible,
+.show-password:focus-visible {
+  outline: 2px solid #173f32;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.reset-back {
+  align-self: center;
+  font-size: 13px;
+}
+
+.reset-intro {
+  margin: 0;
+  color: #52685b;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.reset-sent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #173f32;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.reset-sent p {
+  margin: 0;
+}
+
 .login-submit {
   display: flex;
   align-items: center;
