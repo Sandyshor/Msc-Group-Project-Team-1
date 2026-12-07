@@ -4,10 +4,13 @@ import BrandLogo from './BrandLogo'
 import './SiteFooter.css'
 
 const COLUMNS = [
-  ['Explore', [['/districts', 'Explore districts'], ['/campuses', 'Universities'], ['/things-to-know', 'Student guide']]],
+  ['Explore', [['/districts', 'Explore districts'], ['/campuses', 'Universities'], ['/attractions', 'Famous attractions']]],
   ['Get started', [['/questionnaire', 'Find my match'], ['/things-to-know', 'Things to know'], ['/login', 'Log in']]],
   ['Help', [['/contact', 'Contact us'], ['/privacy', 'Privacy policy'], ['/terms', 'Terms of use']]],
 ]
+
+// A footer link to the page already open still goes back to its top
+const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
 
 export default function SiteFooter() {
   return (
@@ -23,7 +26,7 @@ export default function SiteFooter() {
         {COLUMNS.map(([title, links]) => (
           <nav key={title} className="sf-col" aria-label={title}>
             <h2>{title}</h2>
-            <ul>{links.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}</ul>
+            <ul>{links.map(([to, label]) => <li key={to}><Link to={to} onClick={toTop}>{label}</Link></li>)}</ul>
           </nav>
         ))}
       </div>

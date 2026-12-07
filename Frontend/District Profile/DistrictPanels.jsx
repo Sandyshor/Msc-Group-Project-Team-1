@@ -133,7 +133,12 @@ export function StartPanel({ data, onSearchPick, onSearchClear, onSelectDistrict
   return (
     <aside className="profile-card dp-panel dp-start" aria-label="District profiles">
       <div className="dp-intro">
-        <p className="dp-kicker">District profiles</p>
+        <div className="dp-intro-top">
+          <p className="dp-kicker">District profiles</p>
+          <button type="button" className="dp-tour" aria-pressed={touring} onClick={onTour}>
+            {touring ? '■ Stop the tour' : <><span aria-hidden="true">▶</span> New here? Take the tour</>}
+          </button>
+        </div>
         <h2 className="dp-title">Find the right area to live in Dublin</h2>
         <p className="dp-lead">Click a district on the map to see its rent, safety, shops and transport.</p>
       </div>
@@ -153,9 +158,8 @@ export function StartPanel({ data, onSearchPick, onSearchClear, onSelectDistrict
         <DirectionsBox trip={trip} setTrip={setTrip} onShowRoute={onShowRoute} />
       </section>
 
-      <div className="dp-acts">
+      <div className="dp-acts dp-acts-start">
         <button type="button" className="dp-btn dp-btn-ghost compare-button" onClick={onCompare}>⇄ Compare districts</button>
-        <button type="button" className="dp-btn dp-btn-ghost dp-tour" aria-pressed={touring} onClick={onTour}>{touring ? '■ Stop the tour' : '▶ Take the tour'}</button>
       </div>
     </aside>
   );

@@ -277,7 +277,6 @@ const JourneyBaseMap = forwardRef(function JourneyBaseMap(props, ref) {
 
     // ---------------- universities (on at start), famous places, landmarks
     const universityLayer = L.layerGroup().addTo(map);
-    const cityLandmarkLayer = L.layerGroup();
     // Every click on the map (a pin or any spot) opens that place's details in the side panel, like Google Maps
     const pickLandmark = (latlng, label, extra = {}) => openPlace({ kind: 'landmark', name: label, lat: latlng.lat, lng: latlng.lng, ...extra });
 
@@ -311,7 +310,6 @@ const JourneyBaseMap = forwardRef(function JourneyBaseMap(props, ref) {
         if (kind === 'uni') st.renderHousing?.(); // residences step aside from the campus pins
         if (kind === 'place') {
           st.cityPlacePoints = list.map((i) => [i.lon, i.lat]);
-          addLandmarks(list.filter((i) => !['Airport', 'Rail station'].includes(i.category)), cityLandmarkLayer, 'landmark');
           drawDistrictMarkers();
         }
       })
@@ -389,7 +387,7 @@ const JourneyBaseMap = forwardRef(function JourneyBaseMap(props, ref) {
       const fixedPoint = (latlng, r) => { const p = map.latLngToContainerPoint(latlng); return { x: p.x, y: p.y, r }; };
       // pins residences must not cover: campuses, famous places (city-wide and the district's) when they're shown
       if (map.hasLayer(universityLayer)) uniSpots.forEach((p) => fixed.push({ x: p.x, y: p.y, r: size / 2 }));
-      [st.cityPlaces, st.districtPlaces, cityLandmarkLayer].filter((layer) => map.hasLayer(layer) || layer === st.districtPlaces)
+      [st.cityPlaces, st.districtPlaces].filter((layer) => map.hasLayer(layer) || layer === st.districtPlaces)
         .forEach((layer) => layer.eachLayer((m) => { if (m instanceof L.Marker) fixed.push(fixedPoint(m.getLatLng(), size / 2)); }));
       if (st.placePin) fixed.push(fixedPoint(st.placePin.getLatLng(), 18));
       const groups = z < HOUSING_GROUP_ZOOM ? groupPins(items, size + 8) : items.map((item) => ({ items: [item], cx: item.point.x, cy: item.point.y }));
@@ -430,7 +428,6 @@ const JourneyBaseMap = forwardRef(function JourneyBaseMap(props, ref) {
 
     // ---------------- layer list
     const amenityLayers = Object.fromEntries(Object.keys(AMENITY_CATEGORIES).map((k) => [k, L.layerGroup()]));
-    amenityLayers.landmarks = cityLandmarkLayer;
     const row = (emoji, label, ring) => `<span class="pm-row"><span class="pm-row-dot" style="--ring:${ring}">${emoji}</span>${label}</span>`;
     const overlays = {
       [row('🎓', 'Universities', RING.uni)]: universityLayer,
