@@ -9,6 +9,8 @@
   --fd-ink: #1a392d;
   --home-ivory: #f7f2e8;
   --home-beige: #f3ecdf;
+  --home-cta-lime: #dff27f;        /* the hero's "Find my neighbourhood" button */
+  --home-cta-lime-hover: #edfbb1;
   --home-wave-ivory: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 35 C180 8 300 48 495 34 S800 12 1000 31 S1270 47 1440 24 V80 H0Z' fill='%23f7f2e8'/%3E%3C/svg%3E");
   --home-wave-beige: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 35 C180 8 300 48 495 34 S800 12 1000 31 S1270 47 1440 24 V80 H0Z' fill='%23f3ecdf'/%3E%3C/svg%3E");
   --home-wave-green: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 35 C180 8 300 48 495 34 S800 12 1000 31 S1270 47 1440 24 V80 H0Z' fill='%23123d31'/%3E%3C/svg%3E");
