@@ -161,7 +161,7 @@ export default function SavedAreas() {
       ) : (
         <div className="ms-empty">
           <p>No saved areas yet. On your results, open a match and choose <b>♡ Save area</b> to keep it here.</p>
-          <Link className="ms-cta" to="/questionnaire">Find my match <span aria-hidden="true">→</span></Link>
+          <Link className="ms-cta" to="/questionnaire">Find my neighbourhood <span aria-hidden="true">→</span></Link>
         </div>
       ))}
     </section>
