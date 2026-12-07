@@ -21,6 +21,10 @@ export default function PlaceSearch({ value = '', onPick, onClear, placeholder, 
 
   const query = useRef(value); // what is in the box right now, for the address search that answers later
   query.current = text;
+  // When a suggestion is pressed. On an iPhone a tap takes focus off the box BEFORE the tap's click arrives;
+  // closing the list on that blur meant the click landed on nothing and the box kept what was typed ("du")
+  const pressedAt = useRef(0);
+  const pointer = useRef('mouse');
   // A/B boxes go back to the chosen place when you leave them half-typed; the map search keeps your text
   const leave = () => { setOpen(false); if (value) setText(value); };
 
@@ -123,7 +127,11 @@ export default function PlaceSearch({ value = '', onPick, onClear, placeholder, 
 
   return (
     <div ref={box} className={`ps ${className}${showList ? ' is-open' : ''}${place?.up ? ' is-up' : ''}`}
-      onBlur={(e) => { if (!box.current?.contains(e.relatedTarget)) leave(); }}>
+      onBlur={(e) => {
+        if (box.current?.contains(e.relatedTarget) || listRef.current?.contains(e.relatedTarget)) return;
+        if (Date.now() - pressedAt.current < 1000) return; // a suggestion is being tapped: its click picks it
+        leave();
+      }}>
       {badge ? <b className="ps-badge" aria-hidden="true">{badge}</b> : (
         <svg className="ps-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
       )}
@@ -165,8 +173,13 @@ export default function PlaceSearch({ value = '', onPick, onClear, placeholder, 
               role="option"
               aria-selected={i === active}
               className={i === active ? 'is-active' : ''}
-              onPointerDown={(e) => e.preventDefault()}
-              onClick={() => pick(p)}
+              onPointerDown={(e) => { e.preventDefault(); pressedAt.current = Date.now(); pointer.current = e.pointerType; }}
+              onMouseDown={(e) => e.preventDefault()} // keeps focus in the box (Safari moves it on the mouse event)
+              onClick={() => {
+                pick(p);
+                // on a phone, close the keyboard so the whole name shows from its start
+                if (pointer.current === 'touch') input.current?.blur();
+              }}
               onPointerEnter={() => setActive(i)}
             >
               <span className="ps-kind" aria-hidden="true">{KIND_ICON[p.kind]}</span>
@@ -181,7 +194,8 @@ export default function PlaceSearch({ value = '', onPick, onClear, placeholder, 
               role="option"
               aria-selected={active === options.length}
               className={`ps-more${active === options.length ? ' is-active' : ''}`}
-              onPointerDown={(e) => e.preventDefault()}
+              onPointerDown={(e) => { e.preventDefault(); pressedAt.current = Date.now(); }}
+              onMouseDown={(e) => e.preventDefault()}
               onClick={lookUp}
               onPointerEnter={() => setActive(options.length)}
             >
