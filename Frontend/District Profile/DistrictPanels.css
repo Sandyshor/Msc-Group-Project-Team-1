@@ -45,7 +45,8 @@
 .dp-dir .ps.is-a .ps-badge { background: #1f4e3d; color: #e3f3a6; }
 .dp-dir .ps.is-b .ps-badge { background: #c0392b; }
 .dp-dir-row .dp-loc { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); }
-.dp-dir-row .ps input { padding-right: 132px; }
+/* room for "Use my location" only while it is showing, so a picked start's full name fits */
+.dp-dir-row.has-loc .ps input { padding-right: 132px; }
 .dp-loc { padding: 5px 10px; border: 0; border-radius: 999px; background: #eef3fc; color: #2a5db0; font: 800 .74rem 'DM Sans', sans-serif; cursor: pointer; white-space: nowrap; }
 .dp-loc:hover { background: #dfe9fb; }
 .dp-loc-error { margin: 0; color: #b3261e; font-size: .78rem; }
