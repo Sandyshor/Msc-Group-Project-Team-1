@@ -46,7 +46,7 @@ export default function HomeFilm() {
 
     const playback = player.play()
     playback?.catch(() => {
-      setVideoError('The video could not be played. Check your connection and try again.')
+      if (player.error) setVideoError('The Dublin introduction could not be loaded. Please try again later.')
     })
   }
 
@@ -75,6 +75,7 @@ export default function HomeFilm() {
               className="hf-video"
               poster={POSTER}
               controls
+              muted={false}
               playsInline
               preload="metadata"
               onLoadedMetadata={(event) => setDuration(formatDuration(event.currentTarget.duration))}
