@@ -174,7 +174,7 @@ export default function MySearches() {
       ) : (
         <div className="ms-empty">
           <p>No searches yet. Your searches are saved here each time you look for a match while logged in.</p>
-          <Link className="ms-cta" to="/questionnaire">Find my match <span aria-hidden="true">→</span></Link>
+          <Link className="ms-cta" to="/questionnaire">Find my neighbourhood <span aria-hidden="true">→</span></Link>
         </div>
       ))}
 

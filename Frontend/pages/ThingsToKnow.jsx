@@ -112,7 +112,7 @@ export default function ThingsToKnow() {
           <h2>Next: find where you’ll live</h2>
           <p>Answer a few questions and we’ll rank Dublin’s neighbourhoods for your budget and university.</p>
         </div>
-        <Link className="ttk-cta-btn" to="/questionnaire">Find my match <span aria-hidden="true">→</span></Link>
+        <Link className="ttk-cta-btn" to="/questionnaire">Find my neighbourhood <span aria-hidden="true">→</span></Link>
       </aside>
       <p className="ttk-disclaimer">Rules, fees and processes change. This page is general guidance, so always check the linked official sites before you act.</p>
     </div>
