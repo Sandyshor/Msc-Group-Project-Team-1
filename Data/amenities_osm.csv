@@ -3796,6 +3796,7 @@ D4,Pufferbellys,Cafes,,53.3365417,-6.2488836
 D4,Pulse Café,Cafes,coffee_shop;sandwich;salad,53.3096603,-6.2257426
 D4,Red Bean Roastery,Cafes,coffee_shop;sandwich;coffee;tea;pastry,53.343498,-6.2436333
 D4,Riccy's Youth Cafe,Cafes,,53.3400487,-6.224078
+D4,Roly's,Cafes,coffee_shop,53.3294764,-6.2322462
 D4,Sister Suesey,Cafes,coffee_shop,53.3324236,-6.2526586
 D4,Sprout and Co,Cafes,,53.3293882,-6.2321046
 D4,Staple Foods,Cafes,,53.3397962,-6.243558
@@ -3819,6 +3820,7 @@ D4,il Valentino,Cafes,,53.3426047,-6.2390303
 D4,il Valentino,Cafes,,53.3338255,-6.2454148
 D4,,Cafes,,53.3346204,-6.2437513
 D4,,Cafes,,53.3188131,-6.2138282
+D4,,Cafes,sandwich,53.3170171,-6.2127635
 D4,Brown's,Groceries,,53.3174417,-6.2079691
 D4,Centra,Groceries,,53.3033228,-6.2191742
 D4,Centra,Groceries,,53.3314697,-6.2315256
@@ -4302,7 +4304,7 @@ D6,Kanum,Restaurants,thai,53.3114086,-6.274404
 D6,Kinara Kitchen,Restaurants,indian,53.3256467,-6.2553438
 D6,Kylemore,Restaurants,regional,53.322881,-6.2649894
 D6,L'Antica,Restaurants,italian,53.3216977,-6.2668107
-D6,La Bodega,Restaurants,,53.3238481,-6.2519415
+D6,La Bodega Tapas,Restaurants,,53.3238481,-6.2519415
 D6,Lottie's,Restaurants,,53.3217662,-6.2667081
 D6,Lumanti of Nepal,Restaurants,nepalese,53.3137439,-6.2732767
 D6,MAK at D6,Restaurants,asian,53.3249503,-6.2553528
@@ -4357,7 +4359,7 @@ D6,Dr. Ali Istanbul Barber,Salons,,53.3227438,-6.2657613
 D6,Dragon Hair Salon,Salons,,53.3149129,-6.2759762
 D6,Grafton Barbers,Salons,,53.3253083,-6.2546922
 D6,Greene's Barber Shop,Salons,,53.3262069,-6.264788
-D6,Headcases,Salons,,53.3244064,-6.2526025
+D6,Head Cases,Salons,,53.324389,-6.252587
 D6,Headquarters Hair Salon,Salons,,53.3216646,-6.2670856
 D6,Heaven Face and Body Clinic,Salons,,53.322697,-6.2658498
 D6,Iconic Beauty,Salons,,53.3134014,-6.273282
@@ -4391,6 +4393,7 @@ D6,Sandy Nails,Salons,,53.3262436,-6.2651617
 D6,Sarah O'Brien Hair Design,Salons,,53.3144432,-6.282262
 D6,Scalps,Salons,,53.3107235,-6.28295
 D6,TK Barbers,Salons,,53.3126701,-6.2748011
+D6,Tan's Brows & Beauty,Salons,,53.3242569,-6.2522073
 D6,Tanning Hub,Salons,,53.3265235,-6.2646335
 D6,The Bridge Barbers,Salons,,53.3292626,-6.2755454
 D6,The Grafton Barber,Salons,,53.3115676,-6.2745541
@@ -4603,7 +4606,6 @@ D7,Oxmantown,Cafes,,53.3491405,-6.2776658
 D7,Proper Order Coffee,Cafes,coffee_shop,53.3475482,-6.278069
 D7,Proper Order Coffee Co,Cafes,,53.3475317,-6.2794942
 D7,Provender & Family,Cafes,sandwich,53.3481917,-6.2933369
-D7,Quinneens,Cafes,,53.3636187,-6.2579932
 D7,Red Bean Roastery,Cafes,coffee_shop;sandwich;coffee;tea;pastry,53.3496182,-6.2784956
 D7,Stay with us,Cafes,,53.3606003,-6.2749952
 D7,Synge & Byrne Café,Cafes,,53.3485147,-6.2853005
@@ -4645,7 +4647,7 @@ D7,Garden of Eden fresh herb shop,Groceries,,53.347388,-6.2703922
 D7,H. Lawlor & Co Ltd,Groceries,,53.3483596,-6.2707877
 D7,Kelch's,Groceries,,53.3559364,-6.2872524
 D7,Lilliput Stores,Groceries,,53.3498148,-6.2840505
-D7,Londis,Groceries,,53.3482018,-6.2944522
+D7,Londis,Groceries,,53.3482088,-6.294407
 D7,Londis,Groceries,,53.3621786,-6.2594024
 D7,Londis,Groceries,,53.3672129,-6.2939415
 D7,Mace,Groceries,,53.3690391,-6.3180506
@@ -4746,7 +4748,7 @@ D7,,Parks,,53.3551674,-6.2902223
 D7,,Parks,,53.3489078,-6.2839611
 D7,,Parks,,53.3492016,-6.278025
 D7,,Parks,,53.3620365,-6.3083661
-D7,,Parks,,53.350631,-6.274724
+D7,,Parks,,53.350631,-6.2747427
 D7,,Parks,,53.3533626,-6.2854968
 D7,,Parks,,53.3531645,-6.2853653
 D7,,Parks,,53.3548725,-6.2737912
@@ -4799,7 +4801,7 @@ D7,Casa Mexico,Restaurants,,53.3586441,-6.2735011
 D7,Christophe's,Restaurants,,53.3483367,-6.2770807
 D7,Dall'Italiano,Restaurants,italian,53.3660417,-6.2719188
 D7,Dua Pizza,Restaurants,,53.3571228,-6.2644466
-D7,FX Buckley's,Restaurants,steak_house,53.3481864,-6.2935136
+D7,FX Buckley's,Restaurants,steak_house,53.3481792,-6.2935657
 D7,Fish Shop,Restaurants,,53.3472775,-6.2819596
 D7,Freshii,Restaurants,salad,53.348717,-6.2777791
 D7,Gauchos,Restaurants,,53.3467411,-6.2804185
@@ -4826,6 +4828,7 @@ D7,Richmond Restaurant,Restaurants,,53.3509229,-6.2767149
 D7,Rising Phoenix,Restaurants,,53.3652003,-6.3192334
 D7,Rua Wood Fired Pizza,Restaurants,,53.3623707,-6.272314
 D7,Ruposhe Indian,Restaurants,indian,53.3619713,-6.25973
+D7,Ryan's,Restaurants,,53.3481939,-6.2936347
 D7,Salsa,Restaurants,,53.3506034,-6.2713244
 D7,Sasaki,Restaurants,sushi,53.3501911,-6.2816331
 D7,Shouk,Restaurants,israeli,53.3633885,-6.2583518
@@ -4925,6 +4928,7 @@ D7,Tia Brown,Salons,,53.3637837,-6.3105958
 D7,Top To Toe Beauty,Salons,,53.3533566,-6.2861774
 D7,Urban Locks,Salons,,53.3613704,-6.2830585
 D7,Whizzer Hairdressing & Beauty,Salons,,53.3547377,-6.2929784
+D7,Wig & Gown,Salons,,53.3482068,-6.2934624
 D7,Wow,Salons,,53.3604164,-6.2728167
 D7,art barbers,Salons,,53.3602015,-6.276388
 D7,darlo,Salons,,53.3608862,-6.2714089
@@ -5360,8 +5364,8 @@ D9,Ellenfield Park,Parks,,53.3858921,-6.2405015
 D9,Griffith Park,Parks,,53.3706335,-6.2621066
 D9,Johnstown Park,Parks,,53.3854948,-6.2829541
 D9,Lemon's Park,Parks,,53.3690467,-6.2572243
-D9,Our Lady's Park,Parks,,53.367923,-6.2560896
-D9,Our Lady's Park,Parks,,53.3682856,-6.257644
+D9,Our Lady's Park,Parks,,53.367923,-6.2562016
+D9,Our Lady's Park,Parks,,53.3682239,-6.2574704
 D9,Poppintree Park,Parks,,53.3983159,-6.2819441
 D9,Shangan Park,Parks,,53.396158,-6.2567245
 D9,,Parks,,53.3752173,-6.2280879
@@ -5835,7 +5839,7 @@ K45,Rathmore Park,Parks,,53.5308927,-6.1606044
 K45,The Back Yard Park,Parks,,53.5269402,-6.1387943
 K45,Tyrellstown Park,Parks,,53.5270372,-6.1384602
 K45,Gaynor's Allcare Pharmacy,Pharmacies,,53.5277388,-6.1667341
-K45,McCabe's Pharmacy,Pharmacies,,53.5248512,-6.163547
+K45,McCabe's Pharmacy,Pharmacies,,53.5248947,-6.159851
 K45,Stack's Pharmacy,Pharmacies,,53.5258198,-6.1644
 K45,,Restaurants,,53.5648495,-6.2116176
 K45,Golden China,Restaurants,chinese,53.5276841,-6.1667289
@@ -5847,7 +5851,7 @@ K45,Claire Allan's Hair Design,Salons,,53.5275231,-6.1688571
 K45,Little Paris,Salons,,53.5256811,-6.1644557
 K45,Man Up,Salons,,53.525468,-6.1646191
 K45,Lusk Town Centre,Shopping_Malls,,53.5262582,-6.1642724
-K45,Lidl,Supermarkets,,53.525094,-6.1601653
+K45,Lidl,Supermarkets,,53.5250937,-6.1601653
 K45,Smakpol,Supermarkets,,53.5272658,-6.1690504
 K45,SuperValu,Supermarkets,,53.5262518,-6.1642919
 K56,Haldi By Manish,Asian_Restaurants,indian,53.5226398,-6.0955157
@@ -6013,7 +6017,7 @@ K67,,Parks,,53.4299139,-6.2379802
 K67,,Parks,,53.4739359,-6.2354693
 K67,,Parks,,53.4716316,-6.2395495
 K67,,Parks,,53.4730086,-6.2374606
-K67,,Parks,,53.4710489,-6.2356659
+K67,,Parks,,53.4710233,-6.2356659
 K67,,Parks,,53.4745858,-6.2365825
 K67,,Parks,,53.4730012,-6.2345739
 K67,,Parks,,53.4450049,-6.2392358
