@@ -105,7 +105,7 @@ html body .button-secondary:hover { background: #fff; }
 }
 
 
-html body .hf { background: transparent; color: var(--mist-ink); }
+html body .hf { color: var(--mist-ink); } /* background: HomeFilm.css (warm ivory) */
 html body .hf-glow-1 { background: rgba(255, 255, 255, 0.35); }
 html body .hf-glow-2 { background: rgba(127, 174, 110, 0.18); }
 html body .hf-wave-a { stroke: rgba(47, 93, 80, 0.25); filter: none; }
@@ -124,7 +124,6 @@ html body .hf-btn-ghost { border-color: rgba(31, 59, 45, 0.45); background: rgba
 html body .hf-btn-ghost:hover { background: rgba(255, 255, 255, 0.8); }
 html body .hf-frame { box-shadow: 0 24px 60px rgba(31, 59, 45, 0.2); }
 
-html body .faq { background: transparent; }
 html body .faq h2 { color: var(--mist-ink); }
 html body .faq h2 em { color: #3f7a5f; }
 html body .faq-kicker { color: #3a6450; } /* small text: 4.7:1 (was 3.4:1) */
@@ -135,7 +134,8 @@ html body .faq-item.is-open .faq-plus { background: var(--mist-accent); }
 html body .faq-item.is-open .faq-plus::before,
 html body .faq-item.is-open .faq-plus::after { background: #fff; }
 html body .faq-btn { border-color: var(--mist-line); background: rgba(255, 255, 255, 0.7); }
-html body .faq-btn-solid { border-color: var(--mist-accent); background: var(--mist-accent); color: #fff; }
+html body .faq-btn-solid { border-color: var(--home-cta-lime, #dff27f); background: var(--home-cta-lime, #dff27f); color: #173f32; } /* same lime as "Find my neighbourhood" */
+html body .faq-btn-solid:hover { border-color: var(--home-cta-lime-hover, #edfbb1); background: var(--home-cta-lime-hover, #edfbb1); color: #173f32; }
 html body .fd-home { background: transparent; }
 
 html body .site-tour { background: var(--mist-card-solid); }
