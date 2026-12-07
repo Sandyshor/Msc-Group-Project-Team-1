@@ -102,7 +102,7 @@ function DirectionsBox({ trip, setTrip, onShowRoute }) {
           </button>
         ))}
       </div>
-      <div className="dp-dir-row">
+      <div className={`dp-dir-row${trip.from ? '' : ' has-loc'}`}>
         <PlaceSearch className="is-a dp-dir-field" badge="A" label="Start point" placeholder="From: a place, street or Eircode"
           value={trip.from ? pointLabel(trip.from) : ''}
           onPick={(p) => set({ from: { lat: p.lat, lng: p.lng, label: p.label } })}

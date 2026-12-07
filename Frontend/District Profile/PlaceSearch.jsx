@@ -27,6 +27,18 @@ export default function PlaceSearch({ value = '', onPick, onClear, placeholder, 
   // show the chosen place's name when the box isn't being typed in
   useEffect(() => { if (document.activeElement !== input.current) setText(value); }, [value]);
 
+  // a long chosen name (e.g. "Technological University Dublin — Grangegorman Campus") shrinks a little to fit
+  // while the box isn't being typed in; it goes back to full size when you click in to edit
+  const [focused, setFocused] = useState(false);
+  useLayoutEffect(() => {
+    const el = input.current;
+    if (!el) return;
+    el.style.fontSize = '';
+    if (focused || !text) return;
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth && size > 12) { size -= 0.5; el.style.fontSize = size + 'px'; }
+  }, [text, focused]);
+
   const load = () => { if (!index) loadPlaceIndex().then(setIndex, () => setFailed(true)); };
 
   useEffect(() => {
@@ -125,10 +137,12 @@ export default function PlaceSearch({ value = '', onPick, onClear, placeholder, 
         aria-autocomplete="list"
         aria-activedescendant={showList && active >= 0 ? `${id}-o${active}` : undefined}
         placeholder={placeholder}
+        title={text || undefined}
         value={text}
         autoComplete="off"
         enterKeyHint="search"
-        onFocus={(e) => { load(); setOpen(true); e.target.select(); }}
+        onFocus={(e) => { setFocused(true); load(); setOpen(true); e.target.select(); }}
+        onBlur={() => setFocused(false)}
         onChange={(e) => { setText(e.target.value); setOpen(true); setActive(-1); setAddresses(null); }}
         onKeyDown={onKeyDown}
       />
