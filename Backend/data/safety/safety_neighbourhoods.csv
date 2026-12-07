@@ -145,13 +145,13 @@ D18,Kilternan,Kilternan,dundrum,62.5,Lower recorded crime,False,Affluent,5.26,0.
 D18,Sandyford,Sandyford,dundrum,62.5,Lower recorded crime,False,Marginally Above Average,5.26,0.51,17.48,2.71,2.66,1.938
 D18,Stepaside,Stepaside,dundrum,62.5,Lower recorded crime,False,Affluent,5.26,0.51,17.48,2.71,2.66,0.043
 D18,Old Connaught,Old Connaught,shankill,57.5,Lower recorded crime,False,Marginally Above Average,6.92,0.78,14.67,3.22,3.74,2.84
-D18,Rathmichael,Rathmichael,shankill,57.5,Lower recorded crime,False,Marginally Above Average,6.92,0.78,14.67,3.22,3.74,1.101
+D18,Rathmichael,Rathmichael,shankill,57.5,Lower recorded crime,False,Marginally Above Average,6.92,0.78,14.67,3.22,3.74,1.102
 D18,Shankill,Shankill,shankill,57.5,Lower recorded crime,False,Marginally Above Average,6.92,0.78,14.67,3.22,3.74,0.425
 D20,Ballyfermot,Ballyfermot (D20 part),ballyfermot,51.5,Below-benchmark crime,False,Marginally Above Average,9.4,0.66,19.7,5.88,7.93,0.663
 D20,Chapelizod,Chapelizod,ballyfermot,51.5,Below-benchmark crime,False,Marginally Above Average,9.4,0.66,19.7,5.88,7.93,0.923
 D20,Palmerstown,Palmerstown,ballyfermot,51.5,Below-benchmark crime,True,Disadvantaged,9.4,0.66,19.7,5.88,7.93,1.504
-D22,Bawnogue,Bawnogue,clondalkin,48.3,Above-benchmark crime,True,Disadvantaged,10.37,0.87,23.92,5.45,7.23,1.193
-D22,Clondalkin,Clondalkin,clondalkin,48.3,Above-benchmark crime,False,Marginally Below Average,10.37,0.87,23.92,5.45,7.23,0.138
+D22,Bawnogue,Bawnogue,clondalkin,48.3,Above-benchmark crime,True,Disadvantaged,10.37,0.87,23.92,5.45,7.23,1.205
+D22,Clondalkin,Clondalkin,clondalkin,48.3,Above-benchmark crime,False,Marginally Below Average,10.37,0.87,23.92,5.45,7.23,0.119
 D22,Grange Castle,Grange Castle,clondalkin,48.3,Above-benchmark crime,True,Disadvantaged,10.37,0.87,23.92,5.45,7.23,2.617
 D22,Adamstown,Adamstown,lucan,56.8,Below-benchmark crime,False,Marginally Above Average,11.0,0.49,15.59,2.73,3.44,2.089
 D22,Lucan,Lucan,lucan,56.8,Below-benchmark crime,False,Marginally Above Average,11.0,0.49,15.59,2.73,3.44,0.091

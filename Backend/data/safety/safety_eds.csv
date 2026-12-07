@@ -62,10 +62,10 @@ ED_GUID,ED,Station,safety_index_0_100,tier,check_street,pobal_category,violent_p
 2ae19629-1d2e-13a3-e055-000000000001,CABRA WEST D,cabra,58.6,Lower recorded crime,False,Marginally Below Average,5.16,0.74,18.67,3.36,4.67,0.785
 2ae19629-1dbe-13a3-e055-000000000001,PHOENIX PARK,cabra,58.6,Lower recorded crime,False,Marginally Above Average,5.16,0.74,18.67,3.36,4.67,1.64
 2ae19629-1d02-13a3-e055-000000000001,CLONDALKIN VILLAGE,clondalkin,48.3,Above-benchmark crime,False,Marginally Below Average,10.37,0.87,23.92,5.45,7.23,2.102
-2ae19629-1cfc-13a3-e055-000000000001,CLONDALKIN-BALLYMOUNT,clondalkin,48.3,Above-benchmark crime,False,Marginally Below Average,10.37,0.87,23.92,5.45,7.23,2.17
+2ae19629-1cfc-13a3-e055-000000000001,CLONDALKIN-BALLYMOUNT,clondalkin,48.3,Above-benchmark crime,False,Marginally Below Average,10.37,0.87,23.92,5.45,7.23,2.154
 2ae19629-1cfe-13a3-e055-000000000001,CLONDALKIN-DUNAWLEY,clondalkin,48.3,Above-benchmark crime,True,Disadvantaged,10.37,0.87,23.92,5.45,7.23,2.162
-2ae19629-1cff-13a3-e055-000000000001,CLONDALKIN-MONASTERY,clondalkin,30.5,Higher recorded crime,False,Marginally Below Average,10.37,0.87,23.92,5.45,7.23,1.414
-2ae19629-1cb4-13a3-e055-000000000001,TALLAGHT-BELGARD,clondalkin,48.3,Above-benchmark crime,False,Marginally Below Average,10.37,0.87,23.92,5.45,7.23,2.202
+2ae19629-1cff-13a3-e055-000000000001,CLONDALKIN-MONASTERY,clondalkin,30.5,Higher recorded crime,False,Marginally Below Average,10.37,0.87,23.92,5.45,7.23,1.404
+2ae19629-1cb4-13a3-e055-000000000001,TALLAGHT-BELGARD,clondalkin,48.3,Above-benchmark crime,False,Marginally Below Average,10.37,0.87,23.92,5.45,7.23,2.185
 2ae19629-1d22-13a3-e055-000000000001,BEAUMONT D,clontarf,61.5,Lower recorded crime,False,Marginally Above Average,4.84,0.47,19.63,3.67,4.1,1.49
 2ae19629-1d23-13a3-e055-000000000001,BEAUMONT E,clontarf,61.5,Lower recorded crime,False,Marginally Above Average,4.84,0.47,19.63,3.67,4.1,1.702
 2ae19629-1d24-13a3-e055-000000000001,BEAUMONT F,clontarf,61.5,Lower recorded crime,False,Marginally Above Average,4.84,0.47,19.63,3.67,4.1,1.554
@@ -272,10 +272,10 @@ ED_GUID,ED,Station,safety_index_0_100,tier,check_street,pobal_category,violent_p
 2ae19629-1e0b-13a3-e055-000000000001,WHITEHALL C,santry,49.8,Above-benchmark crime,False,Marginally Above Average,11.96,0.58,29.55,4.32,5.12,0.54
 2ae19629-1e0c-13a3-e055-000000000001,WHITEHALL D,santry,49.8,Above-benchmark crime,False,Marginally Above Average,11.96,0.58,29.55,4.32,5.12,1.11
 2ae19629-1db0-13a3-e055-000000000001,KILLINEY NORTH,shankill,57.5,Lower recorded crime,False,Affluent,6.92,0.78,14.67,3.22,3.74,1.978
-2ae19629-1db1-13a3-e055-000000000001,KILLINEY SOUTH,shankill,57.5,Lower recorded crime,False,Marginally Below Average,6.92,0.78,14.67,3.22,3.74,1.58
+2ae19629-1db1-13a3-e055-000000000001,KILLINEY SOUTH,shankill,57.5,Lower recorded crime,False,Marginally Below Average,6.92,0.78,14.67,3.22,3.74,1.581
 2ae19629-1e17-13a3-e055-000000000001,SHANKILL-RATHMICHAEL,shankill,57.5,Lower recorded crime,False,Marginally Above Average,6.92,0.78,14.67,3.22,3.74,2.354
 94b26e15-6ed2-44c2-a0b0-207c369a2da8,SHANKILL-RATHSALLAGH,shankill,57.5,Lower recorded crime,False,Marginally Below Average,6.92,0.78,14.67,3.22,3.74,0.662
-2ae19629-1e19-13a3-e055-000000000001,SHANKILL-SHANGANAGH,shankill,57.5,Lower recorded crime,False,Marginally Above Average,6.92,0.78,14.67,3.22,3.74,1.278
+2ae19629-1e19-13a3-e055-000000000001,SHANKILL-SHANGANAGH,shankill,57.5,Lower recorded crime,False,Marginally Above Average,6.92,0.78,14.67,3.22,3.74,1.277
 2ae19629-1d95-13a3-e055-000000000001,HOLMPATRICK,skerries,74.4,Lower recorded crime,False,Marginally Above Average,3.63,0.23,7.09,2.22,2.48,11.653
 2ae19629-1c9f-13a3-e055-000000000001,SKERRIES,skerries,74.4,Lower recorded crime,False,Marginally Above Average,3.63,0.23,7.09,2.22,2.48,14.27
 2ae19629-1da7-13a3-e055-000000000001,MOUNTJOY A,store street,20.6,Higher recorded crime,False,Marginally Below Average,28.64,2.99,111.19,46.35,12.44,0.317
