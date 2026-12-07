@@ -50,7 +50,6 @@ export const AMENITY_CATEGORIES = {
   hospitals: { label: 'Hospitals', icon: '🏥', ring: '#bd4138', csv: ['Hospitals'] },
   shopping: { label: 'Shopping centres', icon: '🛍️', ring: '#bd7627', csv: ['Shopping_Malls'] },
   parks: { label: 'Parks', icon: '🌳', ring: '#4b8550', csv: ['Parks'] },
-  landmarks: { label: 'Monuments & landmarks', icon: '🏛️', ring: '#a65c3b' },
 };
 export const BRAND_KEYS = Object.keys(AMENITY_CATEGORIES).filter((k) => AMENITY_CATEGORIES[k].logo);
 // shopChains.js keys (Amenities tab) that have a word logo

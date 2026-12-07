@@ -1,7 +1,7 @@
 import './App.css'
 import './HeaderMenu.css'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom'
+import { Routes, Route, Link, NavLink, useLocation, useNavigationType } from 'react-router-dom'
 import Home from './pages/Home'
 import Questionnaire from './pages/Questionnaire'
 import Login from './pages/Login'
@@ -78,6 +78,13 @@ const PAGE_TITLES = {
 
 function App() {
   const location = useLocation()
+  const navigationType = useNavigationType()
+  // A link to another page (header, footer or in the page) opens it at the top. Back and Forward keep the
+  // browser's own scroll position, and a link to a section (#delete-account) is left to scroll to it.
+  useEffect(() => {
+    if (navigationType === 'POP' || location.hash) return
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [location.pathname, navigationType]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const page = location.pathname === '/' ? null : (PAGE_TITLES[location.pathname] || 'Page not found')
     document.title = page ? `${page} · Find My Dublin` : 'Find My Dublin · Student housing guide'

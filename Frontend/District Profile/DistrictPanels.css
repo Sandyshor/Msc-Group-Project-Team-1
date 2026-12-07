@@ -61,7 +61,17 @@
 .dp-btn-dark:disabled { background: #c9d4cc; box-shadow: none; color: #fff; cursor: default; }
 .dp-btn-ghost { border: 1.5px solid #dfe5df; background: #fff; color: #1d2b24; }
 .dp-btn-ghost:hover { border-color: #a9c2b2; background: #f6faf4; }
-.dp-tour { color: #b3362a; }
+/* "Take the tour" sits at the top of the start panel, beside the kicker, where it's seen first */
+.dp-intro-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.dp-tour {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 14px; border: 1.5px solid #f0c9c2;
+  border-radius: 999px; background: #fff4f1; color: #b3362a; font: 800 .86rem Manrope, sans-serif; cursor: pointer; white-space: nowrap;
+  transition: background .15s, border-color .15s;
+}
+.dp-tour:hover { background: #ffe9e4; border-color: #e3a89d; }
+.dp-tour:focus-visible { outline: 3px solid #f0a99c; outline-offset: 2px; }
+.dp-tour[aria-pressed="true"] { background: #b3362a; border-color: #b3362a; color: #fff; }
+.dp-acts.dp-acts-start { grid-template-columns: minmax(0, 320px); justify-content: center; }
 .dp-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding-top: 4px; }
 .dp-acts-district { grid-template-columns: 1.4fr 1fr; position: sticky; bottom: -22px; margin: auto -26px -22px; padding: 14px 26px 22px; background: linear-gradient(rgba(255, 254, 250, 0), #fffefa 22%); }
 

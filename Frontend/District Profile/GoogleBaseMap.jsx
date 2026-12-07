@@ -54,6 +54,7 @@ const GoogleBaseMap = forwardRef(function GoogleBaseMap(props, ref) {
   const statusRef = useRef(null);
   const legendRef = useRef(null);
   const tipRef = useRef(null);
+  const exploreBoxRef = useRef(null);
   const latest = useRef(props);
   latest.current = props;
   const s = useRef(null);
@@ -231,7 +232,6 @@ const GoogleBaseMap = forwardRef(function GoogleBaseMap(props, ref) {
         }
         if (kind === 'place') {
           st.cityPlacePoints = list.map((i) => [i.lon, i.lat]);
-          addLandmarks(list.filter((i) => !['Airport', 'Rail station'].includes(i.category)), st.landmarks, 'landmark');
           show(st.cityPlaces, exploreRef.current.places);
           drawDistrictMarkers();
         }
@@ -999,6 +999,17 @@ const GoogleBaseMap = forwardRef(function GoogleBaseMap(props, ref) {
     st.renderBusStops();
   }, [props.showBus, ready]);
 
+  // the Explore menu closes on a click or tap anywhere outside it, or on Escape
+  useEffect(() => {
+    if (!explore.open) return undefined;
+    const close = () => setExplore((x) => (x.open ? { ...x, open: false } : x));
+    const onDown = (e) => { if (!exploreBoxRef.current?.contains(e.target)) close(); };
+    const onKey = (e) => { if (e.key === 'Escape') { close(); exploreBoxRef.current?.querySelector('.gm-explore-button')?.focus(); } };
+    document.addEventListener('pointerdown', onDown, true);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('pointerdown', onDown, true); document.removeEventListener('keydown', onKey); };
+  }, [explore.open]);
+
   useEffect(() => {
     const st = s.current;
     if (!ready || !st) return;
@@ -1006,7 +1017,6 @@ const GoogleBaseMap = forwardRef(function GoogleBaseMap(props, ref) {
     showLines(st.uniLines, explore.uni);
     show(st.cityPlaces, explore.places);
     show(st.codes, explore.names);
-    show(st.landmarks, Boolean(explore.amen.landmarks));
     st.renderHousing();
     st.renderAmenities();
   }, [explore, ready]);
@@ -1108,7 +1118,7 @@ const GoogleBaseMap = forwardRef(function GoogleBaseMap(props, ref) {
           );
         })}
       </div>
-      <div className="gm-explore">
+      <div className="gm-explore" ref={exploreBoxRef}>
         <button type="button" className="gm-explore-button" aria-expanded={explore.open} onClick={() => setExplore((x) => ({ ...x, open: !x.open }))}
           title="Show student housing, universities, famous places and supermarkets on the map">
           <span className="gm-explore-icon" aria-hidden="true">🧭</span>
