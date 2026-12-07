@@ -155,13 +155,32 @@ export default function CompareDistricts({ data, amenityCounts, first, onOpen, o
   close.current = onClose;
 
   // once, when the window opens (the page re-renders often, and this must not steal focus each time)
+  // Tab and Shift+Tab stay inside the window; when it closes, focus goes back to the button that opened it
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') close.current(); };
+    const opener = document.activeElement;
+    const focusable = () => [...(dialog.current?.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ) ?? [])].filter((el) => el.offsetParent !== null || el.getClientRects().length);
+    const onKey = (e) => {
+      if (e.key === 'Escape') { close.current(); return; }
+      if (e.key !== 'Tab' || !dialog.current) return;
+      const items = focusable();
+      if (!items.length) { e.preventDefault(); dialog.current.focus(); return; }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const inside = dialog.current.contains(document.activeElement);
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog.current || !inside)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !inside)) { e.preventDefault(); first.focus(); }
+    };
     window.addEventListener('keydown', onKey);
     dialog.current?.focus();
     const scroll = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = scroll; };
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = scroll;
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+    };
   }, []);
 
   useEffect(() => { try { localStorage.setItem('compare-uni', uni); } catch { /* storage blocked */ } }, [uni]);

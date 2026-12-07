@@ -31,14 +31,21 @@ function answersFromLink(text) {
 }
 
 
+// A shared or edited link can carry a travel mode the site doesn't have: fall back to public transport
+// instead of letting the page crash on it.
+function withKnownMode(answers) {
+  if (!answers || typeof answers !== 'object') return null
+  return TRAVEL_MODES.some(([value]) => value === answers.travelMode) ? answers : { ...answers, travelMode: 'public_transport' }
+}
+
 function loadAnswers(state, search) {
-  const answers = state ?? answersFromLink(new URLSearchParams(search).get('a') ?? '')
+  const answers = withKnownMode(state ?? answersFromLink(new URLSearchParams(search).get('a') ?? ''))
   try {
     if (answers) {
       sessionStorage.setItem(ANSWERS_KEY, JSON.stringify(answers))
       return answers
     }
-    return JSON.parse(sessionStorage.getItem(ANSWERS_KEY))
+    return withKnownMode(JSON.parse(sessionStorage.getItem(ANSWERS_KEY)))
   } catch {
     return answers ?? null
   }
@@ -569,7 +576,7 @@ function GettingThere({ result, university, universityLocation, mode, onModeChan
   const MapView = useGoogle ? RouteMap : RouteMapLeaflet
   const commute = result.commute_by_mode?.[mode]
   const place = result.neighbourhood
-  const [, , words] = TRAVEL_MODES.find(([value]) => value === mode)
+  const [, , words] = TRAVEL_MODES.find(([value]) => value === mode) ?? TRAVEL_MODES[0]
   const mapModes = ['public_transport', 'cycle', 'walk'].map((value) => TRAVEL_MODES.find(([key]) => key === value))
   const modeIcons = { public_transport: 'bus', cycle: 'bike', walk: 'walk' }
 
@@ -1221,7 +1228,7 @@ function Results() {
 
   const travelMode = answers?.travelMode ?? 'public_transport'
   const maxCommute = answers?.maxCommute ?? null
-  const modeWords = TRAVEL_MODES.find(([value]) => value === travelMode)[2]
+  const modeWords = (TRAVEL_MODES.find(([value]) => value === travelMode) ?? TRAVEL_MODES[0])[2]
 
   const [routeMode, setRouteMode] = useState(travelMode)
 

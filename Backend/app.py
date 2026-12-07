@@ -151,6 +151,13 @@ if FRONTEND_DIR.is_dir():
             if file.parent.name == "assets":
                 return FileResponse(file, headers={"Cache-Control": "public, max-age=31536000, immutable"})
             return FileResponse(file, headers={"Cache-Control": "no-cache"})
+        # A file that isn't there (a script, style or image an old page still asks for after a deploy) is a 404,
+        # not the home page: the browser would otherwise get HTML where it expects JavaScript.
+        if path.startswith("assets/") or "." in Path(path).name:
+            raise HTTPException(404, "Not found")
+        # An API address asked for with the wrong method (GET /recommend) is a 405, not the website
+        if any(getattr(r, "path", None) == "/" + path for r in app.routes if getattr(r, "endpoint", None) is not website):
+            raise HTTPException(405, "Method Not Allowed")
         # App routes like /results or /districts are handled by React. no-cache makes
         # browsers re-check index.html, so a new deploy shows up on the next visit.
         return FileResponse(FRONTEND_DIR / "index.html", headers={"Cache-Control": "no-cache"})
