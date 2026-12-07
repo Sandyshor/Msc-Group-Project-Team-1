@@ -42,7 +42,7 @@ export default function HomeFaq() {
           <h2 id="faq-title">Questions new students <em>always ask.</em></h2>
           <p className="faq-lead">Quick answers to help you plan your move to Dublin.</p>
           <div className="faq-actions">
-            <button type="button" className="faq-btn faq-btn-solid" onClick={() => window.dispatchEvent(new Event('chatw-open'))}>
+            <button type="button" className="faq-btn faq-btn-solid" data-site-tour="ask-dublin-buddy" onClick={() => window.dispatchEvent(new Event('chatw-open'))}>
               <span aria-hidden="true">💬</span> Ask Dublin Buddy
             </button>
             <Link className="faq-btn" to="/things-to-know">Things to know <span aria-hidden="true">→</span></Link>

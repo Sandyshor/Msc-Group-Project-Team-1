@@ -48,8 +48,8 @@
 .hw-card-icon svg { width: 19px; height: 19px; }
 .hw-card-title { max-width: calc(100% - 20px); font-family: 'Fraunces', Georgia, serif; font-size: clamp(17px, 1.55vw, 20px); font-weight: 600; line-height: 1.2; }
 .hw-card-description { max-width: calc(100% - 10px); margin-top: 5px; color: #405246; font-size: 11px; line-height: 1.5; }
-.hw-card-arrow { position: absolute; right: 17px; bottom: 12px; display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; background: var(--home-cta-lime); color: #173f32; font-size: 18px; line-height: 1; transition: transform .2s ease, background-color .2s ease; }
-.hw-card:hover .hw-card-arrow { background: var(--home-cta-lime-hover); transform: translateX(2px); }
+.hw-card-arrow { position: absolute; right: 17px; bottom: 10px; display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: var(--home-cta-lime); color: #173f32; font-size: 18px; line-height: 1; transition: transform .2s ease, background-color .2s ease; }
+.hw-card:hover .hw-card-arrow { background: var(--home-cta-lime-hover); transform: translateX(2px) scale(1.04); }
 
 @media (max-width: 900px) {
   .hw-section { padding-inline: 5%; }

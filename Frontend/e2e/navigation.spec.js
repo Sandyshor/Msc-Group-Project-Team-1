@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 import { closeTour, isMobile, watchErrors } from './helpers.js'
 
 const HEADER_LINKS = [
-  ['Explore areas', /\/districts$/],
+  ['Explore districts', /\/districts$/],
   ['Universities', /\/campuses$/],
   ['Famous attractions', /\/attractions$/],
   ['Things to know', /\/things-to-know$/],
