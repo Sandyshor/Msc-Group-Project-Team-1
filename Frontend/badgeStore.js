@@ -9,7 +9,7 @@ export const BADGES = [
   { id: 'campus', name: 'Campus scout', how: "Open a university's website or area", shape: 'crest', color: '#2f5d50', icon: '🎓' },
   { id: 'multilingual', name: 'Multilingual', how: 'Use the site in another language', shape: 'bubble', color: '#2e8b8b', icon: '🌍' },
   { id: 'shortlister', name: 'Shortlister', how: 'Save 3 areas', shape: 'bookmark', color: '#b5487a', icon: '🔖' },
-  { id: 'grand_so', name: 'Grand so', how: 'Earn every other badge', shape: 'rosette', color: '#b8962e', icon: '🏡' },
+  { id: 'grand_so', name: 'Dubin champion', how: 'Earn every other badge', shape: 'rosette', color: '#b8962e', icon: '🏆' },
 ]
 
 const KEY = 'fmd-badges'
