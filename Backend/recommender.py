@@ -160,6 +160,8 @@ SAME_PLACE_KM = 0.5
 LONG_COMMUTE_FROM_MIN = 30
 LONG_COMMUTE_TO_MIN = 90
 LONG_COMMUTE_KEEP = 0.5
+# Walking or cycling: when even the best results are longer than this, the results say public transport may suit better
+LONG_TRIP_WARNING_MIN = 60
 # Rent above the budget is the same: the student said that's what they can spend, so the whole match score
 # shrinks from the budget down to 40% at 50% over it (fully for "Very important" rent, 2/3 "Important",
 # 1/3 otherwise - the budget is still a limit even when cheap rent isn't a priority).
@@ -1067,6 +1069,13 @@ def recommend(data, university, budget, accommodation, ratings=None, top_n=3,
         candidates["Rent Is For"] = "neighbourhood"
         candidates = candidates[candidates["Rent"].notna()].copy()
         if candidates.empty:
+            if prices and travel_mode != "public_transport":
+                # residences do publish prices, but none of them has a walking/cycling route to this campus
+                # (e.g. Maynooth: every residence is in the city, far too far to walk)
+                room = " with this room type" if accommodation != "student_accommodation" else ""
+                raise RecommendationError(
+                    f"No student residence{room} is close enough to {university} to travel {mode_words}. "
+                    "Try public transport, or a shared or private room instead.")
             raise RecommendationError("No student residences publish prices for this room type yet.")
     candidates["Budget Difference"] = candidates["Rent"] - budget
     candidates["Budget Status"] = np.where(candidates["Rent"] <= budget, "Within budget", "Above budget")
@@ -1361,6 +1370,14 @@ def recommend(data, university, budget, accommodation, ratings=None, top_n=3,
             cheapest = ranked.loc[ranked["Rent"].idxmin()]
             warning += (f" The cheapest compared area is {cheapest['Label']} at €{cheapest['Rent']:,.0f}/month "
                         f"(€{cheapest['Rent'] - budget:,.0f} over budget).")
+    # Walking or cycling to a far campus (IADT or Maynooth from student residences in the city): even the best
+    # matches can be hours away, so say so plainly rather than show a 3-hour walk without comment
+    if travel_mode != "public_transport" and not top.empty:
+        quickest_top = round(float(top["Commute Minutes"].min()))
+        if quickest_top > LONG_TRIP_WARNING_MIN:
+            far = (f"Even the closest of these is about {quickest_top} minutes {mode_words} from {university}. "
+                   "Public transport may suit you better.")
+            warning = f"{warning} {far}" if warning else far
 
     def commute_info(area):
         """Quickest part of the district (a pin for the map) and how many of its parts are within the limit."""

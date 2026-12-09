@@ -6,7 +6,7 @@ import { earn } from './badgeStore'
 
 const steps = [
   {
-    path: '/', target: 'find-neighbourhood', title: 'Find your neighbourhood',
+    path: '/', target: 'find-neighbourhood', title: 'Find my neighbourhood',
     description: 'Tell us your university, budget and what matters to you. Find neighbourhoods that fit your student life.',
   },
   {

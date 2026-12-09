@@ -1462,6 +1462,12 @@ function Results() {
                   mode={routeMode}
                   onModeChange={setRouteMode}
                 />
+              ) : error ? (
+                // no matches for this search: say what this space is for instead of leaving it blank
+                <div className="results-map-placeholder results-map-empty">
+                  <span aria-hidden="true">🗺️</span>
+                  <p>The map and directions to {answers.university} appear here once we find matches for you.</p>
+                </div>
               ) : (
                 <div className="results-map-placeholder" aria-hidden="true" />
               )}

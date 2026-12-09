@@ -1,3 +1,4 @@
+import logging
 from pathlib import Path
 from typing import Dict, List, Optional
 from fastapi import FastAPI, HTTPException
@@ -133,8 +134,10 @@ class TranslateRequest(BaseModel):
 def translate_texts(req: TranslateRequest):
     try:
         return {"translations": translator.translate(req.texts, req.language)}
-    except Exception as e:
-        raise HTTPException(502, f"Translation failed: {e!r}")
+    except Exception:
+        # the details (e.g. a missing TRANSLATOR_KEY setting) go to the server log, not to the browser
+        logging.getLogger(__name__).exception("Translation failed")
+        raise HTTPException(502, "Translation isn't available right now. Please try again later.")
         
 
 @app.get("/agencies")
