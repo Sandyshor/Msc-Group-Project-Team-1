@@ -155,11 +155,11 @@ function App() {
 
 
         
-<div className="nav-actions" data-site-tour="badges-progress">
+<div className="nav-actions">
   <LanguageSwitcher />
 
   {user ? (
-    <div className="account-menu" ref={accountRef}>
+    <div className="account-menu" ref={accountRef} data-site-tour="badges-progress">
       <button type="button" className="login-link login-user" aria-haspopup="menu" aria-expanded={accountOpen}
         aria-label={`Profile menu for ${firstName}`} title={`Logged in as ${user.email}`}
         onClick={() => setAccountOpen((v) => !v)}>
@@ -179,7 +179,7 @@ function App() {
       )}
     </div>
   ) : (
-    <Link className="login-link" to="/login">
+    <Link className="login-link" to="/login" data-site-tour="badges-progress">
       <svg className="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" /></svg>
       Log in
     </Link>

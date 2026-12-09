@@ -23,7 +23,7 @@ const steps = [
 
 export default function HomeStudent() {
   return (
-    <section className="hs-match" aria-labelledby="hs-match-title">
+    <section className="hs-match" aria-labelledby="hs-match-title" data-site-tour="how-it-works">
       <img className="hs-botanical" src="/images/botanical/botanical-branch-1.png" alt="" aria-hidden="true" loading="lazy" />
       <div className="hs-section-intro">
         <p>HOW FIND MY DUBLIN WORKS</p>

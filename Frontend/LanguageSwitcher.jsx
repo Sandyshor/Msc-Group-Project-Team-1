@@ -109,7 +109,7 @@ function LanguageSwitcher() {
   }
 
   return (
-    <div className={`lang-switch${open ? ' is-open' : ''}`} translate="no" ref={box} onKeyDown={onKey}>
+    <div className={`lang-switch${open ? ' is-open' : ''}`} translate="no" ref={box} onKeyDown={onKey} data-site-tour="language-selection">
       <button type="button" className="lang-switch-button" aria-haspopup="listbox" aria-expanded={open}
         aria-label={`Language: ${current[2]}`} onClick={() => (open ? setOpen(false) : openMenu())}>
         <svg className="lang-globe" viewBox="0 0 24 24" aria-hidden="true">

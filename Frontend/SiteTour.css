@@ -113,3 +113,25 @@
   .site-tour-close,
   .site-tour-next { animation: none; transition: none; }
 }
+
+/* Header items (language menu, profile / Log in) sit on a light glass bar, so the usual pale glow is hard to
+   see there: give them a dark ring with a soft pulsing lime halo instead. */
+.lang-switch.site-tour-highlight,
+.account-menu.site-tour-highlight,
+.login-link.site-tour-highlight {
+  border-radius: 999px;
+  outline: 3px solid #1f4e3d;
+  outline-offset: 3px;
+  animation: site-tour-header-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes site-tour-header-pulse {
+  0%, 100% { box-shadow: 0 0 0 6px rgba(223, 242, 127, .9); }
+  50% { box-shadow: 0 0 0 12px rgba(223, 242, 127, .35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-switch.site-tour-highlight,
+  .account-menu.site-tour-highlight,
+  .login-link.site-tour-highlight { animation: none; box-shadow: 0 0 0 6px rgba(223, 242, 127, .9); }
+}
