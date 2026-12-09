@@ -1870,3 +1870,49 @@
   background: #e6ede4;
   color: var(--flow-green, #173f32);
 }
+
+/* No matches for this search: a calm note where the map would be, instead of an empty box */
+.results-map-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  color: #5d6b63;
+  text-align: center;
+}
+.results-map-empty span { font-size: 40px; opacity: .7; }
+.results-map-empty p { max-width: 340px; margin: 0; font-size: 15px; line-height: 1.5; }
+
+/* Phones: the four steps (About you, Your priorities, Your matches, Compare) all fit across the screen.
+   Without this the results page squeezed their labels ("Your prioritie…", "Compa…") and the questionnaire
+   pushed step 4 off the edge. The icons go and the labels wrap onto two lines instead. */
+@media (max-width: 760px) {
+  .flow-sidebar,
+  .flow-q .flow-sidebar,
+  .flow-page-results .flow-sidebar {
+    gap: 4px;
+    overflow-x: visible;
+    padding: 6px;
+  }
+
+  .flow-step,
+  .flow-q .flow-step,
+  .flow-page-results .flow-step {
+    flex: 1 1 0;
+    justify-content: center;
+    min-width: 0;
+    gap: 0;
+    padding: 8px 4px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+
+  .flow-step > .flow-icon { display: none; }
+  .flow-step > span { align-items: center; }
+  .flow-step small { font-size: 9px; letter-spacing: 0.5px; }
+  .flow-step .flow-step-lock { position: absolute; top: 4px; right: 4px; }
+  .flow-step .flow-step-lock .flow-icon { width: 11px; height: 11px; }
+}

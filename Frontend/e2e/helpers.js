@@ -4,10 +4,13 @@ import { expect } from '@playwright/test'
 // Console and page errors that are not bugs in the website: missing optional photos on Wikipedia, external map
 // tiles cut off when a test ends, and the backend's "not set up" answers for features that need keys (Eircode
 // lookup without a Google key, the assistant without an Anthropic key, log in without Firebase settings), and 429 "too many
-// requests" from the free map-tile and address services when the tests run many times in a row.
+// requests" from the free map-tile and address services when the tests run many times in a row, and Safari's
+// own video-control messages.
 const NOT_OUR_BUG = [
   /wikipedia/i, /stadiamaps|tile\.openstreetmap|basemaps/i, /Failed to load resource: the server responded with a status of (404|429|503)/,
   /net::ERR_ABORTED/, /ERR_INTERNET_DISCONNECTED|ERR_NAME_NOT_RESOLVED/, /auth\/not-configured/, /Download the React DevTools/,
+  // Safari's own video controls (picture-in-picture, AirPlay) logging about their icons, for the home page film
+  /Button failed to load, iconName = [a-z-]*placard/,
 ]
 
 /** Collects JavaScript errors and console errors while a test runs; call .check() at the end. */

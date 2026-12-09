@@ -74,6 +74,7 @@ const WIKI_TITLES = {
   'Clondalkin Round Tower': 'Clondalkin Round Tower', 'Corkagh Park': 'Corkagh Park',
   'The Square Tallaght': 'The Square, Tallaght', 'Tallaght University Hospital': 'Tallaght University Hospital', 'Tallaght Stadium': 'Tallaght Stadium',
   'Sean Walsh Park': 'Tallaght', 'TU Dublin Tallaght': 'Technological University Dublin',
+  'Oldtown village': 'Oldtown, County Dublin',
 };
 
 const wikiCache = {};
@@ -94,7 +95,9 @@ function PlaceImage({ place }) {
   const loadWikipediaPhoto = () => {
     if (triedWiki) { setSrc(null); return; }
     setTriedWiki(true);
-    const titles = [WIKI_TITLES[place.name], place.name].filter(Boolean);
+    // County villages are listed as "Garristown village", but their Wikipedia page is just "Garristown"
+    const plain = place.name.replace(/ village$/i, '');
+    const titles = [...new Set([WIKI_TITLES[place.name], plain, place.name].filter(Boolean))];
     (async () => {
       for (const t of titles) {
         const photo = await fetchWikiPhoto(t);
