@@ -60,16 +60,30 @@ function SiteTour({ onClose }) {
   useEffect(() => {
     if (location.pathname !== step.path) return undefined
 
-    const target = document.querySelector(`[data-site-tour="${step.target}"]`)
-    if (!target) return undefined
+    // After a page change the new page opens at the top first (App's scroll reset) and its sections may
+    // still be loading, so wait a moment and keep looking for the target before scrolling to it.
+    let target = null
+    let tries = 0
+    let timer = setTimeout(function find() {
+      target = document.querySelector(`[data-site-tour="${step.target}"]`)
+      if (!target) {
+        if (++tries < 30) timer = setTimeout(find, 100)
+        return
+      }
+      target.classList.add('site-tour-highlight')
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      // a whole page (taller than the screen) starts from its top; anything smaller is centred
+      if (target.offsetHeight > window.innerHeight * 0.8) {
+        window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 90), behavior })
+      } else {
+        target.scrollIntoView({ behavior, block: 'center' })
+      }
+    }, 60)
 
-    target.classList.add('site-tour-highlight')
-    target.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-      block: 'center',
-    })
-
-    return () => target.classList.remove('site-tour-highlight')
+    return () => {
+      clearTimeout(timer)
+      target?.classList.remove('site-tour-highlight')
+    }
   }, [location.pathname, step])
 
   useEffect(() => {
