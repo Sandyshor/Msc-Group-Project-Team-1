@@ -1781,7 +1781,8 @@
     padding-right: 0;
   }
 
-  .flow-row {
+  .flow-row,
+  .flow-row.has-student-room {
     flex: none;
     max-height: none;
     grid-template-columns: 40px minmax(0, 1fr);
