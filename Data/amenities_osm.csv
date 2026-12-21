@@ -37,6 +37,7 @@ A94,HX46 Cafe,Cafes,asian,53.2819004,-6.1593443
 A94,Hatch Coffee,Cafes,,53.3015694,-6.1779105
 A94,Insomnia,Cafes,coffee_shop,53.3013609,-6.1771579
 A94,Kaldi's,Cafes,coffee_shop,53.3073513,-6.1968012
+A94,Lar,Cafes,brazilian;coffee_shop,53.2837456,-6.2167224
 A94,Lazy Days Café,Cafes,,53.2976085,-6.1836272
 A94,Michaels,Cafes,,53.2961555,-6.2132625
 A94,Mint Coffee,Cafes,,53.2883036,-6.1626079
@@ -147,7 +148,7 @@ A94,Boots,Pharmacies,,53.3006289,-6.1815169
 A94,Cosgrove's Pharmacy,Pharmacies,,53.2935061,-6.1542708
 A94,Haven Pharmacy,Pharmacies,,53.2894846,-6.2009454
 A94,Kilmacud total Health Pharmacy,Pharmacies,,53.2887717,-6.2223502
-A94,Lakelands Pharmacy,Pharmacies,,53.2838743,-6.2167765
+A94,Lakelands Pharmacy,Pharmacies,,53.2838743,-6.2167759
 A94,Lloyds Pharmacy,Pharmacies,,53.2898003,-6.2000821
 A94,Lloyds Pharmacy,Pharmacies,,53.3020477,-6.1794774
 A94,Macken's Pharmacy,Pharmacies,,53.3009781,-6.1771681
@@ -321,7 +322,7 @@ A96,Harry's Café Bar,Cafes,international,53.2916083,-6.1347528
 A96,Hatch,Cafes,coffee_shop,53.2873559,-6.1247557
 A96,Idlewilde Cafe,Cafes,,53.2776328,-6.1036542
 A96,Insomnia,Cafes,coffee_shop,53.2941775,-6.1336217
-A96,Insomnia,Cafes,coffee_shop,53.2785839,-6.1631092
+A96,Insomnia,Cafes,coffee_shop,53.278551,-6.1631333
 A96,Insomnia,Cafes,coffee_shop,53.2940502,-6.1536172
 A96,Insomnia,Cafes,coffee_shop,53.2794375,-6.1349958
 A96,La Dolce Italia,Cafes,italian,53.2918176,-6.1367481
@@ -461,7 +462,7 @@ A96,Allcare Pharmacy,Pharmacies,,53.2861426,-6.1459051
 A96,B Glennon,Pharmacies,,53.2871935,-6.1229006
 A96,Boots,Pharmacies,,53.2928867,-6.1394108
 A96,Boots,Pharmacies,,53.282275,-6.1440295
-A96,Boots,Pharmacies,,53.2783869,-6.1634556
+A96,Boots,Pharmacies,,53.2784005,-6.1634261
 A96,Brennans Pharmacy,Pharmacies,,53.2795128,-6.1346964
 A96,Burnett's Pharmacy,Pharmacies,,53.2932847,-6.1386082
 A96,Cara Allcare Pharmacy,Pharmacies,,53.2758339,-6.158495
@@ -561,13 +562,15 @@ A96,Head,Salons,,53.2774862,-6.1037716
 A96,Headquarters Barber,Salons,,53.252418,-6.1236435
 A96,Killiney Barbers,Salons,,53.2674524,-6.1359259
 A96,Kingstown Turkish Barber Shop,Salons,,53.2937865,-6.139724
+A96,Lana Hair Salon,Salons,,53.2942687,-6.1404944
 A96,Lavish Nail Spa & Beauty,Salons,,53.2753021,-6.137795
 A96,Lily Lee Beauty Clinic,Salons,,53.2917031,-6.1350126
 A96,Looks Beauty & Nails,Salons,,53.2779986,-6.1632147
 A96,Maja Nails & Beauty,Salons,,53.2943949,-6.1425443
+A96,Maru Hair Tokyo,Salons,,53.2943703,-6.1406916
 A96,Mise Hair & Beauty Salon,Salons,,53.2779721,-6.1416149
 A96,Monkstown Barbers,Salons,,53.2835483,-6.1473458
-A96,Méche,Salons,,53.2783171,-6.1634299
+A96,Méche,Salons,,53.2783083,-6.1634299
 A96,New YorKi Nails,Salons,,53.2899399,-6.1308475
 A96,Only,Salons,,53.2909483,-6.1332266
 A96,P.K. Connolly,Salons,,53.2873306,-6.12376
@@ -607,6 +610,7 @@ A96,Dunnes Stores,Supermarkets,,53.291351,-6.1346179
 A96,Lidl,Supermarkets,,53.2788883,-6.1377607
 A96,Lidl,Supermarkets,,53.2755088,-6.156959
 A96,Number One,Supermarkets,,53.2929466,-6.1340902
+A96,Seaside Supermarket,Supermarkets,,53.2947028,-6.1419091
 A96,Select Stores,Supermarkets,,53.2769155,-6.1030885
 A96,SuperValu,Supermarkets,,53.2675643,-6.1355784
 A96,SuperValu,Supermarkets,,53.2922658,-6.1352339
@@ -614,7 +618,7 @@ A96,SuperValu,Supermarkets,,53.2772625,-6.1040577
 A96,Tesco,Supermarkets,,53.2927377,-6.1391185
 A96,Tesco,Supermarkets,,53.256366,-6.1344008
 A96,Tesco,Supermarkets,,53.2826281,-6.1443467
-A96,Twomey's of Deansgrange,Supermarkets,,53.2780832,-6.1633201
+A96,Twomey's of Deansgrange,Supermarkets,,53.2781209,-6.1633382
 D1,Afanti,Asian_Restaurants,asian,53.3529251,-6.2613973
 D1,Andhra Bhavan,Asian_Restaurants,indian,53.3505466,-6.2585276
 D1,Andhra Bhavan,Asian_Restaurants,indian,53.3478395,-6.2640051
@@ -622,6 +626,7 @@ D1,Anns House,Asian_Restaurants,chinese,53.3481241,-6.2609933
 D1,Aobaba,Asian_Restaurants,vietnamese,53.3487877,-6.2688113
 D1,Biang Biang,Asian_Restaurants,chinese,53.3482462,-6.2698241
 D1,Bullet Duck & Dumplings,Asian_Restaurants,chinese,53.3482737,-6.2692726
+D1,Camile,Asian_Restaurants,thai,53.3513852,-6.2497076
 D1,Camile,Asian_Restaurants,thai,53.3485967,-6.2291445
 D1,Chaska,Asian_Restaurants,indian,53.349625,-6.2433386
 D1,Chaska,Asian_Restaurants,indian,53.3501478,-6.2577011
@@ -629,7 +634,6 @@ D1,Drunken Fish Bar,Asian_Restaurants,korean,53.3491854,-6.2444574
 D1,Encha Asian Cuisine,Asian_Restaurants,asian,53.3488425,-6.2593526
 D1,Fortune Terrace Buffet,Asian_Restaurants,chinese,53.3513969,-6.2614694
 D1,Han Sung,Asian_Restaurants,korean,53.3468128,-6.2650425
-D1,Hana Izakaya,Asian_Restaurants,asian,53.3470154,-6.2684723
 D1,Hilan,Asian_Restaurants,chinese,53.3487769,-6.2687789
 D1,Hyderabadi Kitchen,Asian_Restaurants,indian,53.353644,-6.259308
 D1,Jimmy Chung's,Asian_Restaurants,chinese,53.3478871,-6.2584627
@@ -639,6 +643,7 @@ D1,Lao Chinese and Koren BBQ,Asian_Restaurants,chinese,53.3535917,-6.2586375
 D1,Lee Kee,Asian_Restaurants,chinese,53.3535598,-6.2588424
 D1,Lee's Charming Noodles,Asian_Restaurants,chinese,53.3536736,-6.2585478
 D1,M & L Chinese Restaurant,Asian_Restaurants,chinese,53.3506474,-6.2595379
+D1,Musashi,Asian_Restaurants,asian;sushi,53.349629,-6.2434457
 D1,Musashi,Asian_Restaurants,sushi,53.3513243,-6.2643313
 D1,Musashi,Asian_Restaurants,japanese,53.3469543,-6.2680517
 D1,Pho Kim,Asian_Restaurants,vietnamese,53.352968,-6.2609111
@@ -773,7 +778,6 @@ D1,koffee and kale,Cafes,,53.3557372,-6.2606045
 D1,,Cafes,,53.3571866,-6.2271321
 D1,,Cafes,,53.351932,-6.2269328
 D1,,Cafes,,53.3487597,-6.2632706
-D1,,Cafes,,53.3513852,-6.2497076
 D1,,Cafes,,53.3555098,-6.2614075
 D1,,Cafes,coffee_shop,53.347859,-6.2423185
 D1,Asian Food,Groceries,asian,53.3487076,-6.2676948
@@ -904,6 +908,7 @@ D1,Broadway Pizza Parlor,Restaurants,pizza,53.3496278,-6.2437292
 D1,Brother Hubbard,Restaurants,,53.3471313,-6.2684435
 D1,Bullet Duck & Dumplings,Restaurants,chinese,53.3482737,-6.2692726
 D1,Cactus Jacks,Restaurants,,53.3470288,-6.2652084
+D1,Camile,Restaurants,thai,53.3513852,-6.2497076
 D1,Camile,Restaurants,thai,53.3485967,-6.2291445
 D1,Capel Kebab & Pizza House,Restaurants,,53.3472015,-6.2681553
 D1,Chapter One,Restaurants,,53.3543759,-6.2639223
@@ -928,7 +933,6 @@ D1,Fusion Grill,Restaurants,brazilian;sausage;chicken;fish;noodles;tea,53.347439
 D1,Govinda's,Restaurants,,53.3484279,-6.2607986
 D1,Ha Noi-Ha Noi,Restaurants,,53.3500022,-6.2696384
 D1,Han Sung,Restaurants,korean,53.3468128,-6.2650425
-D1,Hana Izakaya,Restaurants,asian,53.3470154,-6.2684723
 D1,Hana Izakaya by Musashi,Restaurants,,53.3470076,-6.2684038
 D1,Havilah African Kitchen,Restaurants,african,53.3540669,-6.2581012
 D1,Hera,Restaurants,,53.3610442,-6.259582
@@ -954,7 +958,7 @@ D1,Marrakesh,Restaurants,moroccan,53.3487398,-6.2690306
 D1,Milano,Restaurants,italian,53.34792,-6.243909
 D1,Moodz Pizza and Pasta,Restaurants,pizza,53.3484115,-6.2576775
 D1,Morrison,Restaurants,,53.3463286,-6.2659892
-D1,Musashi,Restaurants,,53.349629,-6.2434457
+D1,Musashi,Restaurants,asian;sushi,53.349629,-6.2434457
 D1,Musashi,Restaurants,sushi,53.3513243,-6.2643313
 D1,Musashi,Restaurants,japanese,53.3469543,-6.2680517
 D1,Nando's,Restaurants,chicken;portuguese,53.3487766,-6.2673259
@@ -1291,7 +1295,6 @@ D12,Daybreak,Groceries,,53.3273578,-6.3053176
 D12,Desa.ie Asian Products,Groceries,,53.3273554,-6.3053884
 D12,Gala,Groceries,,53.3291189,-6.3449897
 D12,Get Fresh,Groceries,,53.3248791,-6.2965041
-D12,Granny Smiths,Groceries,,53.3232322,-6.2954391
 D12,Green Door Market,Groceries,,53.3292445,-6.3415702
 D12,Home,Groceries,,53.3198847,-6.3272358
 D12,K Doyle,Groceries,,53.325399,-6.3211884
@@ -1403,6 +1406,7 @@ D12,Shape-n-Style,Salons,,53.3283056,-6.3049318
 D12,Smiley's Turkish Barber Shop,Salons,,53.3233684,-6.2956652
 D12,Spraoi Pamper Parlour,Salons,,53.3249108,-6.3360269
 D12,Studio Dolls,Salons,,53.3205318,-6.3170225
+D12,TAN Me,Salons,,53.3230398,-6.2953108
 D12,Zinck Hair,Salons,,53.3058005,-6.3396923
 D12,,Salons,,53.3113475,-6.3152067
 D12,Walkinstown Shopping Centre,Shopping_Malls,,53.3217112,-6.3296087
@@ -1678,7 +1682,7 @@ D14,,Salons,,53.2891103,-6.2834247
 D14,,Salons,,53.2922707,-6.304056
 D14,,Salons,,53.3004576,-6.2633989
 D14,,Salons,,53.2954757,-6.2568528
-D14,Dundrum Shopping Centre,Shopping_Malls,,53.2910624,-6.2459491
+D14,Dundrum Shopping Centre,Shopping_Malls,,53.2910624,-6.2459575
 D14,Nutgrove Shopping Centre,Shopping_Malls,,53.2901636,-6.2673097
 D14,Rathfarnham Shopping Centre,Shopping_Malls,,53.2969094,-6.2975234
 D14,Rosemount Shopping Centre,Shopping_Malls,,53.290534,-6.2986783
@@ -2004,7 +2008,7 @@ D16,Sporting Cuts,Salons,,53.2846128,-6.2950934
 D16,The Grafton Barber,Salons,,53.2889813,-6.2437519
 D16,The Hair Zone,Salons,,53.2650791,-6.2295895
 D16,Total Haircare,Salons,,53.2770141,-6.264933
-D16,Dundrum Town Centre,Shopping_Malls,,53.2870352,-6.2420082
+D16,Dundrum Town Centre,Shopping_Malls,,53.2870352,-6.2419991
 D16,,Shopping_Malls,,53.2828855,-6.3173709
 D16,,Shopping_Malls,,53.2757735,-6.330426
 D16,,Shopping_Malls,,53.2881071,-6.2438549
@@ -2100,10 +2104,12 @@ D18,Bart's Coffee Bar and Off Licence,Cafes,coffee_shop,53.2301174,-6.1243244
 D18,Bear Market Coffee - Sandyford,Cafes,coffee_shop,53.2790705,-6.2119176
 D18,Biking.ie Ticknock,Cafes,,53.2557981,-6.2491152
 D18,Brambles,Cafes,,53.2753335,-6.2103586
+D18,Butlers Chocolate Café,Cafes,coffee_shop,53.2523635,-6.1857345
 D18,Caracas,Cafes,,53.2738056,-6.2073297
 D18,Costa,Cafes,coffee_shop,53.2507281,-6.1846927
 D18,Costa,Cafes,coffee_shop,53.2642481,-6.2148328
 D18,Cosy Kitchen,Cafes,,53.2769045,-6.2116134
+D18,Dunnes Stores Café,Cafes,,53.278584,-6.2157045
 D18,Fire & Stone,Cafes,sandwich;burger;brunch,53.2607059,-6.2207475
 D18,Golden Brown,Cafes,coffee_shop;sandwich,53.2607051,-6.1498203
 D18,Green Beards,Cafes,,53.2303984,-6.1242521
@@ -2131,18 +2137,19 @@ D18,Centra,Groceries,,53.2527134,-6.2142721
 D18,Centra,Groceries,,53.2712746,-6.2032529
 D18,Centra,Groceries,,53.2641174,-6.215121
 D18,Circle K,Groceries,,53.2764346,-6.2090159
-D18,Circle K,Groceries,,53.2124717,-6.1187585
+D18,Circle K,Groceries,,53.2124693,-6.1187464
 D18,Londis,Groceries,,53.2769122,-6.2183033
 D18,Shankill Service Station,Groceries,,53.2351314,-6.125897
 D18,Spar,Groceries,,53.2307975,-6.1242058
 D18,Spar,Groceries,,53.2584816,-6.1979944
 D18,Spar,Groceries,,53.2438129,-6.1405106
 D18,Tesco Express,Groceries,,53.2455474,-6.1455578
-D18,,Groceries,,53.2762809,-6.2243161
+D18,nearby,Groceries,,53.2762809,-6.2243161
 D18,Accelerate Fitness,Gyms,,53.2790313,-6.2206832
 D18,BD Gym Cherrywood,Gyms,,53.2441046,-6.1391507
 D18,Body Health and Fitness Gym,Gyms,,53.2789725,-6.2205464
 D18,Chapter 2 Fitness,Gyms,,53.2731835,-6.2128812
+D18,Club Pilates,Gyms,,53.2769104,-6.2152646
 D18,CrossFit Green,Gyms,,53.2787178,-6.217747
 D18,F45,Gyms,,53.2769929,-6.2162099
 D18,FLYEfit Sandyford,Gyms,,53.2774332,-6.2158227
@@ -2224,6 +2231,7 @@ D18,Ballance,Salons,,53.2592075,-6.1971508
 D18,Beacon Barber,Salons,,53.2770898,-6.2161404
 D18,Beautilicious by Thomasina,Salons,,53.2303522,-6.1242477
 D18,Brazilia,Salons,,53.2767911,-6.2046774
+D18,Castle Nails,Salons,,53.2765478,-6.2241272
 D18,Ceira Lambert,Salons,,53.2309956,-6.1241803
 D18,Champs Barbers & Hair Salon,Salons,,53.2303371,-6.1242524
 D18,Elegance,Salons,,53.2608003,-6.1500024
@@ -2349,7 +2357,6 @@ D2,Coffeeangel,Cafes,coffee_shop,53.3411241,-6.2587797
 D2,Coppa Cafe,Cafes,,53.336961,-6.2547017
 D2,Copper + Straw,Cafes,,53.3465426,-6.2601429
 D2,Costa,Cafes,coffee_shop,53.3444464,-6.2615176
-D2,Costa,Cafes,coffee_shop,53.3426066,-6.2505519
 D2,Costa,Cafes,coffee_shop,53.3426891,-6.2575762
 D2,D2 Bubble Tea,Cafes,bubble_tea;hot_dog,53.3387558,-6.2658796
 D2,Del Fino,Cafes,,53.3351651,-6.2649771
@@ -2637,7 +2644,7 @@ D2,Dada,Restaurants,moroccan,53.3412654,-6.2628402
 D2,Dakota,Restaurants,,53.3426874,-6.2624913
 D2,Dalang Korean Restaurant,Restaurants,korean;japanese,53.3442744,-6.2655032
 D2,Damascus Gate,Restaurants,coffee_shop;lebanese;syrian,53.3329154,-6.265102
-D2,Darwins,Restaurants,,53.3413069,-6.265659
+D2,Darwins,Restaurants,steak_house,53.3413069,-6.265659
 D2,Dax,Restaurants,,53.3348107,-6.2545351
 D2,Department of Agriculture Canteen,Restaurants,,53.3391538,-6.2546852
 D2,Diep Le Shaker,Restaurants,thai,53.3365613,-6.2516856
@@ -2993,12 +3000,12 @@ D20,Costa,Cafes,coffee_shop,53.3522707,-6.3913075
 D20,Costa,Cafes,coffee_shop,53.349229,-6.3915755
 D20,Insomnia,Cafes,coffee_shop,53.3502062,-6.3786014
 D20,Jo Jo's,Cafes,,53.3513901,-6.3680096
-D20,Koffee and Gossip,Cafes,coffee_shop;sandwich,53.3563481,-6.371446
 D20,Kylemore,Cafes,,53.3530264,-6.3907174
 D20,M&S Café,Cafes,,53.3538505,-6.389006
 D20,O'Briens,Cafes,sandwich,53.3532255,-6.3908584
 D20,Park Lane Deli,Cafes,,53.3491274,-6.3436259
 D20,Pavilion Cafe,Cafes,,53.3434091,-6.3335321
+D20,Rogue Twenty,Cafes,coffee_shop;sandwich,53.3563481,-6.371446
 D20,Starbucks,Cafes,coffee_shop,53.3543902,-6.4006858
 D20,The Coach House,Cafes,,53.355536,-6.3688477
 D20,The Gate,Cafes,coffee_shop;sandwich,53.3553569,-6.3723428
@@ -3162,8 +3169,7 @@ D22,Taobh Chnoic Park,Parks,,53.2941641,-6.4996874
 D22,Vesey Park,Parks,,53.354107,-6.4472617
 D22,Willsbrook Park,Parks,,53.3536963,-6.4289572
 D22,,Parks,,53.3503073,-6.4214923
-D22,,Parks,,53.337801,-6.4450306
-D22,,Parks,,53.3397971,-6.4496181
+D22,,Parks,,53.337801,-6.4450316
 D22,,Parks,,53.3460627,-6.4475756
 D22,,Parks,,53.354925,-6.4703279
 D22,,Parks,,53.3240325,-6.3913183
@@ -3598,7 +3604,6 @@ D3,Centra,Groceries,,53.3675616,-6.2273429
 D3,Circle K,Groceries,,53.3625484,-6.242929
 D3,Circle K,Groceries,,53.3586656,-6.1914903
 D3,Costcutter,Groceries,,53.3675173,-6.227255
-D3,J. Tallon,Groceries,,53.3627453,-6.2399322
 D3,Mace,Groceries,,53.3647474,-6.1842242
 D3,Richmond Road Express Shop,Groceries,,53.3664431,-6.2496134
 D3,Scribbles,Groceries,,53.3695366,-6.2541559
@@ -3704,7 +3709,6 @@ D3,Tuk Asian Street Food,Restaurants,asian,53.3629082,-6.2373581
 D3,Yang's,Restaurants,chinese,53.3668872,-6.1734991
 D3,Yummy Oriental,Restaurants,,53.3691937,-6.254402
 D3,Barber Shop,Salons,,53.3610638,-6.1822632
-D3,Beauty Boutique,Salons,,53.3626717,-6.2399181
 D3,Capri,Salons,,53.3650844,-6.1839157
 D3,Clontarf Barber Shop,Salons,,53.3629189,-6.2188689
 D3,Cooltanning Salons,Salons,,53.364171,-6.2329892
@@ -3799,7 +3803,7 @@ D4,Riccy's Youth Cafe,Cafes,,53.3400487,-6.224078
 D4,Roly's,Cafes,coffee_shop,53.3294764,-6.2322462
 D4,Sister Suesey,Cafes,coffee_shop,53.3324236,-6.2526586
 D4,Sprout and Co,Cafes,,53.3293882,-6.2321046
-D4,Staple Foods,Cafes,,53.3397962,-6.243558
+D4,Staple Foods,Cafes,,53.3399172,-6.2433757
 D4,Starbucks,Cafes,coffee_shop,53.3311916,-6.231546
 D4,Starbucks,Cafes,coffee_shop,53.3326428,-6.24385
 D4,Starbucks,Cafes,coffee_shop,53.336734,-6.2431211
@@ -3821,6 +3825,7 @@ D4,il Valentino,Cafes,,53.3338255,-6.2454148
 D4,,Cafes,,53.3346204,-6.2437513
 D4,,Cafes,,53.3188131,-6.2138282
 D4,,Cafes,sandwich,53.3170171,-6.2127635
+D4,,Cafes,coffee_shop,53.3055172,-6.2198517
 D4,Brown's,Groceries,,53.3174417,-6.2079691
 D4,Centra,Groceries,,53.3033228,-6.2191742
 D4,Centra,Groceries,,53.3314697,-6.2315256
@@ -4102,9 +4107,9 @@ D5,Cronins Pharmacy,Pharmacies,,53.387779,-6.1834106
 D5,Evelyn Bradley Pharmacy,Pharmacies,,53.3819223,-6.2053768
 D5,Health Express,Pharmacies,,53.3834219,-6.2155397
 D5,Lloyds Pharmacy,Pharmacies,,53.3897396,-6.2009498
-D5,Lloyds's Pharmacy,Pharmacies,,53.3798383,-6.1769928
 D5,MacNamara's Pharmacy Rahemy,Pharmacies,,53.3802051,-6.1780931
 D5,McCabes Pharmacy,Pharmacies,,53.3888436,-6.1951459
+D5,McCabes Pharmacy,Pharmacies,,53.3798383,-6.1769928
 D5,Pharmacy O'Reilly,Pharmacies,,53.382261,-6.2076462
 D5,Pure Pharmacy,Pharmacies,,53.3726375,-6.2093758
 D5,Tullys Pharmacy,Pharmacies,,53.38013,-6.172096
@@ -4184,7 +4189,7 @@ D6,Black Sheep,Cafes,coffee_shop,53.3143753,-6.2823107
 D6,Butlers Chocolate Café,Cafes,,53.3227377,-6.2654461
 D6,Butlers Chocolate Café Ranelagh,Cafes,coffee_shop,53.3244655,-6.2535777
 D6,Cafe 105,Cafes,,53.3142753,-6.2381594
-D6,Cafe 21,Cafes,,53.321034,-6.2563477
+D6,Cafe 21,Cafes,,53.3210313,-6.2563355
 D6,Caffè Nero,Cafes,coffee_shop,53.3210149,-6.2349128
 D6,Café Diem,Cafes,,53.3202104,-6.2341424
 D6,Coffee Dock,Cafes,coffee_shop,53.3144285,-6.2797343
@@ -4198,7 +4203,7 @@ D6,Grove Road,Cafes,coffee_shop,53.3298642,-6.2644754
 D6,Happy Out,Cafes,coffee_shop,53.3244849,-6.2405098
 D6,Howards Way,Cafes,,53.3116413,-6.2745676
 D6,Mima,Cafes,,53.3209936,-6.2548266
-D6,Morton's Coffee Shop,Cafes,coffee_shop,53.3210677,-6.2562576
+D6,Morton's Coffee Shop,Cafes,coffee_shop,53.3210667,-6.2562454
 D6,Nick's Coffee Company,Cafes,coffee_shop,53.3260587,-6.2555322
 D6,One Kinda Folk,Cafes,,53.3294537,-6.2583864
 D6,Peperina Garden Bistro,Cafes,,53.3210175,-6.256627
@@ -4415,7 +4420,7 @@ D6,Lidl,Supermarkets,,53.3256786,-6.2652818
 D6,Lidl,Supermarkets,,53.3094455,-6.2828318
 D6,Lidl,Supermarkets,,53.3253438,-6.2543548
 D6,Mark Downey,Supermarkets,,53.3098871,-6.2829035
-D6,Mortons,Supermarkets,,53.3210549,-6.2561159
+D6,Mortons,Supermarkets,,53.3210511,-6.2561001
 D6,Oriental Emporium,Supermarkets,,53.3267806,-6.2650165
 D6,Polonez,Supermarkets,,53.3215309,-6.2661291
 D6,SuperValu,Supermarkets,,53.3116647,-6.2738533
@@ -5570,6 +5575,8 @@ K32,,Cafes,,53.5996791,-6.1843559
 K32,Brambles Cafe,Cafes,coffee_shop;ice_cream,53.58684,-6.1624652
 K32,Hollywood Lakes Golf Club Clubhouse Café,Cafes,bagel;cake;coffee_shop;crepe;ice_cream;sausage;savory_pancakes,53.5518743,-6.2675799
 K32,Jaffe,Cafes,,53.6042527,-6.1888534
+K32,Java the Hut,Cafes,coffee_shop,53.6054078,-6.1867397
+K32,Java the Hut,Cafes,coffee_shop,53.6118068,-6.1826445
 K32,Look Mam No Hands,Cafes,,53.5999709,-6.1774246
 K32,McNally Family Farm Shop,Cafes,coffee_shop;cake,53.571901,-6.227072
 K32,Molly’s Coffee Gallery,Cafes,,53.6094954,-6.1833546
